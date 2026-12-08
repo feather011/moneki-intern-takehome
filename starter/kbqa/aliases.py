@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Iterable, Optional
 
@@ -69,12 +70,31 @@ class AliasTable:
         for alias, canonical in self.canonical_of.items():
             if len(alias) < 2:
                 continue
-            position = lowered.find(alias)
+            if re.fullmatch(r"[a-z0-9 .\-]+", alias):
+                # 英文别名需要词边界，短简称在混合上下文中要求原文大写。
+                matches = list(re.finditer(
+                    r"(?<![a-z0-9])%s(?![a-z0-9])" % re.escape(alias), lowered,
+                ))
+                if len(alias.replace(" ", "")) <= 2:
+                    original = unicodedata.normalize("NFKC", text)
+                    matches = [
+                        match for match in matches
+                        if lowered.strip() == alias or original[match.start():match.end()].isupper()
+                    ]
+                position = matches[0].start() if matches else -1
+                if position < 0:
+                    continue
+            else:
+                position = lowered.find(alias)
             if position < 0:
                 alias_tokens = set(tokenize(alias))
                 if not alias_tokens:
                     continue
-                overlap = len(alias_tokens & query_tokens) / len(alias_tokens)
+                shared = alias_tokens & query_tokens
+                # 单个汉字不足以确认商品概念，部分匹配要求至少共享一个双字词。
+                if not any(len(token) >= 2 for token in shared):
+                    continue
+                overlap = len(shared) / len(alias_tokens)
                 # 0.6 而不是 0.5：“牛肉poke”与“Makai Poke”正好共享一个 poke，
                 # 各占一半，按 0.5 放行会把商品认成门店。
                 if overlap < 0.6:

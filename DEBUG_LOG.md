@@ -231,6 +231,14 @@ R01 的 KB-013#2 通过“外卖”“订单”“退款”等共享词从直接
 
 修复提交为 `39fb89091d12a56e23f17166863a987ce4adc699`。
 
+## P3 · 查询侧英文别名边界
+
+**现象和假设**。P2.2 实测“the supervisor asked as soon as possible”误识别为门店，怀疑别名使用子串匹配，且普通英文单词与短门店简称存在歧义。
+
+**实验与根因**。构造 Harbor Cafe/HC、Amber Store/AS 和海虾 poke、鸡肉 poke 的临时别名表，原始 `aliases.py:57` 在普通英文里错误返回 Amber Store。两项回归首次 1 失败、1 通过。真实 BM25 测试同时覆盖合法 HC、单独 AS、中文简称、共享 poke 以及 shrimp 英文邮件。
+
+**修复与绿测**。英文别名按字母数字边界匹配，至多两字符的简称出现在较长查询时要求原文大写，独立查询允许匹配。中文不完整匹配必须至少有一个长度不小于二的共享词项。边界规则是对短英文歧义的工程假设，可能漏掉嵌在英文句子中全小写的门店简称。`test_alias_reliability.py` 与分词集成回归 12 通过，包含原始失败复现。原始输出分别为 1 failed/1 passed 和 12 passed，完整命令为 `python -m pytest -p no:cacheprovider -q starter/tests/test_alias_reliability.py starter/tests/test_tokenizer_retrieval.py`。
+
 ## AI 用法
 
 用户明确授权 P1.1，指定 KB-001 为核算依据、要求先红后绿，并告知 ChatGPT 已独立核对 API 契约、KB-001、`cleaning.py` 和 `tools.py`。Codex 编写并执行独立核算和回归测试，做最小修复、重建、实跑公开评测并记录结果。没有记录显示用户亲自运行了本轮实验。按订单号误删的假设经逐行比对得到验证，本轮没有记录到被实验推翻的 AI 业务诊断或错误修复。
