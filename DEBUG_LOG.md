@@ -239,6 +239,12 @@ R01 的 KB-013#2 通过“外卖”“订单”“退款”等共享词从直接
 
 **修复与绿测**。英文别名按字母数字边界匹配，至多两字符的简称出现在较长查询时要求原文大写，独立查询允许匹配。中文不完整匹配必须至少有一个长度不小于二的共享词项。边界规则是对短英文歧义的工程假设，可能漏掉嵌在英文句子中全小写的门店简称。`test_alias_reliability.py` 与分词集成回归 12 通过，包含原始失败复现。原始输出分别为 1 failed/1 passed 和 12 passed，完整命令为 `python -m pytest -p no:cacheprovider -q starter/tests/test_alias_reliability.py starter/tests/test_tokenizer_retrieval.py`。
 
+## P3 · 非有限金额与非法数量
+
+**现象和根因**。P1.1 的探针发现 `parse_amount("Infinity")` 和 `parse_qty("Infinity")` 抛出 `OverflowError`，而 `parse_qty("1.9")` 静默得到 1。原 `cleaning.py:64/76` 直接将 Decimal 转整数，只捕获 InvalidOperation 和 ValueError。
+
+**假设和验证**。KB-001 要求金额可解析、数量为整数。非有限值及非整数数量无法作为有限交易金额或整数数量，按现有坏金额和无效数量路径剔除。允许数值等于整数的 `2.0`，不截断 `1.1`。回归首次报 OverflowError，修复后 `test_non_finite_and_fractional_values_are_rejected` 通过，覆盖正负 Infinity、NaN、sNaN、正负小数和整数写法。执行命令 `python -m pytest -p no:cacheprovider -q starter/tests/test_cleaning_boundaries.py`，红测见 `../phase-3/cleaning-red.txt`，针对该用例绿测 1 passed。
+
 ## AI 用法
 
 用户明确授权 P1.1，指定 KB-001 为核算依据、要求先红后绿，并告知 ChatGPT 已独立核对 API 契约、KB-001、`cleaning.py` 和 `tools.py`。Codex 编写并执行独立核算和回归测试，做最小修复、重建、实跑公开评测并记录结果。没有记录显示用户亲自运行了本轮实验。按订单号误删的假设经逐行比对得到验证，本轮没有记录到被实验推翻的 AI 业务诊断或错误修复。

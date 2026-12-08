@@ -61,7 +61,10 @@ def parse_amount(value: Optional[str]) -> tuple[Optional[int], str]:
     if not text:
         return None, "empty"
     try:
-        cents = int((Decimal(text) * 100).to_integral_value())
+        amount = Decimal(text)
+        if not amount.is_finite():
+            return None, "bad"
+        cents = int((amount * 100).to_integral_value())
     except (InvalidOperation, ValueError):
         return None, "bad"
     return cents, "ok"
@@ -73,7 +76,11 @@ def parse_qty(value: Optional[str]) -> Optional[int]:
     if not text:
         return None
     try:
-        return int(Decimal(text))
+        quantity = Decimal(text)
+        # 仅接受数值上为整数的有限数量，避免静默截断小数。
+        if not quantity.is_finite() or quantity != quantity.to_integral_value():
+            return None
+        return int(quantity)
     except (InvalidOperation, ValueError):
         return None
 
