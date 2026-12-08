@@ -245,6 +245,12 @@ R01 的 KB-013#2 通过“外卖”“订单”“退款”等共享词从直接
 
 **假设和验证**。KB-001 要求金额可解析、数量为整数。非有限值及非整数数量无法作为有限交易金额或整数数量，按现有坏金额和无效数量路径剔除。允许数值等于整数的 `2.0`，不截断 `1.1`。回归首次报 OverflowError，修复后 `test_non_finite_and_fractional_values_are_rejected` 通过，覆盖正负 Infinity、NaN、sNaN、正负小数和整数写法。执行命令 `python -m pytest -p no:cacheprovider -q starter/tests/test_cleaning_boundaries.py`，红测见 `../phase-3/cleaning-red.txt`，针对该用例绿测 1 passed。
 
+## P3 · 零金额分类与 Health 数量
+
+**现象、假设与根因**。KB-001 的销售行定义为金额大于零、退款行定义为金额小于零，清洗剔除步骤没有明确要求剔除零金额。API 将 `valid_sales_rows` 定义为销售行加退款行。此前清洗报告将非退款的零金额行计为销售，Health 对所有清洗行计数。合成测试的正、负、零三行报告销售 2，Health 返回 3，业务口径期望均为销售 1、退款 1、有效行 2。
+
+**选择和验证**。保留零金额明细供追溯，单独报告 `kept_zero_rows`。Health 只计非零行，指标的零金额贡献仍为零。这是对手册未明确清洗保留规则的假设。两项回归修复前 2 失败，修复后与清洗、指标用例合计 19 通过。执行 `python -m pytest -p no:cacheprovider -q starter/tests/test_zero_amount.py starter/tests/test_cleaning_boundaries.py starter/tests/test_cleaning.py starter/tests/test_metrics.py`。原始公开数据无零金额留存行，真实公开数据对照留在最终验收记录。
+
 ## AI 用法
 
 用户明确授权 P1.1，指定 KB-001 为核算依据、要求先红后绿，并告知 ChatGPT 已独立核对 API 契约、KB-001、`cleaning.py` 和 `tools.py`。Codex 编写并执行独立核算和回归测试，做最小修复、重建、实跑公开评测并记录结果。没有记录显示用户亲自运行了本轮实验。按订单号误删的假设经逐行比对得到验证，本轮没有记录到被实验推翻的 AI 业务诊断或错误修复。

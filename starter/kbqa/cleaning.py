@@ -91,6 +91,7 @@ class CleaningReport:
     kept_rows: int = 0
     kept_sales_rows: int = 0
     kept_refund_rows: int = 0
+    kept_zero_rows: int = 0
     removed: dict[str, int] = field(default_factory=lambda: {k: 0 for k in REMOVAL_REASONS})
     note_unparseable_amount: int = 0
 
@@ -101,6 +102,7 @@ class CleaningReport:
             "kept_rows": self.kept_rows,
             "kept_sales_rows": self.kept_sales_rows,
             "kept_refund_rows": self.kept_refund_rows,
+            "kept_zero_rows": self.kept_zero_rows,
         }
 
 
@@ -155,7 +157,9 @@ def clean_rows(
         kept.append(key + (1 if cents < 0 else 0,))
     report.kept_rows = len(kept)
     report.kept_refund_rows = sum(1 for row in kept if row[-1])
-    report.kept_sales_rows = report.kept_rows - report.kept_refund_rows
+    # 零金额保留备查，但不属于销售行或退款行。
+    report.kept_zero_rows = sum(1 for row in kept if row[5] == 0)
+    report.kept_sales_rows = report.kept_rows - report.kept_refund_rows - report.kept_zero_rows
     return kept, report
 
 
