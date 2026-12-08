@@ -10,8 +10,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Optional
 
-LOADER_VERSION = "loader-1"
-SUPPORTED_SUFFIXES = {".md", ".markdown"}
+LOADER_VERSION = "loader-2"
+_FORMAT_BY_SUFFIX = {".md": "md", ".markdown": "md", ".txt": "txt", ".html": "html"}
+SUPPORTED_SUFFIXES = frozenset(_FORMAT_BY_SUFFIX)
 
 #: 文件名开头的编号就是 doc_id，与文件格式无关（契约 §0）。
 _DOC_ID = re.compile(r"^(KB-\d+)")
@@ -220,11 +221,13 @@ def _title_from_body(text: str, fallback: str) -> str:
 
 def load_document(path: Path) -> Optional[Document]:
     """读一个文件。不是知识库文档（没有 KB 编号）时返回 None。"""
+    # 接口使用文件名编号，避免元数据冲突或无编号说明混入索引。
+    doc_id = filename_doc_id(path)
+    fmt = _FORMAT_BY_SUFFIX.get(path.suffix.lower())
+    if not doc_id or fmt is None:
+        return None
     warnings: list[str] = []
-    raw = path.read_bytes()
-    text = decode_bytes(raw, path, warnings)
-    suffix = path.suffix.lower()
-    fmt = {".md": "md", ".markdown": "md", ".txt": "txt"}.get(suffix, "html")
+    text = decode_bytes(path.read_bytes(), path, warnings)
 
     meta: dict = {}
     if fmt == "md":
@@ -237,9 +240,11 @@ def load_document(path: Path) -> Optional[Document]:
         text = parser.text()
         meta = {"title": html_title.split("-")[0].strip() or html_title}
 
-    doc_id = str(meta.get("doc_id") or filename_doc_id(path)).strip()
-    if not doc_id:
-        return None
+    declared_id = str(meta.get("doc_id") or "").strip()
+    if declared_id and declared_id != doc_id:
+        warnings.append("%s：元数据编号 %s 与文件名 %s 不符，以文件名为准" % (
+            path.name, declared_id, doc_id,
+        ))
 
     declared = meta.get("stores")
     stores = declared or _sorted_unique(_STORE_CODE.findall(text))
