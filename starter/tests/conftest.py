@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 FAKE_TEXT = "退款政策 v2 > 三、时限：外卖订单在订单送达后 24 小时内可以申请退款。"
 
 
-@pytest.fixture(scope="session")
+@pytest.fixture
 def client(tmp_path_factory):
     os.environ["VAR_DIR"] = str(tmp_path_factory.mktemp("var"))
     for key in ("LLM_BASE_URL", "LLM_API_KEY", "LLM_MODEL"):
@@ -47,5 +47,7 @@ def client(tmp_path_factory):
             coverage=1.0,
         )
 
-    retriever_module.Retriever.search = fake_search
-    return TestClient(server.app)
+    # 用例结束后恢复真实检索，避免影响其他测试模块。
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(retriever_module.Retriever, "search", fake_search)
+        yield TestClient(server.app)
