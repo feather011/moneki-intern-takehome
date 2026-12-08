@@ -101,6 +101,70 @@ Pop-Location
 - 确认健壮性缺陷，`parse_amount` 对 NaN 返回坏值，对正负 Infinity 抛 `OverflowError`。`parse_qty` 对 Infinity 也抛同类异常，遇到此类输入可中断重建。本次公开 POS 可正常处理，未验证隐藏数据分布。
 - 确认行为，`parse_qty("1.9")` 得到 1，`"1.0"` 得到 1，NaN 和不可解析文本返回空，非正数由清洗步骤剔除。小数截断与整数口径存在差异，哪些源格式应接收（例如 `"1.0"`）仍待确认。本阶段只修判重。
 
+## P1.2 指标聚合沿用明细行及退款旧口径
+
+### 现象、假设与验证
+
+P1.1 修复后，清洗库保留 18,168 行，其中 82 行为退款。M03、M06 已通过，M01、M02 的汇总仍失败。假设剩余差异来自汇总 SQL 在过滤行时排除退款，然后按明细条数计单。为隔离清洗因素，两次启动服务都使用 P1.1 同一份 `clean.db`，前后 SHA-256 一致。
+
+用 `starter/scripts/audit_metrics.py` 从只读 SQLite 取明细，再用 Python 筛选范围、拆分正负金额、对销售订单号取集合、按分计算净额、退款、销量和半分进位。另按日期切片逐日计算，对照真实 HTTP 响应。核算没有导入生产聚合逻辑，也没有读取题库。10 组范围包含全局、门店、商品、门店加商品、大小写与空格、空区间和无效门店。修复前 summary 匹配 5/10，daily 匹配 10/10。修复后两者均为 10/10，且每组逐日净额之和等于区间净额。
+
+| 指标 | M01，6 月全店，旧 → 新 | M02，7 月 S02，旧 → 新 | 差异来源 |
+|---|---:|---:|---|
+| 净营业额 | 158,428 → 157,717 | 41,312 → 41,098 | 加回带负号的退款明细 |
+| 退款金额 | 0 → 711 | 0 → 214 | 负金额合计取绝对值 |
+| 有效订单数 | 4,343 → 4,286 | 895 → 883 | 正金额明细的订单号去重 |
+| 客单价 | 36.48 → 36.80 | 46.16 → 46.54 | 净营业额除以有效订单数后四舍五入 |
+| 销量 | 6,601 → 6,572 | 1,338 → 1,333 | 扣除退款商品数量 |
+
+M01 输入为 4,343 条正金额明细（158,428 元、6,601 件）和 17 条退款明细（合计 −711 元、29 件）。正金额行分属 4,286 个订单，故客单价为 `157717 ÷ 4286` 后取两位。M02 为 895 条正金额明细和 3 条退款明细，后者合计 −214 元、5 件。独立核算与修复后的接口响应逐字段一致。P1.1 解决误删明细，P1.2 解决如何聚合已保留明细。
+
+### 根因与修复
+
+P1.1 提交 `87df20c` 的 `starter/kbqa/tools.py:87–105` 中，summary 将 `is_refund = 0` 放在 `WHERE`，所有聚合都失去退款行。退款列是常量零，`COUNT(*)` 按行计单，销量直接加未退款数量，客单价使用这两项错误的输入。`tools.py:116–130` 的 daily 已计入带符号净额且按日去重，但 `is_refund = 0` 也会纳入零金额行。公开库没有这种行，合成用例观察到 daily 返回订单数 1、客单价 0，按 KB-001 应为 0 与 null。
+
+修复提交为 `03dbf0f11a3637c446be1cf216f457bb11f99608`。修改 `tools.py:87` 的汇总 SQL 与 `tools.py:120` 的逐日订单表达式。`WHERE` 只按明细自身日期、门店、商品圈定共同范围。各列用 `CASE WHEN` 选择贡献，只有正金额参与订单计数，负金额参与退款与扣减销量，零金额的贡献为零。`COUNT(DISTINCT CASE WHEN amount_cents > 0 THEN order_id END)` 忽略其他分支产生的 SQL NULL，并对销售订单号去重。既有 `ROUND_HALF_UP` 保留，有效订单为零时仍返回 null。
+
+同筛选范围内净额可以按日直接加总。一个订单号若出现在多天的正金额销售明细中，逐日各算一单，区间只计一次，日订单数之和可能偏大。客单价按整个区间净额与区间去重订单数重算，日客单价既不能直接相加也不能简单平均。退款和销量可按相同筛选条件分日期相加，当前 daily API 无这两列。
+
+### 回归、调用方和公开评测
+
+`starter/tests/test_metrics.py` 用独立小 SQLite 写入人工构造明细，手算预期。红测失败项为同日多商品和退款、跨日退款且范围内只有退款、联合过滤、零金额、逐日含零金额和补齐、跨日订单去重。空区间 summary、空区间 daily 和 summary 半分进位原本通过。修复后同组 9 项全部通过。
+
+```text
+# 修复前，pytest 退出码 1
+6 failed, 3 passed in 0.65s
+# 修复后，pytest 退出码 0
+9 passed in 0.26s
+```
+
+全量 Pytest **重跑 139 通过、0 失败，另有 36 个子测试通过和 1 条既有弃用警告**。公开评测从 9/22 到 11/22，只有 M01、M02 转绿，metrics 4/6 → 6/6，retrieval 仍为 5/15，health 仍为 0/1，失败项仍是文档数。15 题检索 HTTP 响应也与 Phase 0 逐条比较，文档 ID、片段、分数、正文及排序完全相同。
+
+第一次全量测试记录 138 通过、1 失败。评测器自测 test_huge_response_body 使用自己的假 HTTP 服务，本次返回 WinError 10054，未命中预期的 MB 报错文本。停掉实际业务服务后，单独复跑该用例通过。评测器及其测试文件没有变动。首次日志与单项复跑分别保存在 pytest-full-first.txt 和 pytest-evaluator-retry.txt。
+
+静态追踪了 `Service`、对话工具分派、`Answerer`、`HybridAnswers` 和 `DataTools` 内部调用者。参数、字段与类型保持一致，调用者会读取纠正后的数值。用真实清洗库验证了 `payment_mix` 总数和净额、5 家门店的 `by_store`、`by_store_category` 调用及 `compare_periods` 的 B 段。`payment_mix` 的分组分子仍使用自己的 SQL，在零金额或同订单跨支付方式时的比例语义需要单独核查。对话路径通过全量冒烟测试，未做对话业务验收。
+
+复现从仓库根目录开始，使用 P1.1 的清洗库。在 `starter` 按 P1.1 同样的命令启动 Uvicorn。
+
+```powershell
+$env:PYTHONUTF8 = '1'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+$env:NO_PROXY = 'localhost,127.0.0.1'
+.\starter\.venv\Scripts\python.exe -m pytest -p no:cacheprovider -q starter/tests/test_metrics.py
+.\starter\.venv\Scripts\python.exe starter/scripts/audit_metrics.py starter/var/clean.db --window 2026-06-01 2026-06-30 --window 2026-07-01 2026-07-31 S02 --window 2026-07-10 2026-07-23 ' s04 ' ' p10 '
+.\starter\.venv\Scripts\python.exe -m pytest -p no:cacheprovider -q
+.\starter\.venv\Scripts\python.exe eval/run_eval.py --base-url http://127.0.0.1:8000 --questions eval/public_questions.jsonl --out ../phase-1.2-replay
+```
+
+独立脚本会打印请求、核算输入、完整预期与响应，多组查询中出现差异时返回退出码 1。修复前红测是在保留 `87df20c` 聚合源码时执行。原始证据在仓库同级 `phase-1.2`，其中 `audit-before.json` 和 `audit-after.json` 包含全部 10 组查询参数与逐日输出，`pytest-red.txt`、`pytest-green.txt`、`pytest-full.txt` 和 `report.json` 记录完整运行结果。
+
+### 遗留边界
+
+本阶段以正负金额定义统计贡献。零金额留不留在清洗库以及是否计入 Health 有效行仍待明确，清洗策略保持现状。非有限金额、非有限数量和小数数量的异常行为继续列为清洗健壮性问题。检索和 Health 文档数另待授权。
+
+
 ## AI 用法
 
 用户明确授权 P1.1，指定 KB-001 为核算依据、要求先红后绿，并告知 ChatGPT 已独立核对 API 契约、KB-001、`cleaning.py` 和 `tools.py`。Codex 编写并执行独立核算和回归测试，做最小修复、重建、实跑公开评测并记录结果。没有记录显示用户亲自运行了本轮实验。按订单号误删的假设经逐行比对得到验证，本轮没有记录到被实验推翻的 AI 业务诊断或错误修复。
+
+P1.2 由用户验收 P1.1、明确指标口径和零金额处理边界并授权实施。Codex 独立核算、编写红绿回归、修复 SQL、检查调用者和运行评测。本轮没有记录到被实验推翻的 AI 业务诊断或错误修复。
