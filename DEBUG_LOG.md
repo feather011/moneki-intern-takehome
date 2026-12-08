@@ -259,6 +259,14 @@ R01 的 KB-013#2 通过“外卖”“订单”“退款”等共享词从直接
 
 **修复与验证**。内部 `search` 默认保持过滤边界。仅 `Service.retrieve` 请求公开补齐，当 eligible 块不够时把被过滤的索引片段作为零分补齐，响应增加 `padded=true, eligible=false` 标志，供调用者识别。已选中的非补齐候选仍按原分数排序，补齐不进入内部 `SearchResult.ranked`。返回结果均带这两个布尔标志。测试经真实 FastAPI TestClient 调用，并与原 API 测试合计 19 通过。红测为 `test_public_api_fills_after_filter_without_admitting_padding_as_evidence`，执行 `python -m pytest -p no:cacheprovider -q starter/tests/test_retrieval_contract.py starter/tests/test_api.py`。不同业务消费方应检查补齐及适用标志，不能把零分补齐当作现行有效依据。
 
+## P3 · 替换数据及语料的真实服务实验
+
+用临时目录构造 2 家新门店、2 种新商品、不同订单和金额，包含重复明细、多商品订单、跨日退款、零金额及日期、金额、数量、外键脏值。人工计算的 8 月 1–4 日净额 31 元、退款 15 元、有效订单 2、客单价 15.50、销量 3。官方 `python -m kbqa.rebuild` 生成临时清洗库与索引，再通过真实 Uvicorn HTTP 检查四个接口，Health 为 4 行销售及退款，逐日净额为 38、0、−15、8。临时知识库含自定义别名、现行与旧制度、Markdown、GB18030 TXT 和 HTML。验证现行与历史查询后停止服务，修改、新增和删除文件，重新执行重建与启动，检索只见更新后的语料。`starter/tests/test_replacement_integration.py::test_replacement_corpus_rebuild_and_live_api` 实跑 1 通过。此样本是人工构造的端到端检查，不能代表招聘方第二套语料的覆盖程度。
+
+## P3 · 提交映射
+
+P2.1 四个独立修复依次为 `e5d584b`（缓存）、`a13c27d`（格式和编号）、`a7bca4a`（全部块）、`a17ca8c`（Health）。P3 英文别名修复 `b22a7ab`、非有限金额及数量修复 `3bf7b8a`、零金额分类修复 `963fd37`、过滤不足时公开检索补齐修复 `e4a7ba7`。
+
 ## AI 用法
 
 用户明确授权 P1.1，指定 KB-001 为核算依据、要求先红后绿，并告知 ChatGPT 已独立核对 API 契约、KB-001、`cleaning.py` 和 `tools.py`。Codex 编写并执行独立核算和回归测试，做最小修复、重建、实跑公开评测并记录结果。没有记录显示用户亲自运行了本轮实验。按订单号误删的假设经逐行比对得到验证，本轮没有记录到被实验推翻的 AI 业务诊断或错误修复。
