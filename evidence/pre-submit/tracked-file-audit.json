@@ -1,0 +1,41 @@
+{
+  "tracked_file_count": 164,
+  "largest_tracked_files": [
+    {
+      "bytes": 1003520,
+      "path": "data/pos.db"
+    },
+    {
+      "bytes": 874905,
+      "path": "data/sales.csv"
+    },
+    {
+      "bytes": 146692,
+      "path": "evidence/phase-2.2/trace-after.json"
+    },
+    {
+      "bytes": 82698,
+      "path": "evidence/phase-1.2/audit-after.json"
+    },
+    {
+      "bytes": 82696,
+      "path": "evidence/phase-1.2/audit-before.json"
+    },
+    {
+      "bytes": 71051,
+      "path": "eval/run_eval.py"
+    },
+    {
+      "bytes": 66398,
+      "path": "eval/tests/test_run_eval.py"
+    },
+    {
+      "bytes": 50119,
+      "path": "evidence/phase-2.2/trace-before.json"
+    }
+  ],
+  "tracked_evidence_bytes": 741293,
+  "common_generated_or_secret_paths": [],
+  "credential_pattern_matches": [],
+  "note": "Pattern scan only, does not prove that every possible secret is absent."
+}

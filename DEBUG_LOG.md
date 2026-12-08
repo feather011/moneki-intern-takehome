@@ -294,6 +294,14 @@ Python 3.12.10 环境完整 Pytest 连跑两次，结果均为 169 passed、1 fa
 4. 读 `tokenizer.py`、`aliases.py:mentions/strict_mentions`、`retriever.py:search`，解释中文词项、英文简称歧义、过滤和公开 API 零分补齐。
 5. 从本日志 P1.1 的真实订单样本、P1.2 的同库独立核算、P2.1 的 25→32→35 文档和 35→186 块、P2.2 的红绿结果讲定位过程，再说明 P3 替换语料与环境限制。
 
+## 提交前锁定依赖与干净验证
+
+基于先前通过测试的 Windows Python 3.12.12 环境，核对 FastAPI、Uvicorn、httpx、pytest 的安装元数据依赖链，将直接和传递依赖版本写入 `starter/requirements.txt`。`colorama` 由 pytest 在 Windows 需要，使用 `sys_platform == "win32"` 条件。README 两套安装命令使用此文件。旧 `starter/.cache/index.json` 是官方原始提交中的可重建旧缓存，当前代码使用 `VAR_DIR/index.json`，从当前版本移除，历史保留。
+
+提交 `f387924` 的新本地克隆使用全新 Python 3.12.12 虚拟环境，按 README 安装锁定文件，`pip check` 返回 `No broken requirements found`。按 README 的 Windows 重建命令执行，得到 18,168 行、35 文档、186 块。全量 Pytest `170 passed, 1 warning, 36 subtests passed in 69.32s`。真实 Uvicorn 和官方脚本评测 `22.00 / 22.00`，指标 6/6、检索 15/15、Health 1/1。精简可访问证据位于 `evidence/pre-submit/`。提交 `f387924` 之后的变更仅补充此次验证文档和证据。
+
+Python 3.12.10 两次出现官方评测器大响应自测 WinError 10054 的原始记录保留在 `evidence/phase-3/clean-pytest-first.txt`、`clean-pytest-retry.txt`，Python 版本本身是否为原因没有得到确认。通过 Git 对照初始提交，`eval/`、`data/`、`knowledge_base/` 已跟踪内容一致。检查当前跟踪文件，没有虚拟环境、运行缓存或常见凭据格式的匹配。模式扫描不能保证发现所有类型的凭据。
+
 ## AI 用法
 
 用户明确授权 P1.1，指定 KB-001 为核算依据、要求先红后绿，并告知 ChatGPT 已独立核对 API 契约、KB-001、`cleaning.py` 和 `tools.py`。Codex 编写并执行独立核算和回归测试，做最小修复、重建、实跑公开评测并记录结果。没有记录显示用户亲自运行了本轮实验。按订单号误删的假设经逐行比对得到验证，本轮没有记录到被实验推翻的 AI 业务诊断或错误修复。
