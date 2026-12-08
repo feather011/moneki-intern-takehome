@@ -136,6 +136,11 @@ class BM25Index:
         hit = sum(self._weight_of(term) for term in unique if term in chunk_terms)
         return hit / total
 
+    @property
+    def indexed_doc_count(self) -> int:
+        # 只统计至少有一个索引片段的文档，不能用目录或元数据的总数。
+        return len({chunk.doc_id for chunk in self.chunks})
+
     def chunks_of(self, doc_id: str) -> list[Chunk]:
         return [chunk for chunk in self.chunks if chunk.doc_id == doc_id]
 

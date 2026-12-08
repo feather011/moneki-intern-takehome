@@ -21,7 +21,7 @@ def main() -> int:
     # 缓存还有效就不用重算，省几秒。
     index = load_index(settings.kb_dir, settings.index_path)
     print("索引完成：%d 篇文档，%d 个片段，缓存键 %s" % (
-        len(index.docs_meta), len(index.chunks), index.key[:12]
+        index.indexed_doc_count, len(index.chunks), index.key[:12]
     ))
     for warning in index.warnings:
         print("告警：%s" % warning)
