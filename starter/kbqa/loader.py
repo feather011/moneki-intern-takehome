@@ -10,6 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Optional
 
+LOADER_VERSION = "loader-1"
 SUPPORTED_SUFFIXES = {".md", ".markdown"}
 
 #: 文件名开头的编号就是 doc_id，与文件格式无关（契约 §0）。
@@ -236,8 +237,7 @@ def load_document(path: Path) -> Optional[Document]:
         text = parser.text()
         meta = {"title": html_title.split("-")[0].strip() or html_title}
 
-    match = _DOC_ID.match(path.name)
-    doc_id = str(meta.get("doc_id") or (match.group(1) if match else "")).strip()
+    doc_id = str(meta.get("doc_id") or filename_doc_id(path)).strip()
     if not doc_id:
         return None
 
@@ -275,6 +275,21 @@ def _guess_type(filename: str, text: str) -> str:
     return "文档"
 
 
+def knowledge_files(kb_dir: Path) -> list[Path]:
+    """按相对路径排序，向加载和缓存校验提供相同的文件范围。"""
+    return sorted(
+        (path for path in kb_dir.rglob("*")
+         if path.is_file() and not path.name.startswith(".")
+         and path.suffix.lower() in SUPPORTED_SUFFIXES),
+        key=lambda path: path.relative_to(kb_dir).as_posix(),
+    )
+
+
+def filename_doc_id(path: Path) -> str:
+    match = _DOC_ID.match(path.name)
+    return match.group(1) if match else ""
+
+
 def load_knowledge_base(kb_dir: Path) -> tuple[list[Document], list[str]]:
     """加载整个知识库目录，返回（文档列表，告警列表）。"""
     documents: list[Document] = []
@@ -282,11 +297,7 @@ def load_knowledge_base(kb_dir: Path) -> tuple[list[Document], list[str]]:
     seen: dict[str, Path] = {}
     if not kb_dir.exists():
         return documents, ["知识库目录不存在：%s" % kb_dir]
-    for path in sorted(kb_dir.rglob("*")):
-        if not path.is_file() or path.name.startswith("."):
-            continue
-        if path.suffix.lower() not in SUPPORTED_SUFFIXES:
-            continue
+    for path in knowledge_files(kb_dir):
         document = load_document(path)
         if document is None:
             warnings.append("跳过没有 KB 编号的文件：%s" % path.name)

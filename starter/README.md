@@ -19,6 +19,7 @@ make rebuild DATA_DIR=/path/to/data KB_DIR=/path/to/knowledge_base
 ```
 
 `DATA_DIR`、`KB_DIR`、`VAR_DIR` 也可以直接作为环境变量传给 `make run`。
+清洗库和索引缓存分别写入 `VAR_DIR/clean.db` 与 `VAR_DIR/index.json`，默认使用 `starter/var/`。
 
 ## 目录
 
