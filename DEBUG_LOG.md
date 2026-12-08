@@ -267,8 +267,37 @@ R01 的 KB-013#2 通过“外卖”“订单”“退款”等共享词从直接
 
 P2.1 四个独立修复依次为 `e5d584b`（缓存）、`a13c27d`（格式和编号）、`a7bca4a`（全部块）、`a17ca8c`（Health）。P3 英文别名修复 `b22a7ab`、非有限金额及数量修复 `3bf7b8a`、零金额分类修复 `963fd37`、过滤不足时公开检索补齐修复 `e4a7ba7`。
 
+## 第一轮干净环境交付核验
+
+对提交 `c612d6b` 创建本地独立克隆，使用 Python 3.12.10 新建虚拟环境并安装 `starter/requirements.txt`，包源安装成功，FastAPI 0.165.2、Uvicorn 0.56.0、httpx 0.29.0、pytest 9.2.0。没有配置模型 Key。克隆内执行 `python -m kbqa.rebuild`，获得有效销售及退款 18,168 行、35 篇索引文档、186 块。通过真实 Uvicorn HTTP 运行完整公开评测，指标 6/6、检索 15/15、Health 1/1，总分 22/22。
+
+Python 3.12.10 环境完整 Pytest 连跑两次，结果均为 169 passed、1 failed、36 subtests passed。失败项是官方 `eval/tests/test_run_eval.py::TestAdversarialResponses::test_huge_response_body`，其独立假服务返回 WinError 10054，断言要求错误文本包含 MB。单独运行同样失败。改用新建的 Python 3.12.12 虚拟环境，相同单项 1 passed，完整测试 **170 passed、0 failed、36 subtests passed、1 条 Starlette 弃用警告**。评测器及测试源码没有修改。当前证据只能确认两次 Python 3.12.10 环境出现连接重置、另一个 Python 环境通过，尚不能确定是 Python 补丁版本本身导致。依赖未锁定，干净安装可能取得不同版本。
+
+对照官方原始提交 `3af4d5c` 执行 `git diff 3af4d5c HEAD --exit-code -- eval data knowledge_base`，已跟踪内容一致。人工替换语料和完整测试入口均已随 `starter/tests/` 提交。
+
+### P2.1 修复前测试证据索引
+
+以下名称和计数直接摘自当时的失败输出，运行入口均为 `python -m pytest -p no:cacheprovider -q` 加对应路径。原始缺陷版本与修复提交在 Git 历史中可见。
+
+| 缺陷 | 修复前失败的测试 | 修复前 / 修复后 |
+|---|---|---|
+| 缓存 `e5d584b` | `test_cache_tracks_document_edits_additions_and_deletions`、`test_cache_key_uses_relative_paths_and_sorted_inputs`、`test_missing_and_damaged_cache_is_rebuilt[null]`、`[[]]`、`test_official_rebuild_uses_replacement_corpus` | 5 failed、3 passed / 8 passed |
+| 加载 `a13c27d` | `test_loads_markdown_utf8_gb18030_and_visible_html`、`test_filename_is_authoritative_and_unnumbered_file_excluded` | 2 failed / 与前置测试合计 10 passed |
+| 块覆盖 `a7bca4a` | `test_index_keeps_all_chunker_output`、`test_persisted_index_retains_every_section_after_reload` | 2 failed / 与前置测试合计 12 passed |
+| Health `a17ca8c` | `test_health_counts_docs_with_chunks_not_files_or_metadata` | 1 failed / 与前置测试合计 13 passed |
+
+### 面试阅读顺序
+
+1. 从 `starter/kbqa/server.py` 和 `service.py` 理解四个接口到业务实现的路径。
+2. 读 `cleaning.py:clean_rows` 和 `tools.py:query_metrics/daily_metrics`，说明七字段去重、退款日期、订单计数和空日期。
+3. 读 `loader.py`、`chunker.py`、`index.py:content_key/build_index/load_index`，说明格式、全部块和换语料时缓存如何失效。
+4. 读 `tokenizer.py`、`aliases.py:mentions/strict_mentions`、`retriever.py:search`，解释中文词项、英文简称歧义、过滤和公开 API 零分补齐。
+5. 从本日志 P1.1 的真实订单样本、P1.2 的同库独立核算、P2.1 的 25→32→35 文档和 35→186 块、P2.2 的红绿结果讲定位过程，再说明 P3 替换语料与环境限制。
+
 ## AI 用法
 
 用户明确授权 P1.1，指定 KB-001 为核算依据、要求先红后绿，并告知 ChatGPT 已独立核对 API 契约、KB-001、`cleaning.py` 和 `tools.py`。Codex 编写并执行独立核算和回归测试，做最小修复、重建、实跑公开评测并记录结果。没有记录显示用户亲自运行了本轮实验。按订单号误删的假设经逐行比对得到验证，本轮没有记录到被实验推翻的 AI 业务诊断或错误修复。
 
 P1.2 由用户验收 P1.1、明确指标口径和零金额处理边界并授权实施。Codex 独立核算、编写红绿回归、修复 SQL、检查调用者和运行评测。本轮没有记录到被实验推翻的 AI 业务诊断或错误修复。
+
+P3 中用户批准合并别名可靠性、接口契约和交付核验，指定受保护目录和逐缺陷提交边界。Codex 设计并运行测试、实现修复、创建本地提交和执行干净克隆验证。没有证据表明用户亲自运行这些实验。此前 P2.2 曾写错停用词预期、拆开下划线标识符并遗漏夹具污染，已经在 P2.2 节按实际红绿结果记录。
