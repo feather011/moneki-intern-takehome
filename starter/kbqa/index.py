@@ -16,7 +16,7 @@ from .chunker import CHUNKER_VERSION, Chunk, chunk_documents
 from .loader import LOADER_VERSION, Document, filename_doc_id, knowledge_files, load_knowledge_base
 from .tokenizer import TOKENIZER_VERSION, tokenize
 
-INDEX_VERSION = "bm25-3"
+INDEX_VERSION = "bm25-4"
 K1 = 1.5
 B = 0.75
 
@@ -168,7 +168,8 @@ class BM25Index:
 def build_index(kb_dir: Path) -> BM25Index:
     key = content_key(kb_dir)
     documents, warnings = load_knowledge_base(kb_dir)
-    chunks = list({chunk.doc_id: chunk for chunk in chunk_documents(documents)}.values())
+    # 一个文档可有多个唯一 chunk_id，不能按 doc_id 覆盖其他片段。
+    chunks = chunk_documents(documents)
     docs_meta = {document.doc_id: document.meta() for document in documents}
     aliases = build_alias_table(documents)
     texts = {document.doc_id: document.text for document in documents}
