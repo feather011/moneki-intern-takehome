@@ -4,7 +4,7 @@ Python 服务从 POS SQLite 重建清洗明细，从知识库生成 BM25 检索�
 
 ## 环境
 
-需要 Python 3.12。服务依赖 FastAPI、Uvicorn 和 httpx，测试使用 pytest，依赖列表在 `starter/requirements.txt`。安装依赖需要访问已配置的 Python 包源。运行、重建和公开评测只使用本地数据与知识库，无需 API Key 或模型服务。
+需要 Python 3.12，干净环境验证使用 Python 3.12.12。服务依赖 FastAPI、Uvicorn 和 httpx，测试使用 pytest，直接依赖和必要的传递依赖按验证版本锁定在 `starter/requirements.txt`。安装依赖需要访问已配置的 Python 包源。运行、重建和公开评测只使用本地数据与知识库，无需 API Key 或模型服务。
 
 ### Windows PowerShell
 
