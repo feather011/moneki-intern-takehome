@@ -1,0 +1,15 @@
+......F...                                                               [100%]
+================================== FAILURES ===================================
+________________ test_content_tokens_excludes_only_stop_terms _________________
+
+    def test_content_tokens_excludes_only_stop_terms():
+>       assert content_tokens("的了退款和申请") == ["退", "款", "申", "请", "退款", "款和", "和申", "申请"]
+E       AssertionError: assert ['退', '款', '申...款', '款和', ...] == ['退', '款', '申...款', '款和', ...]
+E
+E         At index 3 diff: '了退' != '请'
+E         Use -v to get more diff
+
+starter\tests\test_tokenizer_retrieval.py:31: AssertionError
+=========================== short test summary info ===========================
+FAILED starter/tests/test_tokenizer_retrieval.py::test_content_tokens_excludes_only_stop_terms
+1 failed, 9 passed in 0.26s

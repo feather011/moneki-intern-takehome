@@ -1,0 +1,275 @@
+..FFFFF                                                                  [100%]
+================================== FAILURES ===================================
+_____ test_clean_rows_deduplicates_normalized_details[different-product] ______
+
+changes = {'product_id': 'P02'}
+additional_row = ('TEST-01', '2026-06-18', 'S01', 'P02', 1, 3800, ...)
+
+    @pytest.mark.parametrize(
+        ("changes", "additional_row"),
+        [
+            pytest.param({}, None, id="identical-detail"),
+            pytest.param(
+                {"date": "18-06-2026", "store_id": " s01 ", "product_id": "p01 ",
+                 "qty": "01", "amount": " ¥38.0 "},
+                None,
+                id="equivalent-after-normalization",
+            ),
+            pytest.param(
+                {"product_id": "P02"},
+                ("TEST-01", "2026-06-18", "S01", "P02", 1, 3800, "微信", 0),
+                id="different-product",
+            ),
+            pytest.param(
+                {"amount": "30.00"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 1, 3000, "微信", 0),
+                id="different-amount",
+            ),
+            pytest.param(
+                {"qty": "2"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 2, 3800, "微信", 0),
+                id="different-quantity",
+            ),
+            pytest.param(
+                {"date": "2026-06-19", "amount": "-38.00"},
+                ("TEST-01", "2026-06-19", "S01", "P01", 1, -3800, "微信", 1),
+                id="refund-with-original-order-id",
+            ),
+            pytest.param(
+                {"amount": "-38.00"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 1, -3800, "微信", 1),
+                id="same-day-refund",
+            ),
+        ],
+    )
+    def test_clean_rows_deduplicates_normalized_details(changes, additional_row):
+        rows, report = clean_rows([SALE, SALE | changes], {"S01"}, {"P01", "P02"})
+
+        expected = [NORMALIZED_SALE] if additional_row is None else [NORMALIZED_SALE, additional_row]
+>       assert rows == expected
+E       AssertionError: assert [('TEST-01', ...1, 3800, ...)] == [('TEST-01', ...1, 3800, ...)]
+E
+E         Right contains one more item: ('TEST-01', '2026-06-18', 'S01', 'P02', 1, 3800, ...)
+E         Use -v to get more diff
+
+starter\tests\test_cleaning.py:61: AssertionError
+______ test_clean_rows_deduplicates_normalized_details[different-amount] ______
+
+changes = {'amount': '30.00'}
+additional_row = ('TEST-01', '2026-06-18', 'S01', 'P01', 1, 3000, ...)
+
+    @pytest.mark.parametrize(
+        ("changes", "additional_row"),
+        [
+            pytest.param({}, None, id="identical-detail"),
+            pytest.param(
+                {"date": "18-06-2026", "store_id": " s01 ", "product_id": "p01 ",
+                 "qty": "01", "amount": " ¥38.0 "},
+                None,
+                id="equivalent-after-normalization",
+            ),
+            pytest.param(
+                {"product_id": "P02"},
+                ("TEST-01", "2026-06-18", "S01", "P02", 1, 3800, "微信", 0),
+                id="different-product",
+            ),
+            pytest.param(
+                {"amount": "30.00"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 1, 3000, "微信", 0),
+                id="different-amount",
+            ),
+            pytest.param(
+                {"qty": "2"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 2, 3800, "微信", 0),
+                id="different-quantity",
+            ),
+            pytest.param(
+                {"date": "2026-06-19", "amount": "-38.00"},
+                ("TEST-01", "2026-06-19", "S01", "P01", 1, -3800, "微信", 1),
+                id="refund-with-original-order-id",
+            ),
+            pytest.param(
+                {"amount": "-38.00"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 1, -3800, "微信", 1),
+                id="same-day-refund",
+            ),
+        ],
+    )
+    def test_clean_rows_deduplicates_normalized_details(changes, additional_row):
+        rows, report = clean_rows([SALE, SALE | changes], {"S01"}, {"P01", "P02"})
+
+        expected = [NORMALIZED_SALE] if additional_row is None else [NORMALIZED_SALE, additional_row]
+>       assert rows == expected
+E       AssertionError: assert [('TEST-01', ...1, 3800, ...)] == [('TEST-01', ...1, 3000, ...)]
+E
+E         Right contains one more item: ('TEST-01', '2026-06-18', 'S01', 'P01', 1, 3000, ...)
+E         Use -v to get more diff
+
+starter\tests\test_cleaning.py:61: AssertionError
+_____ test_clean_rows_deduplicates_normalized_details[different-quantity] _____
+
+changes = {'qty': '2'}
+additional_row = ('TEST-01', '2026-06-18', 'S01', 'P01', 2, 3800, ...)
+
+    @pytest.mark.parametrize(
+        ("changes", "additional_row"),
+        [
+            pytest.param({}, None, id="identical-detail"),
+            pytest.param(
+                {"date": "18-06-2026", "store_id": " s01 ", "product_id": "p01 ",
+                 "qty": "01", "amount": " ¥38.0 "},
+                None,
+                id="equivalent-after-normalization",
+            ),
+            pytest.param(
+                {"product_id": "P02"},
+                ("TEST-01", "2026-06-18", "S01", "P02", 1, 3800, "微信", 0),
+                id="different-product",
+            ),
+            pytest.param(
+                {"amount": "30.00"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 1, 3000, "微信", 0),
+                id="different-amount",
+            ),
+            pytest.param(
+                {"qty": "2"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 2, 3800, "微信", 0),
+                id="different-quantity",
+            ),
+            pytest.param(
+                {"date": "2026-06-19", "amount": "-38.00"},
+                ("TEST-01", "2026-06-19", "S01", "P01", 1, -3800, "微信", 1),
+                id="refund-with-original-order-id",
+            ),
+            pytest.param(
+                {"amount": "-38.00"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 1, -3800, "微信", 1),
+                id="same-day-refund",
+            ),
+        ],
+    )
+    def test_clean_rows_deduplicates_normalized_details(changes, additional_row):
+        rows, report = clean_rows([SALE, SALE | changes], {"S01"}, {"P01", "P02"})
+
+        expected = [NORMALIZED_SALE] if additional_row is None else [NORMALIZED_SALE, additional_row]
+>       assert rows == expected
+E       AssertionError: assert [('TEST-01', ...1, 3800, ...)] == [('TEST-01', ...2, 3800, ...)]
+E
+E         Right contains one more item: ('TEST-01', '2026-06-18', 'S01', 'P01', 2, 3800, ...)
+E         Use -v to get more diff
+
+starter\tests\test_cleaning.py:61: AssertionError
+_ test_clean_rows_deduplicates_normalized_details[refund-with-original-order-id] _
+
+changes = {'date': '2026-06-19', 'amount': '-38.00'}
+additional_row = ('TEST-01', '2026-06-19', 'S01', 'P01', 1, -3800, ...)
+
+    @pytest.mark.parametrize(
+        ("changes", "additional_row"),
+        [
+            pytest.param({}, None, id="identical-detail"),
+            pytest.param(
+                {"date": "18-06-2026", "store_id": " s01 ", "product_id": "p01 ",
+                 "qty": "01", "amount": " ¥38.0 "},
+                None,
+                id="equivalent-after-normalization",
+            ),
+            pytest.param(
+                {"product_id": "P02"},
+                ("TEST-01", "2026-06-18", "S01", "P02", 1, 3800, "微信", 0),
+                id="different-product",
+            ),
+            pytest.param(
+                {"amount": "30.00"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 1, 3000, "微信", 0),
+                id="different-amount",
+            ),
+            pytest.param(
+                {"qty": "2"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 2, 3800, "微信", 0),
+                id="different-quantity",
+            ),
+            pytest.param(
+                {"date": "2026-06-19", "amount": "-38.00"},
+                ("TEST-01", "2026-06-19", "S01", "P01", 1, -3800, "微信", 1),
+                id="refund-with-original-order-id",
+            ),
+            pytest.param(
+                {"amount": "-38.00"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 1, -3800, "微信", 1),
+                id="same-day-refund",
+            ),
+        ],
+    )
+    def test_clean_rows_deduplicates_normalized_details(changes, additional_row):
+        rows, report = clean_rows([SALE, SALE | changes], {"S01"}, {"P01", "P02"})
+
+        expected = [NORMALIZED_SALE] if additional_row is None else [NORMALIZED_SALE, additional_row]
+>       assert rows == expected
+E       AssertionError: assert [('TEST-01', ...1, 3800, ...)] == [('TEST-01', ..., -3800, ...)]
+E
+E         Right contains one more item: ('TEST-01', '2026-06-19', 'S01', 'P01', 1, -3800, ...)
+E         Use -v to get more diff
+
+starter\tests\test_cleaning.py:61: AssertionError
+______ test_clean_rows_deduplicates_normalized_details[same-day-refund] _______
+
+changes = {'amount': '-38.00'}
+additional_row = ('TEST-01', '2026-06-18', 'S01', 'P01', 1, -3800, ...)
+
+    @pytest.mark.parametrize(
+        ("changes", "additional_row"),
+        [
+            pytest.param({}, None, id="identical-detail"),
+            pytest.param(
+                {"date": "18-06-2026", "store_id": " s01 ", "product_id": "p01 ",
+                 "qty": "01", "amount": " ¥38.0 "},
+                None,
+                id="equivalent-after-normalization",
+            ),
+            pytest.param(
+                {"product_id": "P02"},
+                ("TEST-01", "2026-06-18", "S01", "P02", 1, 3800, "微信", 0),
+                id="different-product",
+            ),
+            pytest.param(
+                {"amount": "30.00"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 1, 3000, "微信", 0),
+                id="different-amount",
+            ),
+            pytest.param(
+                {"qty": "2"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 2, 3800, "微信", 0),
+                id="different-quantity",
+            ),
+            pytest.param(
+                {"date": "2026-06-19", "amount": "-38.00"},
+                ("TEST-01", "2026-06-19", "S01", "P01", 1, -3800, "微信", 1),
+                id="refund-with-original-order-id",
+            ),
+            pytest.param(
+                {"amount": "-38.00"},
+                ("TEST-01", "2026-06-18", "S01", "P01", 1, -3800, "微信", 1),
+                id="same-day-refund",
+            ),
+        ],
+    )
+    def test_clean_rows_deduplicates_normalized_details(changes, additional_row):
+        rows, report = clean_rows([SALE, SALE | changes], {"S01"}, {"P01", "P02"})
+
+        expected = [NORMALIZED_SALE] if additional_row is None else [NORMALIZED_SALE, additional_row]
+>       assert rows == expected
+E       AssertionError: assert [('TEST-01', ...1, 3800, ...)] == [('TEST-01', ..., -3800, ...)]
+E
+E         Right contains one more item: ('TEST-01', '2026-06-18', 'S01', 'P01', 1, -3800, ...)
+E         Use -v to get more diff
+
+starter\tests\test_cleaning.py:61: AssertionError
+=========================== short test summary info ===========================
+FAILED starter/tests/test_cleaning.py::test_clean_rows_deduplicates_normalized_details[different-product]
+FAILED starter/tests/test_cleaning.py::test_clean_rows_deduplicates_normalized_details[different-amount]
+FAILED starter/tests/test_cleaning.py::test_clean_rows_deduplicates_normalized_details[different-quantity]
+FAILED starter/tests/test_cleaning.py::test_clean_rows_deduplicates_normalized_details[refund-with-original-order-id]
+FAILED starter/tests/test_cleaning.py::test_clean_rows_deduplicates_normalized_details[same-day-refund]
+5 failed, 2 passed in 0.29s
+exit_code=1

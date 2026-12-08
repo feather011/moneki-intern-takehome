@@ -1,0 +1,36 @@
+{
+  "files": 36,
+  "numbered_by_suffix": {
+    ".md": 32,
+    ".txt": 2,
+    ".html": 1
+  },
+  "tracked_cache_docs": 25,
+  "cold_docs": 32,
+  "tracked_cache_missing": [
+    "KB-011",
+    "KB-013",
+    "KB-022",
+    "KB-025",
+    "KB-026",
+    "KB-027",
+    "KB-028",
+    "KB-029",
+    "KB-061",
+    "KB-062"
+  ],
+  "markdown_recovered_by_cold_build": [
+    "KB-011",
+    "KB-013",
+    "KB-025",
+    "KB-026",
+    "KB-027",
+    "KB-028",
+    "KB-029"
+  ],
+  "still_missing_after_cold_build": {
+    "KB-022": ".txt",
+    "KB-061": ".html",
+    "KB-062": ".txt"
+  }
+}

@@ -1,0 +1,217 @@
+FFF..FF.F                                                                [100%]
+================================== FAILURES ===================================
+___________ test_summary_metrics[multi-product-and-same-day-refund] ___________
+
+data_tools = <kbqa.tools.DataTools object at 0x0000028EE5B83650>
+start = '2026-06-01', end = '2026-06-01', product = None
+expected = (3.01, 1.0, 2, 1.51, 4)
+
+    @pytest.mark.parametrize(
+        ("start", "end", "product", "expected"),
+        [
+            # 3 条销售明细属于 2 单，另有同一订单的 100 分退款。
+            pytest.param("2026-06-01", "2026-06-01", None, (3.01, 1.00, 2, 1.51, 4),
+                         id="multi-product-and-same-day-refund"),
+            pytest.param("2026-06-03", "2026-06-03", None, (-1.01, 1.01, 0, None, -1),
+                         id="cross-day-refund-only"),
+            # 筛掉 P02、S02 和 5 日销售，保留 P01 的跨日退款，不计 2 日零金额行。
+            pytest.param("2026-06-01", "2026-06-03", " p01 ", (1.00, 1.01, 2, 0.50, 2),
+                         id="date-store-product-filters"),
+            pytest.param("2026-06-06", "2026-06-07", None, (0.0, 0.0, 0, None, 0),
+                         id="empty-date-range"),
+            pytest.param("2026-06-10", "2026-06-10", None, (2.01, 0.0, 2, 1.01, 2),
+                         id="half-cent-rounds-up"),
+            pytest.param("2026-06-02", "2026-06-02", None, (0.0, 0.0, 0, None, 0),
+                         id="zero-amount-is-not-a-sale"),
+        ],
+    )
+    def test_summary_metrics(data_tools, start, end, product, expected):
+        revenue, refund, orders, aov, qty = expected
+>       assert data_tools.query_metrics(start, end, " s01 ", product) == {
+            "start": start, "end": end, "store_id": " s01 ", "product_id": product,
+            "net_revenue": revenue, "refund_amount": refund, "orders": orders,
+            "aov": aov, "qty": qty,
+        }
+E       AssertionError: assert {'start': '20...d': None, ...} == {'start': '20...d': None, ...}
+E
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'qty': 5} != {'qty': 4}
+E         {'aov': 1.34} != {'aov': 1.51}
+E         {'refund_amount': 0.0} != {'refund_amount': 1.0}
+E         {'orders': 3} != {'orders': 2}
+E         {'net_revenue': 4.01} != {'net_revenue': 3.01}
+E         Use -v to get more diff
+
+starter\tests\test_metrics.py:62: AssertionError
+_________________ test_summary_metrics[cross-day-refund-only] _________________
+
+data_tools = <kbqa.tools.DataTools object at 0x0000028EE5BD0110>
+start = '2026-06-03', end = '2026-06-03', product = None
+expected = (-1.01, 1.01, 0, None, -1)
+
+    @pytest.mark.parametrize(
+        ("start", "end", "product", "expected"),
+        [
+            # 3 条销售明细属于 2 单，另有同一订单的 100 分退款。
+            pytest.param("2026-06-01", "2026-06-01", None, (3.01, 1.00, 2, 1.51, 4),
+                         id="multi-product-and-same-day-refund"),
+            pytest.param("2026-06-03", "2026-06-03", None, (-1.01, 1.01, 0, None, -1),
+                         id="cross-day-refund-only"),
+            # 筛掉 P02、S02 和 5 日销售，保留 P01 的跨日退款，不计 2 日零金额行。
+            pytest.param("2026-06-01", "2026-06-03", " p01 ", (1.00, 1.01, 2, 0.50, 2),
+                         id="date-store-product-filters"),
+            pytest.param("2026-06-06", "2026-06-07", None, (0.0, 0.0, 0, None, 0),
+                         id="empty-date-range"),
+            pytest.param("2026-06-10", "2026-06-10", None, (2.01, 0.0, 2, 1.01, 2),
+                         id="half-cent-rounds-up"),
+            pytest.param("2026-06-02", "2026-06-02", None, (0.0, 0.0, 0, None, 0),
+                         id="zero-amount-is-not-a-sale"),
+        ],
+    )
+    def test_summary_metrics(data_tools, start, end, product, expected):
+        revenue, refund, orders, aov, qty = expected
+>       assert data_tools.query_metrics(start, end, " s01 ", product) == {
+            "start": start, "end": end, "store_id": " s01 ", "product_id": product,
+            "net_revenue": revenue, "refund_amount": refund, "orders": orders,
+            "aov": aov, "qty": qty,
+        }
+E       AssertionError: assert {'start': '20...d': None, ...} == {'start': '20...d': None, ...}
+E
+E         Omitting 6 identical items, use -vv to show
+E         Differing items:
+E         {'qty': 0} != {'qty': -1}
+E         {'net_revenue': 0.0} != {'net_revenue': -1.01}
+E         {'refund_amount': 0.0} != {'refund_amount': 1.01}
+E         Use -v to get more diff
+
+starter\tests\test_metrics.py:62: AssertionError
+______________ test_summary_metrics[date-store-product-filters] _______________
+
+data_tools = <kbqa.tools.DataTools object at 0x0000028EE5BD00E0>
+start = '2026-06-01', end = '2026-06-03', product = ' p01 '
+expected = (1.0, 1.01, 2, 0.5, 2)
+
+    @pytest.mark.parametrize(
+        ("start", "end", "product", "expected"),
+        [
+            # 3 条销售明细属于 2 单，另有同一订单的 100 分退款。
+            pytest.param("2026-06-01", "2026-06-01", None, (3.01, 1.00, 2, 1.51, 4),
+                         id="multi-product-and-same-day-refund"),
+            pytest.param("2026-06-03", "2026-06-03", None, (-1.01, 1.01, 0, None, -1),
+                         id="cross-day-refund-only"),
+            # 筛掉 P02、S02 和 5 日销售，保留 P01 的跨日退款，不计 2 日零金额行。
+            pytest.param("2026-06-01", "2026-06-03", " p01 ", (1.00, 1.01, 2, 0.50, 2),
+                         id="date-store-product-filters"),
+            pytest.param("2026-06-06", "2026-06-07", None, (0.0, 0.0, 0, None, 0),
+                         id="empty-date-range"),
+            pytest.param("2026-06-10", "2026-06-10", None, (2.01, 0.0, 2, 1.01, 2),
+                         id="half-cent-rounds-up"),
+            pytest.param("2026-06-02", "2026-06-02", None, (0.0, 0.0, 0, None, 0),
+                         id="zero-amount-is-not-a-sale"),
+        ],
+    )
+    def test_summary_metrics(data_tools, start, end, product, expected):
+        revenue, refund, orders, aov, qty = expected
+>       assert data_tools.query_metrics(start, end, " s01 ", product) == {
+            "start": start, "end": end, "store_id": " s01 ", "product_id": product,
+            "net_revenue": revenue, "refund_amount": refund, "orders": orders,
+            "aov": aov, "qty": qty,
+        }
+E       AssertionError: assert {'start': '20... ' p01 ', ...} == {'start': '20... ' p01 ', ...}
+E
+E         Omitting 4 identical items, use -vv to show
+E         Differing items:
+E         {'qty': 102} != {'qty': 2}
+E         {'aov': 0.67} != {'aov': 0.5}
+E         {'refund_amount': 0.0} != {'refund_amount': 1.01}
+E         {'orders': 3} != {'orders': 2}
+E         {'net_revenue': 2.01} != {'net_revenue': 1.0}
+E         Use -v to get more diff
+
+starter\tests\test_metrics.py:62: AssertionError
+_______________ test_summary_metrics[zero-amount-is-not-a-sale] _______________
+
+data_tools = <kbqa.tools.DataTools object at 0x0000028EE5BD0BF0>
+start = '2026-06-02', end = '2026-06-02', product = None
+expected = (0.0, 0.0, 0, None, 0)
+
+    @pytest.mark.parametrize(
+        ("start", "end", "product", "expected"),
+        [
+            # 3 条销售明细属于 2 单，另有同一订单的 100 分退款。
+            pytest.param("2026-06-01", "2026-06-01", None, (3.01, 1.00, 2, 1.51, 4),
+                         id="multi-product-and-same-day-refund"),
+            pytest.param("2026-06-03", "2026-06-03", None, (-1.01, 1.01, 0, None, -1),
+                         id="cross-day-refund-only"),
+            # 筛掉 P02、S02 和 5 日销售，保留 P01 的跨日退款，不计 2 日零金额行。
+            pytest.param("2026-06-01", "2026-06-03", " p01 ", (1.00, 1.01, 2, 0.50, 2),
+                         id="date-store-product-filters"),
+            pytest.param("2026-06-06", "2026-06-07", None, (0.0, 0.0, 0, None, 0),
+                         id="empty-date-range"),
+            pytest.param("2026-06-10", "2026-06-10", None, (2.01, 0.0, 2, 1.01, 2),
+                         id="half-cent-rounds-up"),
+            pytest.param("2026-06-02", "2026-06-02", None, (0.0, 0.0, 0, None, 0),
+                         id="zero-amount-is-not-a-sale"),
+        ],
+    )
+    def test_summary_metrics(data_tools, start, end, product, expected):
+        revenue, refund, orders, aov, qty = expected
+>       assert data_tools.query_metrics(start, end, " s01 ", product) == {
+            "start": start, "end": end, "store_id": " s01 ", "product_id": product,
+            "net_revenue": revenue, "refund_amount": refund, "orders": orders,
+            "aov": aov, "qty": qty,
+        }
+E       AssertionError: assert {'start': '20...d': None, ...} == {'start': '20...d': None, ...}
+E
+E         Omitting 6 identical items, use -vv to show
+E         Differing items:
+E         {'orders': 1} != {'orders': 0}
+E         {'qty': 99} != {'qty': 0}
+E         {'aov': 0.0} != {'aov': None}
+E         Use -v to get more diff
+
+starter\tests\test_metrics.py:62: AssertionError
+_____________ test_daily_metrics_includes_refund_and_fills_dates ______________
+
+data_tools = <kbqa.tools.DataTools object at 0x0000028EE5B63FB0>
+
+    def test_daily_metrics_includes_refund_and_fills_dates(data_tools):
+>       assert data_tools.daily_metrics("2026-06-01", "2026-06-04", "S01", "P01") == {
+            "days": [
+                {"date": "2026-06-01", "net_revenue": 2.01, "orders": 2, "aov": 1.01},
+                {"date": "2026-06-02", "net_revenue": 0.0, "orders": 0, "aov": None},
+                {"date": "2026-06-03", "net_revenue": -1.01, "orders": 0, "aov": None},
+                {"date": "2026-06-04", "net_revenue": 0.0, "orders": 0, "aov": None},
+            ]
+        }
+E       AssertionError: assert {'days': [{'d...'aov': None}]} == {'days': [{'d...'aov': None}]}
+E
+E         Differing items:
+E         {'days': [{'date': '2026-06-01', 'net_revenue': 2.01, 'orders': 2, 'aov': 1.01}, {'date': '2026-06-02', 'net_revenue':...'net_revenue': -1.01, 'orders': 0, 'aov': None}, {'date': '2026-06-04', 'net_revenue': 0.0, 'orders': 0, 'aov': None}]} != {'days': [{'date': '2026-06-01', 'net_revenue': 2.01, 'orders': 2, 'aov': 1.01}, {'date': '2026-06-02', 'net_revenue':...'net_revenue': -1.01, 'orders': 0, 'aov': None}, {'date': '2026-06-04', 'net_revenue': 0.0, 'orders': 0, 'aov': None}]}
+E         Use -v to get more diff
+
+starter\tests\test_metrics.py:70: AssertionError
+_________________ test_summary_counts_order_once_across_days __________________
+
+data_tools = <kbqa.tools.DataTools object at 0x0000028EE5BD2F60>
+
+    def test_summary_counts_order_once_across_days(data_tools):
+        start, end = "2026-06-01", "2026-06-05"
+        summary = data_tools.query_metrics(start, end, "S01")
+        days = data_tools.daily_metrics(start, end, "S01")["days"]
+
+        # A 在 1 日和 5 日各有销售，区间只算一次，日订单数相加会重复。
+>       assert summary["orders"] == 2
+E       assert 5 == 2
+
+starter\tests\test_metrics.py:94: AssertionError
+=========================== short test summary info ===========================
+FAILED starter/tests/test_metrics.py::test_summary_metrics[multi-product-and-same-day-refund]
+FAILED starter/tests/test_metrics.py::test_summary_metrics[cross-day-refund-only]
+FAILED starter/tests/test_metrics.py::test_summary_metrics[date-store-product-filters]
+FAILED starter/tests/test_metrics.py::test_summary_metrics[zero-amount-is-not-a-sale]
+FAILED starter/tests/test_metrics.py::test_daily_metrics_includes_refund_and_fills_dates
+FAILED starter/tests/test_metrics.py::test_summary_counts_order_once_across_days
+6 failed, 3 passed in 0.65s
+exit_code=1

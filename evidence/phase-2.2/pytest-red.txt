@@ -1,0 +1,208 @@
+FFFF.FFFFF                                                               [100%]
+================================== FAILURES ===================================
+________ test_tokenize_boundaries[\u9000\u6b3e\u7533\u8bf7-expected0] _________
+
+text = '退款申请', expected = ['退', '款', '申', '请', '退款', '款申', ...]
+
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            ("退款申请", ["退", "款", "申", "请", "退款", "款申", "申请"]),
+            ("牛肉poke", ["牛", "肉", "牛肉", "poke"]),
+            ("Salmon,POKE!", ["salmon", "poke"]),
+            ("Ｓ０５和２０２６-０９-０１", ["s05", "和", "2026", "09", "01"]),
+            ("", []),
+            ("甲，乙 丙A丁", ["甲", "乙", "丙", "a", "丁"]),
+        ],
+    )
+    def test_tokenize_boundaries(text, expected):
+>       assert tokenize(text) == expected
+E       AssertionError: assert ['退款申请'] == ['退', '款', '申...款', '款申', ...]
+E
+E         At index 0 diff: '退款申请' != '退'
+E         Right contains 6 more items, first extra item: '款'
+E         Use -v to get more diff
+
+starter\tests\test_tokenizer_retrieval.py:27: AssertionError
+____________ test_tokenize_boundaries[\u725b\u8089poke-expected1] _____________
+
+text = '牛肉poke', expected = ['牛', '肉', '牛肉', 'poke']
+
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            ("退款申请", ["退", "款", "申", "请", "退款", "款申", "申请"]),
+            ("牛肉poke", ["牛", "肉", "牛肉", "poke"]),
+            ("Salmon,POKE!", ["salmon", "poke"]),
+            ("Ｓ０５和２０２６-０９-０１", ["s05", "和", "2026", "09", "01"]),
+            ("", []),
+            ("甲，乙 丙A丁", ["甲", "乙", "丙", "a", "丁"]),
+        ],
+    )
+    def test_tokenize_boundaries(text, expected):
+>       assert tokenize(text) == expected
+E       AssertionError: assert ['牛肉poke'] == ['牛', '肉', '牛肉', 'poke']
+E
+E         At index 0 diff: '牛肉poke' != '牛'
+E         Right contains 3 more items, first extra item: '肉'
+E         Use -v to get more diff
+
+starter\tests\test_tokenizer_retrieval.py:27: AssertionError
+______________ test_tokenize_boundaries[Salmon,POKE!-expected2] _______________
+
+text = 'Salmon,POKE!', expected = ['salmon', 'poke']
+
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            ("退款申请", ["退", "款", "申", "请", "退款", "款申", "申请"]),
+            ("牛肉poke", ["牛", "肉", "牛肉", "poke"]),
+            ("Salmon,POKE!", ["salmon", "poke"]),
+            ("Ｓ０５和２０２６-０９-０１", ["s05", "和", "2026", "09", "01"]),
+            ("", []),
+            ("甲，乙 丙A丁", ["甲", "乙", "丙", "a", "丁"]),
+        ],
+    )
+    def test_tokenize_boundaries(text, expected):
+>       assert tokenize(text) == expected
+E       AssertionError: assert ['salmon,poke!'] == ['salmon', 'poke']
+E
+E         At index 0 diff: 'salmon,poke!' != 'salmon'
+E         Right contains one more item: 'poke'
+E         Use -v to get more diff
+
+starter\tests\test_tokenizer_retrieval.py:27: AssertionError
+_ test_tokenize_boundaries[\uff33\uff10\uff15\u548c\uff12\uff10\uff12\uff16-\uff10\uff19-\uff10\uff11-expected3] _
+
+text = 'Ｓ０５和２０２６-０９-０１', expected = ['s05', '和', '2026', '09', '01']
+
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            ("退款申请", ["退", "款", "申", "请", "退款", "款申", "申请"]),
+            ("牛肉poke", ["牛", "肉", "牛肉", "poke"]),
+            ("Salmon,POKE!", ["salmon", "poke"]),
+            ("Ｓ０５和２０２６-０９-０１", ["s05", "和", "2026", "09", "01"]),
+            ("", []),
+            ("甲，乙 丙A丁", ["甲", "乙", "丙", "a", "丁"]),
+        ],
+    )
+    def test_tokenize_boundaries(text, expected):
+>       assert tokenize(text) == expected
+E       AssertionError: assert ['s05和2026-09-01'] == ['s05', '和', ...', '09', '01']
+E
+E         At index 0 diff: 's05和2026-09-01' != 's05'
+E         Right contains 4 more items, first extra item: '和'
+E         Use -v to get more diff
+
+starter\tests\test_tokenizer_retrieval.py:27: AssertionError
+____ test_tokenize_boundaries[\u7532\uff0c\u4e59 \u4e19A\u4e01-expected5] _____
+
+text = '甲，乙 丙A丁', expected = ['甲', '乙', '丙', 'a', '丁']
+
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            ("退款申请", ["退", "款", "申", "请", "退款", "款申", "申请"]),
+            ("牛肉poke", ["牛", "肉", "牛肉", "poke"]),
+            ("Salmon,POKE!", ["salmon", "poke"]),
+            ("Ｓ０５和２０２６-０９-０１", ["s05", "和", "2026", "09", "01"]),
+            ("", []),
+            ("甲，乙 丙A丁", ["甲", "乙", "丙", "a", "丁"]),
+        ],
+    )
+    def test_tokenize_boundaries(text, expected):
+>       assert tokenize(text) == expected
+E       AssertionError: assert ['甲,乙', '丙a丁'] == ['甲', '乙', '丙', 'a', '丁']
+E
+E         At index 0 diff: '甲,乙' != '甲'
+E         Right contains 3 more items, first extra item: '丙'
+E         Use -v to get more diff
+
+starter\tests\test_tokenizer_retrieval.py:27: AssertionError
+________________ test_content_tokens_excludes_only_stop_terms _________________
+
+    def test_content_tokens_excludes_only_stop_terms():
+>       assert content_tokens("的了退款和申请") == ["退", "款", "申", "请", "退款", "款和", "和申", "申请"]
+E       AssertionError: assert ['的了退款和申请'] == ['退', '款', '申...款', '款和', ...]
+E
+E         At index 0 diff: '的了退款和申请' != '退'
+E         Right contains 7 more items, first extra item: '款'
+E         Use -v to get more diff
+
+starter\tests\test_tokenizer_retrieval.py:31: AssertionError
+__________ test_real_bm25_matches_chinese_paraphrase_and_zero_score ___________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3463/test_real_bm25_matches_chinese0')
+
+    def test_real_bm25_matches_chinese_paraphrase_and_zero_score(tmp_path):
+        (tmp_path / "KB-901_退换.md").write_text(
+            "## 门店流程\n商品发生质量问题可以办理退货。", encoding="utf-8"
+        )
+        (tmp_path / "KB-902_培训.md").write_text("## 培训\n新人学习排班流程。", encoding="utf-8")
+        idx = build_index(tmp_path)
+        retriever = Retriever(idx, date(2026, 9, 1))
+
+        result = retriever.search("质量有问题怎么退货", top_k=2)
+        assert result.hits[0].doc_id == "KB-901"
+>       assert result.hits[0].score > 0
+E       AssertionError: assert 0.0 > 0
+E        +  where 0.0 = Hit(doc_id='KB-901', chunk_id='KB-901#1', score=0.0, text='门店流程 > 门店流程\n门店流程\n商品发生质量问题可以办理退货。', source_text='门店流程\n商品发... None, 'format': 'md', 'filename': 'KB-901_退换.md'}, kind='text', table_header=[], dropped_instructions=[], padded=True).score
+
+starter\tests\test_tokenizer_retrieval.py:45: AssertionError
+__________________ test_mixed_alias_matches_english_document __________________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3463/test_mixed_alias_matches_engli0')
+
+    def test_mixed_alias_matches_english_document(tmp_path):
+        (tmp_path / "KB-903_别名.md").write_text(
+            "| 数据库写法 | 常见别名 |\n|---|---|\n"
+            "| 海虾poke | shrimp poke、虾仁碗 |\n"
+            "| 鸡肉poke | chicken poke |\n", encoding="utf-8"
+        )
+        (tmp_path / "KB-904_供应.txt").write_text(
+            "The shrimp shipment arrived after a cold chain incident.", encoding="utf-8"
+        )
+        idx = build_index(tmp_path)
+        r = Retriever(idx, date(2026, 9, 1))
+>       assert "海虾poke" in idx.aliases.mentions("海虾供货发生什么")
+E       AssertionError: assert '海虾poke' in []
+E        +  where [] = mentions('海虾供货发生什么')
+E        +    where mentions = AliasTable(canonical_of={'海虾poke': '海虾poke', 'shrimp poke': '海虾poke', '虾仁碗': '海虾poke', '鸡肉poke': '鸡肉poke', 'chicken po...虾poke': ['海虾poke', 'shrimp poke', '虾仁碗'], '鸡肉poke': ['鸡肉poke', 'chicken poke']}, store_code_of={}, source_doc='KB-903').mentions
+E        +      where AliasTable(canonical_of={'海虾poke': '海虾poke', 'shrimp poke': '海虾poke', '虾仁碗': '海虾poke', '鸡肉poke': '鸡肉poke', 'chicken po...虾poke': ['海虾poke', 'shrimp poke', '虾仁碗'], '鸡肉poke': ['鸡肉poke', 'chicken poke']}, store_code_of={}, source_doc='KB-903') = <kbqa.index.BM25Index object at 0x000002E3891D7260>.aliases
+
+starter\tests\test_tokenizer_retrieval.py:67: AssertionError
+_________________ test_old_tokenizer_cache_key_forces_rebuild _________________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3463/test_old_tokenizer_cache_key_f0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002E389148350>
+
+    def test_old_tokenizer_cache_key_forces_rebuild(tmp_path, monkeypatch):
+        (tmp_path / "KB-905_文档.md").write_text("## 条例\n办理采购审批手续。", encoding="utf-8")
+        cache = tmp_path / "index.json"
+        current = load_index(tmp_path, cache)
+        import kbqa.index as index_module
+        monkeypatch.setattr(index_module, "TOKENIZER_VERSION", "tokenizer-2")
+        old_key = index_module.content_key(tmp_path)
+        monkeypatch.undo()
+        payload = current.to_json()
+        payload["key"] = old_key
+        payload["chunks"] = []
+        cache.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        migrated = load_index(tmp_path, cache)
+>       assert migrated.key != old_key
+E       AssertionError: assert '1136e476ad0ec2d02c8641edcbdb80f2e4834dff21127fab8adadb523e1cbfba' != '1136e476ad0ec2d02c8641edcbdb80f2e4834dff21127fab8adadb523e1cbfba'
+E        +  where '1136e476ad0ec2d02c8641edcbdb80f2e4834dff21127fab8adadb523e1cbfba' = <kbqa.index.BM25Index object at 0x000002E389148590>.key
+
+starter\tests\test_tokenizer_retrieval.py:89: AssertionError
+=========================== short test summary info ===========================
+FAILED starter/tests/test_tokenizer_retrieval.py::test_tokenize_boundaries[\u9000\u6b3e\u7533\u8bf7-expected0]
+FAILED starter/tests/test_tokenizer_retrieval.py::test_tokenize_boundaries[\u725b\u8089poke-expected1]
+FAILED starter/tests/test_tokenizer_retrieval.py::test_tokenize_boundaries[Salmon,POKE!-expected2]
+FAILED starter/tests/test_tokenizer_retrieval.py::test_tokenize_boundaries[\uff33\uff10\uff15\u548c\uff12\uff10\uff12\uff16-\uff10\uff19-\uff10\uff11-expected3]
+FAILED starter/tests/test_tokenizer_retrieval.py::test_tokenize_boundaries[\u7532\uff0c\u4e59 \u4e19A\u4e01-expected5]
+FAILED starter/tests/test_tokenizer_retrieval.py::test_content_tokens_excludes_only_stop_terms
+FAILED starter/tests/test_tokenizer_retrieval.py::test_real_bm25_matches_chinese_paraphrase_and_zero_score
+FAILED starter/tests/test_tokenizer_retrieval.py::test_mixed_alias_matches_english_document
+FAILED starter/tests/test_tokenizer_retrieval.py::test_old_tokenizer_cache_key_forces_rebuild
+9 failed, 1 passed in 0.46s

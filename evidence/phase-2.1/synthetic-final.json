@@ -1,0 +1,189 @@
+{
+  "changes": {
+    "initial": {
+      "key": "66f31bc5f05db8f981590a6816f4988abf91e8a1eb008d990dc55bff3d60f811",
+      "texts": {
+        "KB-801": "原始库存\r\nstock_marker"
+      }
+    },
+    "add": {
+      "key": "82c8ba513585c7fd44839be507c8bc310acaa9396548b6aa5d4f730ba48c0594",
+      "texts": {
+        "KB-801": "原始库存\r\nstock_marker",
+        "KB-802": "新增手册"
+      }
+    },
+    "edit": {
+      "key": "62aa39d33b68f2a205c4d4d4ef11cda8498712786afb0c6693f425a3fe034168",
+      "texts": {
+        "KB-801": "新版库存\r\nnew_stock_marker",
+        "KB-802": "新增手册"
+      }
+    },
+    "delete": {
+      "key": "f88b4652f93a9a37d5129012bd8900ddc91ff0e4f2445aa28e8c46a7582d9743",
+      "texts": {
+        "KB-801": "新版库存\r\nnew_stock_marker"
+      }
+    }
+  },
+  "official_rebuild_and_restart": {
+    "first_rebuild": ".venv/Scripts/python.exe -m kbqa.rebuild\n数据目录：D:\\For MorrisPRC\\moneki-intern-takehome\\data\n知识库目录：C:\\Users\\ffff1\\AppData\\Local\\Temp\\moneki-kb-ladkshyk\\original\n清洗完成：{\"raw_rows\": 18506, \"removed\": {\"1_unparseable_date\": 8, \"2_empty_amount\": 150, \"3_qty_le_zero\": 30, \"4_store_not_in_stores\": 10, \"5_product_not_in_products\": 40, \"6_duplicate_row\": 100, \"note_unparseable_amount\": 0}, \"kept_rows\": 18168, \"kept_sales_rows\": 18086, \"kept_refund_rows\": 82}\n索引完成：3 篇文档，4 个片段，缓存键 9ef5397772ad\n告警：跳过没有 KB 编号的文件：README.md\n产物：C:\\Users\\ffff1\\AppData\\Local\\Temp\\moneki-kb-ladkshyk\\var\\clean.db、C:\\Users\\ffff1\\AppData\\Local\\Temp\\moneki-kb-ladkshyk\\var\\index.json（0.3 秒）\n",
+    "first_start": {
+      "health": {
+        "status": "ok",
+        "llm_mode": "mock",
+        "kb_docs": 3,
+        "kb_chunks": 4,
+        "valid_sales_rows": 18168,
+        "today": "2026-09-01",
+        "data_period": {
+          "start": "2026-05-01",
+          "end": "2026-08-31"
+        },
+        "cleaning_report": {
+          "raw_rows": 18506,
+          "removed": {
+            "1_unparseable_date": 8,
+            "2_empty_amount": 150,
+            "3_qty_le_zero": 30,
+            "4_store_not_in_stores": 10,
+            "5_product_not_in_products": 40,
+            "6_duplicate_row": 100,
+            "note_unparseable_amount": 0
+          },
+          "kept_rows": 18168,
+          "kept_sales_rows": 18086,
+          "kept_refund_rows": 82
+        },
+        "index_key": "9ef5397772ad",
+        "kb_warnings": [
+          "跳过没有 KB 编号的文件：README.md"
+        ]
+      },
+      "texts": {
+        "KB-811": "## 库存\r\ninventory_marker 库存。\r\n## 付款\r\npayment_marker 零售。",
+        "KB-812": "自 2026 年 8 月 15 日起使用。𠀀",
+        "KB-813": "invoice_marker"
+      },
+      "retrieve": {
+        "results": [
+          {
+            "doc_id": "KB-811",
+            "chunk_id": "KB-811#1",
+            "score": 1.737,
+            "text": "库存 > 库存\n库存\ninventory_marker 库存。"
+          },
+          {
+            "doc_id": "KB-811",
+            "chunk_id": "KB-811#2",
+            "score": 0.0,
+            "text": "库存 > 付款\n付款\npayment_marker 零售。"
+          }
+        ]
+      }
+    },
+    "second_start": {
+      "health": {
+        "status": "ok",
+        "llm_mode": "mock",
+        "kb_docs": 3,
+        "kb_chunks": 4,
+        "valid_sales_rows": 18168,
+        "today": "2026-09-01",
+        "data_period": {
+          "start": "2026-05-01",
+          "end": "2026-08-31"
+        },
+        "cleaning_report": {
+          "raw_rows": 18506,
+          "removed": {
+            "1_unparseable_date": 8,
+            "2_empty_amount": 150,
+            "3_qty_le_zero": 30,
+            "4_store_not_in_stores": 10,
+            "5_product_not_in_products": 40,
+            "6_duplicate_row": 100,
+            "note_unparseable_amount": 0
+          },
+          "kept_rows": 18168,
+          "kept_sales_rows": 18086,
+          "kept_refund_rows": 82
+        },
+        "index_key": "9ef5397772ad",
+        "kb_warnings": [
+          "跳过没有 KB 编号的文件：README.md"
+        ]
+      },
+      "texts": {
+        "KB-811": "## 库存\r\ninventory_marker 库存。\r\n## 付款\r\npayment_marker 零售。",
+        "KB-812": "自 2026 年 8 月 15 日起使用。𠀀",
+        "KB-813": "invoice_marker"
+      },
+      "retrieve": {
+        "results": [
+          {
+            "doc_id": "KB-811",
+            "chunk_id": "KB-811#1",
+            "score": 1.737,
+            "text": "库存 > 库存\n库存\ninventory_marker 库存。"
+          },
+          {
+            "doc_id": "KB-811",
+            "chunk_id": "KB-811#2",
+            "score": 0.0,
+            "text": "库存 > 付款\n付款\npayment_marker 零售。"
+          }
+        ]
+      }
+    },
+    "cache_byte_and_mtime_unchanged_after_both_starts": true,
+    "first_cache_sha256": "fb985966d8408c594dd737ff28601a99e048664ded425f35a341037256dccf9b",
+    "replacement_rebuild": ".venv/Scripts/python.exe -m kbqa.rebuild\n数据目录：D:\\For MorrisPRC\\moneki-intern-takehome\\data\n知识库目录：C:\\Users\\ffff1\\AppData\\Local\\Temp\\moneki-kb-ladkshyk\\replacement\n清洗完成：{\"raw_rows\": 18506, \"removed\": {\"1_unparseable_date\": 8, \"2_empty_amount\": 150, \"3_qty_le_zero\": 30, \"4_store_not_in_stores\": 10, \"5_product_not_in_products\": 40, \"6_duplicate_row\": 100, \"note_unparseable_amount\": 0}, \"kept_rows\": 18168, \"kept_sales_rows\": 18086, \"kept_refund_rows\": 82}\n索引完成：1 篇文档，1 个片段，缓存键 4addce8e1532\n产物：C:\\Users\\ffff1\\AppData\\Local\\Temp\\moneki-kb-ladkshyk\\var\\clean.db、C:\\Users\\ffff1\\AppData\\Local\\Temp\\moneki-kb-ladkshyk\\var\\index.json（0.3 秒）\n",
+    "replacement_start": {
+      "health": {
+        "status": "ok",
+        "llm_mode": "mock",
+        "kb_docs": 1,
+        "kb_chunks": 1,
+        "valid_sales_rows": 18168,
+        "today": "2026-09-01",
+        "data_period": {
+          "start": "2026-05-01",
+          "end": "2026-08-31"
+        },
+        "cleaning_report": {
+          "raw_rows": 18506,
+          "removed": {
+            "1_unparseable_date": 8,
+            "2_empty_amount": 150,
+            "3_qty_le_zero": 30,
+            "4_store_not_in_stores": 10,
+            "5_product_not_in_products": 40,
+            "6_duplicate_row": 100,
+            "note_unparseable_amount": 0
+          },
+          "kept_rows": 18168,
+          "kept_sales_rows": 18086,
+          "kept_refund_rows": 82
+        },
+        "index_key": "4addce8e1532",
+        "kb_warnings": []
+      },
+      "texts": {
+        "KB-821": "replacement_marker 更新"
+      },
+      "retrieve": {
+        "results": [
+          {
+            "doc_id": "KB-821",
+            "chunk_id": "KB-821#1",
+            "score": 0.0,
+            "text": "replacement_marker 更新\nreplacement_marker 更新"
+          }
+        ]
+      }
+    },
+    "replacement_cache_sha256": "d1a95ad368de43a5cd3edb0d2048193bc1d8a44d546dff6f52391a2649252e01"
+  }
+}

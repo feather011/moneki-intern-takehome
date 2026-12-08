@@ -1,6 +1,6 @@
 # 经营指标与知识库检索服务
 
-Python 服务从 POS SQLite 重建清洗明细，从知识库生成 BM25 检索索引。第一轮评测使用四个接口，系统日期默认为 2026-09-01。接口契约见 [docs/API_CONTRACT.md](docs/API_CONTRACT.md)，缺陷定位和实验记录见 [DEBUG_LOG.md](DEBUG_LOG.md)。
+Python 服务从 POS SQLite 重建清洗明细，从知识库生成 BM25 检索索引。第一轮评测使用四个接口，系统日期默认为 2026-09-01。接口契约见 [docs/API_CONTRACT.md](docs/API_CONTRACT.md)，缺陷定位和实验记录见 [DEBUG_LOG.md](DEBUG_LOG.md)，测试输出及阶段快照见 [evidence/README.md](evidence/README.md)。
 
 ## 环境
 

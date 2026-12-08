@@ -1,0 +1,27 @@
+F.                                                                       [100%]
+================================== FAILURES ===================================
+____________________ test_alias_boundaries_and_short_names ____________________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3472/test_alias_boundaries_and_shor0')
+
+    def test_alias_boundaries_and_short_names(tmp_path):
+        (tmp_path / "KB-901_别名.md").write_text(
+            "| 数据库写法 | 常见别名 |\n|---|---|\n"
+            "| Harbor Cafe | HC、海港店 |\n"
+            "| Amber Store | AS、琥珀店 |\n"
+            "| 海虾poke | shrimp poke、虾仁碗 |\n"
+            "| 鸡肉poke | chicken poke |\n", encoding="utf-8")
+        (tmp_path / "KB-902_邮件.txt").write_text(
+            "The shrimp shipment arrives today.", encoding="utf-8")
+        index = build_index(tmp_path)
+        aliases = index.aliases
+>       assert aliases.mentions("the supervisor asked as soon as possible") == []
+E       AssertionError: assert ['Amber Store'] == []
+E
+E         Left contains one more item: 'Amber Store'
+E         Use -v to get more diff
+
+starter\tests\test_alias_reliability.py:18: AssertionError
+=========================== short test summary info ===========================
+FAILED starter/tests/test_alias_reliability.py::test_alias_boundaries_and_short_names
+1 failed, 1 passed in 0.39s

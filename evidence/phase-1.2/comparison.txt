@@ -1,0 +1,14 @@
+{'start': '2026-06-01', 'end': '2026-06-30'} net revenue equals sum of daily values
+{'start': '2026-07-01', 'end': '2026-07-31', 'store_id': 'S02'} net revenue equals sum of daily values
+{'start': '2026-08-01', 'end': '2026-08-31', 'product_id': 'P21'} net revenue equals sum of daily values
+{'start': '2026-06-08', 'end': '2026-06-12', 'store_id': 'S03'} net revenue equals sum of daily values
+{'start': '2026-07-10', 'end': '2026-07-23', 'store_id': ' s04 ', 'product_id': ' p10 '} net revenue equals sum of daily values
+{'start': '2026-05-10', 'end': '2026-05-24', 'store_id': 'S05', 'product_id': 'P20'} net revenue equals sum of daily values
+{'start': '2026-08-11', 'end': '2026-08-13', 'store_id': 'S02', 'product_id': 'P20'} net revenue equals sum of daily values
+{'start': '2026-09-01', 'end': '2026-09-05'} net revenue equals sum of daily values
+{'start': '2026-05-01', 'end': '2026-08-31'} net revenue equals sum of daily values
+{'start': '2026-08-01', 'end': '2026-08-04', 'store_id': 'S99', 'product_id': 'P20'} net revenue equals sum of daily values
+M01 inputs: {'sales_rows': 4343, 'refund_rows': 17, 'zero_rows': 0, 'positive_cents': 15842800, 'refund_cents': 71100, 'sold_qty': 6601, 'refunded_qty': 29} before: {'start': '2026-06-01', 'end': '2026-06-30', 'store_id': None, 'product_id': None, 'net_revenue': 158428.0, 'refund_amount': 0.0, 'orders': 4343, 'aov': 36.48, 'qty': 6601} after: {'start': '2026-06-01', 'end': '2026-06-30', 'store_id': None, 'product_id': None, 'net_revenue': 157717.0, 'refund_amount': 711.0, 'orders': 4286, 'aov': 36.8, 'qty': 6572}
+M02 inputs: {'sales_rows': 895, 'refund_rows': 3, 'zero_rows': 0, 'positive_cents': 4131200, 'refund_cents': 21400, 'sold_qty': 1338, 'refunded_qty': 5} before: {'start': '2026-07-01', 'end': '2026-07-31', 'store_id': 'S02', 'product_id': None, 'net_revenue': 41312.0, 'refund_amount': 0.0, 'orders': 895, 'aov': 46.16, 'qty': 1338} after: {'start': '2026-07-01', 'end': '2026-07-31', 'store_id': 'S02', 'product_id': None, 'net_revenue': 41098.0, 'refund_amount': 214.0, 'orders': 883, 'aov': 46.54, 'qty': 1333}
+Changed public cases: [('M01', False, True), ('M02', False, True)]
+Health: {'status': 'ok', 'llm_mode': 'mock', 'kb_docs': 36, 'kb_chunks': 25, 'valid_sales_rows': 18168, 'today': '2026-09-01', 'data_period': {'start': '2026-05-01', 'end': '2026-08-31'}, 'cleaning_report': {'raw_rows': 18506, 'removed': {'1_unparseable_date': 8, '2_empty_amount': 150, '3_qty_le_zero': 30, '4_store_not_in_stores': 10, '5_product_not_in_products': 40, '6_duplicate_row': 100, 'note_unparseable_amount': 0}, 'kept_rows': 18168, 'kept_sales_rows': 18086, 'kept_refund_rows': 82}, 'index_key': '8651fac326e2', 'kb_warnings': ['跳过没有 KB 编号的文件：README.md']}

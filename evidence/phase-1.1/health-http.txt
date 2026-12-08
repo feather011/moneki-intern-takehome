@@ -1,0 +1,2 @@
+HTTP 200 application/json
+{"status":"ok","llm_mode":"mock","kb_docs":36,"kb_chunks":25,"valid_sales_rows":18168,"today":"2026-09-01","data_period":{"start":"2026-05-01","end":"2026-08-31"},"cleaning_report":{"raw_rows":18506,"removed":{"1_unparseable_date":8,"2_empty_amount":150,"3_qty_le_zero":30,"4_store_not_in_stores":10,"5_product_not_in_products":40,"6_duplicate_row":100,"note_unparseable_amount":0},"kept_rows":18168,"kept_sales_rows":18086,"kept_refund_rows":82},"index_key":"8651fac326e2","kb_warnings":["跳过没有 KB 编号的文件：README.md"]}

@@ -93,7 +93,7 @@ Pop-Location
 .\starter\.venv\Scripts\python.exe -m pytest -p no:cacheprovider -q
 ```
 
-在另一个终端从 `starter` 启动 `.\.venv\Scripts\python.exe -m uvicorn kbqa.server:app --host 127.0.0.1 --port 8000`。从仓库根目录执行 `.\starter\.venv\Scripts\python.exe eval/run_eval.py --base-url http://127.0.0.1:8000 --questions eval/public_questions.jsonl --out ../phase-1.1-replay`。本机原始证据放在仓库同级 `phase-1.1`，包括 `audit-before.json`、`audit-after.json`、`pytest-red.txt`、`pytest-green.txt`、`pytest-full.txt`、`report.json` 和 `health-http.txt`。
+在另一个终端从 `starter` 启动 `.\.venv\Scripts\python.exe -m uvicorn kbqa.server:app --host 127.0.0.1 --port 8000`。从仓库根目录执行 `.\starter\.venv\Scripts\python.exe eval/run_eval.py --base-url http://127.0.0.1:8000 --questions eval/public_questions.jsonl --out ../phase-1.1-replay`。主要原始证据放在仓库 `evidence/phase-1.1/`，包括 `audit-before.json`、`audit-after.json`、`pytest-red.txt`、`pytest-green.txt`、`pytest-full.txt`、`report.json` 和 `health-http.txt`。
 
 ### 边界记录
 
@@ -156,7 +156,7 @@ $env:NO_PROXY = 'localhost,127.0.0.1'
 .\starter\.venv\Scripts\python.exe eval/run_eval.py --base-url http://127.0.0.1:8000 --questions eval/public_questions.jsonl --out ../phase-1.2-replay
 ```
 
-独立脚本会打印请求、核算输入、完整预期与响应，多组查询中出现差异时返回退出码 1。修复前红测是在保留 `87df20c` 聚合源码时执行。原始证据在仓库同级 `phase-1.2`，其中 `audit-before.json` 和 `audit-after.json` 包含全部 10 组查询参数与逐日输出，`pytest-red.txt`、`pytest-green.txt`、`pytest-full.txt` 和 `report.json` 记录完整运行结果。
+独立脚本会打印请求、核算输入、完整预期与响应，多组查询中出现差异时返回退出码 1。修复前红测是在保留 `87df20c` 聚合源码时执行。主要原始证据在仓库 `evidence/phase-1.2/`，其中 `audit-before.json` 和 `audit-after.json` 包含全部 10 组查询参数与逐日输出，`pytest-red.txt`、`pytest-green.txt`、`pytest-full.txt` 和 `report.json` 记录完整运行结果。
 
 ### 遗留边界
 
@@ -171,7 +171,7 @@ $env:NO_PROXY = 'localhost,127.0.0.1'
 
 **红绿与修复。** `starter/tests/test_index_cache.py` 修复前 5 失败、3 通过，修复后 8 通过。新增、编辑、删除、相对路径移动会变键。相同语料按不同顺序创建或移到另一绝对路径，键相同。禁止调用构建函数仍可加载有效缓存，缺失以及截断 JSON、错误编码、null 和数组会重建。修复使用按相对路径排序的编号文件、原始字节及加载/索引/切块/分词版本计算 SHA-256，给路径和内容分别编码长度。发现构建前后键变化时拒绝发布。缓存通过同目录临时文件原子替换，位置移至 `VAR_DIR/index.json`，官方跟踪缓存留作原始证据。CLI 仍走缓存校验。
 
-**实跑。** `make rebuild PY=.venv/Scripts/python.exe` 和重新启动的 Uvicorn 服务使用分阶段 `VAR_DIR`。32 篇、32 个块，公开 11/22（指标 6/6、检索 5/15、Health 0/1）。红绿输出、盘点和公开报告在 `../phase-2.1` 的 `bug03-*.txt`、`original-inventory.json`、`bug03/`。
+**实跑。** `make rebuild PY=.venv/Scripts/python.exe` 和重新启动的 Uvicorn 服务使用分阶段 `VAR_DIR`。32 篇、32 个块，公开 11/22（指标 6/6、检索 5/15、Health 0/1）。红绿输出、盘点和公开报告在 `evidence/phase-2.1/` 的 `bug03-*.txt`、`original-inventory.json`、`bug03/`。
 
 ## P2.1 Bug 04 · 知识库加载遗漏 TXT、HTML 及文件编号
 
@@ -179,7 +179,7 @@ $env:NO_PROXY = 'localhost,127.0.0.1'
 
 **红绿与修复。** `starter/tests/test_loader.py` 两项红测均失败。加载和缓存共享后缀映射，增加 TXT、HTML，复用原有 UTF-8→GB18030 解码和 HTML 正文解析。文件名前缀作为唯一编号来源，冲突时发出告警，接受大小写后缀，无编号说明不读取正文。加载版本递增使旧缓存失效。两个新测试与缓存测试合计 10 通过，检查了 GB18030 四字节字符、正文时间、HTML 实体、不可见标签和编号冲突。
 
-**实跑。** 官方重建为 35 篇、35 个块。公开 11/22（指标 6/6、检索 5/15、Health 0/1）。三篇补齐后分数未变，文档是否入库与内容能否进入 top-5 是不同的验证点。证据见 `../phase-2.1/bug04/`、`bug04-*.txt` 和 `chunk-experiment-before.json`。
+**实跑。** 官方重建为 35 篇、35 个块。公开 11/22（指标 6/6、检索 5/15、Health 0/1）。三篇补齐后分数未变，文档是否入库与内容能否进入 top-5 是不同的验证点。证据见 `evidence/phase-2.1/bug04/`、`bug04-*.txt` 和 `chunk-experiment-before.json`。
 
 ## P2.1 Bug 05 · 同文档的前序 Chunk 被覆盖
 
@@ -187,7 +187,7 @@ $env:NO_PROXY = 'localhost,127.0.0.1'
 
 **根因与修复。** `index.py` 的 `build_index()` 用 `{chunk.doc_id: chunk}` 承接切块，同文档的旧值被覆盖。直接保留原切块器返回的有序列表，递增索引版本以使误裁剪的磁盘缓存失效。切块器、分词、BM25 和排序算法未改。
 
-**红绿与实跑。** `starter/tests/test_index_coverage.py` 原实现 2 失败。修复后两项与前置测试合计 12 通过，验证所有片段与原切块输出相等、chunk_id 唯一、首尾段落有倒排记录、JSON 往返正文和 posting 一致。官方重建为 35 篇、186 个块，公开 15/22（指标 6/6、检索 9/15、Health 0/1），R02、R03、R07、R08 转绿。证据见 `../phase-2.1/bug05/`、`bug05-*.txt` 与 `chunk-experiment-before.json`。
+**红绿与实跑。** `starter/tests/test_index_coverage.py` 原实现 2 失败。修复后两项与前置测试合计 12 通过，验证所有片段与原切块输出相等、chunk_id 唯一、首尾段落有倒排记录、JSON 往返正文和 posting 一致。官方重建为 35 篇、186 个块，公开 15/22（指标 6/6、检索 9/15、Health 0/1），R02、R03、R07、R08 转绿。证据见 `evidence/phase-2.1/bug05/`、`bug05-*.txt` 与 `chunk-experiment-before.json`。
 
 ## P2.1 Bug 06 · Health 把目录文件数当成索引文档数
 
@@ -197,17 +197,17 @@ $env:NO_PROXY = 'localhost,127.0.0.1'
 
 **实跑。** 四个缺陷依次得到 11、11、15、16 分，指标全部为 6/6。最终公开评测 16/22，指标 6/6、检索 9/15、Health 1/1，Health 为 35 篇、186 个片段、18,168 行。全量 Pytest 152 通过、0 失败，另有 36 个子测试通过、1 条原有 Starlette 弃用警告。逐篇核对磁盘缓存的文档集合、正文和 186 个片段，全部与源文档及原切块器一致，chunk_id 无重复。
 
-**泛化与边界。** 用 P1.2 原始源码在临时语料复现新增、编辑、删除后键始终不变，旧正文仍在。修复后四种快照产生不同键，每次都读取当前正文。另用人工 Markdown、GB18030 TXT 和 HTML 实跑两次官方重建，先得到 3 篇/4 块，两个独立 Python 进程启动 Service 的 Health 和检索响应一致，缓存字节与修改时间不变。替换后重建为 1 篇/1 块，新进程只加载新文档。不同绝对位置的等价语料及损坏缓存已由 Bug 03 红绿覆盖。剩余 6 道检索失败的金标文档均已拥有片段，实测没有直接查询 token 交集，也没有正分候选，需要后续审查分词、跨语言别名和零分补齐。证据见 `../phase-2.1/bug06/`、`synthetic-original.json`、`synthetic-final.json`、`chunks-per-document.csv`、`final-index-audit.json` 和 `pytest-full.txt`。
+**泛化与边界。** 用 P1.2 原始源码在临时语料复现新增、编辑、删除后键始终不变，旧正文仍在。修复后四种快照产生不同键，每次都读取当前正文。另用人工 Markdown、GB18030 TXT 和 HTML 实跑两次官方重建，先得到 3 篇/4 块，两个独立 Python 进程启动 Service 的 Health 和检索响应一致，缓存字节与修改时间不变。替换后重建为 1 篇/1 块，新进程只加载新文档。不同绝对位置的等价语料及损坏缓存已由 Bug 03 红绿覆盖。剩余 6 道检索失败的金标文档均已拥有片段，实测没有直接查询 token 交集，也没有正分候选，需要后续审查分词、跨语言别名和零分补齐。证据见 `evidence/phase-2.1/bug06/`、`synthetic-original.json`、`synthetic-final.json`、`chunks-per-document.csv`、`final-index-audit.json` 和 `pytest-full.txt`。
 
 ## P2.2 Bug 07 · 连续中文按空白切分导致召回不足
 
 ### 现象与验证
 
-P2.1 的 35 篇文档、186 块为固定语料。R01、R04、R05、R11、R13、R15 未通过，R06 虽通过，其五个结果都是零分补齐。假设原分词把连续中文当一个词，语义相近但文字不完全相同的问句和文档因此没有可匹配的倒排词项。对每个题目记录查询词、各金标片段原始与别名注入词、交集、直接 BM25 分数、概念分数、别名、过滤、top-5 和扩大候选后的排名。原始与修复后的 15 题记录分别保存为仓库同级 `phase-2.2/trace-before.json`、`trace-after.json`。
+P2.1 的 35 篇文档、186 块为固定语料。R01、R04、R05、R11、R13、R15 未通过，R06 虽通过，其五个结果都是零分补齐。假设原分词把连续中文当一个词，语义相近但文字不完全相同的问句和文档因此没有可匹配的倒排词项。对每个题目记录查询词、金标片段原始与别名注入词、交集、直接 BM25 分数、概念分数、别名、过滤、top-5 和扩大候选后的排名。仓库内精简证据保留 15 题排名和七道重点题各金标文档最高分片段，分别为 `evidence/phase-2.2/trace-before.json`、`evidence/phase-2.2/trace-after.json`。
 
 R01 的查询原样成为一个长词，KB-013 各块直接 BM25 都为 0，没有命中的别名，目标在扩大候选时是零分补齐。R04 的三文鱼问句也成为单词，查询侧没有识别别名。R05、R13、R15 同样无相关原始词项，R11 的目标 KB-028 未获正分，R06 金标是补齐。原始 `starter/kbqa/tokenizer.py:20–22` 对 NFKC、小写归一后的文本只调用 `split()`。这些现象支持分词是主要召回障碍。R04 还依赖别名桥接英文邮件，别名与排序各自的影响需分别评估。
 
-在独立临时目录用六篇人工文档、六条改写问题以及三条负例，分别运行空白、单字、二元组及单字加二元组四种词法，保持同一 BM25 实现。六条正例的 top-1 / top-3 正分命中数依次为 0/0、6/6、6/6、6/6。负例“退款发明”在单字和组合模式下仅因共享“退”字产生正分，提示单字噪声。样本较小且人工构造，不能据此估计泛化准确率。完整输入和候选见 `phase-2.2/synthetic-comparison.json`。
+在独立临时目录用六篇人工文档、六条改写问题以及三条负例，分别运行空白、单字、二元组及单字加二元组四种词法，保持同一 BM25 实现。六条正例的 top-1 / top-3 正分命中数依次为 0/0、6/6、6/6、6/6。负例“退款发明”在单字和组合模式下仅因共享“退”字产生正分，提示单字噪声。样本较小且人工构造，不能据此估计泛化准确率。完整输入和候选见 `evidence/phase-2.2/synthetic-comparison.json`。
 
 ### 修复与测试
 
@@ -215,13 +215,13 @@ R01 的查询原样成为一个长词，KB-013 各块直接 BM25 都为 0，没�
 
 回归名为 `starter/tests/test_tokenizer_retrieval.py`。先运行得到 **9 失败、1 通过**，涵盖中文与不同表述的真实 BM25、英文标点、混合商品名、全角、日期和编号、空文本、词项一致性、别名桥接、零分补齐及旧缓存迁移。修复后最初 9 通过、1 失败，是本次 AI 写错了停用词预期：原 `STOP_CHARS` 含“请”，且“了退”并非全停用词。修正测试期望以反映已有语义后为 10 通过。
 
-第一次全量运行 **157 通过、5 失败**。两项既有切块测试使用 `inventory_marker` 等带下划线的标识符，新分词错误拆开了它们。改为把下划线连接的英文数字标识符视作一个词，保留已有能力。两个新真实检索用例被旧 session 夹具的固定 `Retriever.search` 污染，改变夹具作用域并用 `pytest.MonkeyPatch.context()` 在每个用例结束时恢复真实方法。夹具隔离联合测试 29 通过。另一个评测器自测遇到此前 P1.2 见过的 WinError 10054，保留首次全量输出。最终全量重跑 **162 通过、0 失败，另有 36 个子测试通过、1 条既有 Starlette 警告**。上述错误和更正的原始输出保存在 `phase-2.2/pytest-red.txt`、`pytest-green-initial.txt`、`pytest-full-first.txt`、`pytest-fixture-isolation.txt`、`pytest-full.txt`。
+第一次全量运行 **157 通过、5 失败**。两项既有切块测试使用 `inventory_marker` 等带下划线的标识符，新分词错误拆开了它们。改为把下划线连接的英文数字标识符视作一个词，保留已有能力。两个新真实检索用例被旧 session 夹具的固定 `Retriever.search` 污染，改变夹具作用域并用 `pytest.MonkeyPatch.context()` 在每个用例结束时恢复真实方法。夹具隔离联合测试 29 通过。另一个评测器自测遇到此前 P1.2 见过的 WinError 10054，保留首次全量输出。最终全量重跑 **162 通过、0 失败，另有 36 个子测试通过、1 条既有 Starlette 警告**。上述错误和更正的原始输出保存在 `evidence/phase-2.2/pytest-red.txt`、`pytest-green-initial.txt`、`pytest-full-first.txt`、`pytest-fixture-isolation.txt`、`pytest-full.txt`。
 
 ### 公开评测与别名
 
-官方重建后检查实际 35 文档 / 186 块，逐项比较文档元数据、正文和块内容与 P2.1 一致。真实 HTTP 全量公开评测从 **16/22 到 22/22**，指标 6/6、检索 15/15、Health 1/1。原先 9 题均保持通过。R06 从零分补齐变为 KB-001 正分第 1。每题 top-5 金标位置、分数、是否补齐及所有目标块的直接词项分数记录在 `phase-2.2/P2.2.md` 和 JSON。
+官方重建后检查实际 35 文档 / 186 块，逐项比较文档元数据、正文和块内容与 P2.1 一致。真实 HTTP 全量公开评测从 **16/22 到 22/22**，指标 6/6、检索 15/15、Health 1/1。原先 9 题均保持通过。R06 从零分补齐变为 KB-001 正分第 1。每题 top-5 金标位置、分数、是否补齐以及七道重点题各金标文档最高分片段的直接词项分数记录在 `evidence/phase-2.2/P2.2.md` 和 JSON。
 
-R01 的 KB-013#2 通过“外卖”“订单”“退款”等共享词从直接 BM25 零分变为约 18.14，经现有文档先验后最终约 24.49，出现在 top-5 第 2。R04 的中文“三文鱼”现在触发 `AliasTable.mentions()`，英文 `salmon` 是 `distinctive_tokens()` 的独占词，`strict_mentions()` 为相关邮件片段补充中文规范词，`_concept_scores()` 加入别名匹配。共享 `poke` 不属于独占词，单独输入不会触发商品概念。见 `phase-2.2/alias-comparison.json`。
+R01 的 KB-013#2 通过“外卖”“订单”“退款”等共享词从直接 BM25 零分变为约 18.14，经现有文档先验后最终约 24.49，出现在 top-5 第 2。R04 的中文“三文鱼”现在触发 `AliasTable.mentions()`，英文 `salmon` 是 `distinctive_tokens()` 的独占词，`strict_mentions()` 为相关邮件片段补充中文规范词，`_concept_scores()` 加入别名匹配。共享 `poke` 不属于独占词，单独输入不会触发商品概念。见 `evidence/phase-2.2/alias-comparison.json`。
 
 留下的独立别名缺陷是查询侧 `mentions()` 直接做子串匹配。最小复现 `as soon as possible` 被识别为 Arigato Sando、Super Souper，`the supervisor asked` 被识别为 Arigato Sando，虽然普通英文并未提及门店。`strict_mentions()` 对这两个例子没有误命中。单字及二元组改变的重叠比例还可能使简称误扩展或漏扩展，需另选不依赖公开题目的样本验证。本阶段不调整别名阈值或权重。
 
@@ -243,7 +243,7 @@ R01 的 KB-013#2 通过“外卖”“订单”“退款”等共享词从直接
 
 **现象和根因**。P1.1 的探针发现 `parse_amount("Infinity")` 和 `parse_qty("Infinity")` 抛出 `OverflowError`，而 `parse_qty("1.9")` 静默得到 1。原 `cleaning.py:64/76` 直接将 Decimal 转整数，只捕获 InvalidOperation 和 ValueError。
 
-**假设和验证**。KB-001 要求金额可解析、数量为整数。非有限值及非整数数量无法作为有限交易金额或整数数量，按现有坏金额和无效数量路径剔除。允许数值等于整数的 `2.0`，不截断 `1.1`。回归首次报 OverflowError，修复后 `test_non_finite_and_fractional_values_are_rejected` 通过，覆盖正负 Infinity、NaN、sNaN、正负小数和整数写法。执行命令 `python -m pytest -p no:cacheprovider -q starter/tests/test_cleaning_boundaries.py`，红测见 `../phase-3/cleaning-red.txt`，针对该用例绿测 1 passed。
+**假设和验证**。KB-001 要求金额可解析、数量为整数。非有限值及非整数数量无法作为有限交易金额或整数数量，按现有坏金额和无效数量路径剔除。允许数值等于整数的 `2.0`，不截断 `1.1`。回归首次报 OverflowError，修复后 `test_non_finite_and_fractional_values_are_rejected` 通过，覆盖正负 Infinity、NaN、sNaN、正负小数和整数写法。执行命令 `python -m pytest -p no:cacheprovider -q starter/tests/test_cleaning_boundaries.py`，红测见 `evidence/phase-3/cleaning-red.txt`，针对该用例绿测 1 passed。
 
 ## P3 · 零金额分类与 Health 数量
 

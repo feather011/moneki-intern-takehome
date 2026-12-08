@@ -1,0 +1,46 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________ test_non_finite_and_fractional_values_are_rejected ______________
+
+    def test_non_finite_and_fractional_values_are_rejected():
+        for value in ("Infinity", "-Infinity", "NaN", "sNaN"):
+>           assert parse_amount(value) == (None, "bad")
+                   ^^^^^^^^^^^^^^^^^^^
+
+starter\tests\test_cleaning_boundaries.py:6:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = 'Infinity'
+
+    def parse_amount(value: Optional[str]) -> tuple[Optional[int], str]:
+        """返回 (分, 状态)。状态取值：`ok`、`empty`、`bad`。
+
+        KB-001 §2.3 与 §3.2：`¥38.00` 与 `38.00` 是同一个金额；空金额直接剔除，**不回填**。
+        """
+        text = (value or "").translate(_CURRENCY)
+        if not text:
+            return None, "empty"
+        try:
+>           cents = int((Decimal(text) * 100).to_integral_value())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           OverflowError: cannot convert Infinity to integer
+
+starter\kbqa\cleaning.py:64: OverflowError
+___________ test_zero_amount_is_retained_but_not_classified_as_sale ___________
+
+    def test_zero_amount_is_retained_but_not_classified_as_sale():
+        base = {"order_id": "A", "date": "2026-06-01", "store_id": "S01",
+                "product_id": "P01", "qty": "2", "payment": "现金"}
+        rows, report = clean_rows([base | {"amount": "0"}, base | {"order_id": "B", "amount": "5"},
+                                   base | {"order_id": "C", "amount": "-5"}], {"S01"}, {"P01"})
+        assert len(rows) == 3
+        assert report.kept_rows == 3
+>       assert report.kept_sales_rows == 1
+E       AssertionError: assert 2 == 1
+E        +  where 2 = CleaningReport(raw_rows=3, kept_rows=3, kept_sales_rows=2, kept_refund_rows=1, removed={'1_unparseable_date': 0, '2_em...zero': 0, '4_store_not_in_stores': 0, '5_product_not_in_products': 0, '6_duplicate_row': 0}, note_unparseable_amount=0).kept_sales_rows
+
+starter\tests\test_cleaning_boundaries.py:21: AssertionError
+=========================== short test summary info ===========================
+FAILED starter/tests/test_cleaning_boundaries.py::test_non_finite_and_fractional_values_are_rejected
+FAILED starter/tests/test_cleaning_boundaries.py::test_zero_amount_is_retained_but_not_classified_as_sale
+2 failed in 0.38s

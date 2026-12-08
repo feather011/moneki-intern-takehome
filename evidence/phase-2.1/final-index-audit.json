@@ -1,0 +1,1025 @@
+{
+  "physical_files": 36,
+  "numbered_formats": {
+    ".md": 32,
+    ".txt": 2,
+    ".html": 1
+  },
+  "loaded_documents": 35,
+  "indexed_documents": 35,
+  "indexed_chunks": 186,
+  "cache_key": "3946b908d866eb07aef12e9be8c015e847a22c20cbe510a2349ae68eac2d1fa3",
+  "warnings": [
+    "跳过没有 KB 编号的文件：README.md"
+  ],
+  "all_source_texts_and_chunks_match": true,
+  "kb013_sample": [
+    {
+      "chunk_id": "KB-013#1",
+      "heading": "退款政策 v2 > 退款政策 v2",
+      "length_chars": 103,
+      "first_queryable_tokens": [
+        "退款政策",
+        "v2",
+        ">",
+        "退款政策",
+        "v2",
+        "退款政策"
+      ]
+    },
+    {
+      "chunk_id": "KB-013#2",
+      "heading": "退款政策 v2 > 退款政策 v2 > 一、受理窗口",
+      "length_chars": 122,
+      "first_queryable_tokens": [
+        "退款政策",
+        "v2",
+        ">",
+        "退款政策",
+        "v2",
+        ">"
+      ]
+    },
+    {
+      "chunk_id": "KB-013#3",
+      "heading": "退款政策 v2 > 退款政策 v2 > 二、审批",
+      "length_chars": 120,
+      "first_queryable_tokens": [
+        "退款政策",
+        "v2",
+        ">",
+        "退款政策",
+        "v2",
+        ">"
+      ]
+    },
+    {
+      "chunk_id": "KB-013#4",
+      "heading": "退款政策 v2 > 退款政策 v2 > 三、系统记录",
+      "length_chars": 171,
+      "first_queryable_tokens": [
+        "退款政策",
+        "v2",
+        ">",
+        "退款政策",
+        "v2",
+        ">"
+      ]
+    },
+    {
+      "chunk_id": "KB-013#5",
+      "heading": "退款政策 v2 > 退款政策 v2 > 四、退回渠道",
+      "length_chars": 74,
+      "first_queryable_tokens": [
+        "退款政策",
+        "v2",
+        ">",
+        "退款政策",
+        "v2",
+        ">"
+      ]
+    },
+    {
+      "chunk_id": "KB-013#6",
+      "heading": "退款政策 v2 > 退款政策 v2 > 五、复核",
+      "length_chars": 68,
+      "first_queryable_tokens": [
+        "退款政策",
+        "v2",
+        ">",
+        "退款政策",
+        "v2",
+        ">"
+      ]
+    }
+  ],
+  "kb013_postings": {
+    "24": [
+      "KB-013#2"
+    ],
+    "##": []
+  },
+  "retrieval": [
+    {
+      "id": "R01",
+      "question": "外卖订单多久内可以申请退款",
+      "pass": false,
+      "gold": [
+        "KB-013"
+      ],
+      "query_tokens": [
+        "外卖订单多久内可以申请退款"
+      ],
+      "alias_expansions": [],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-013": {
+          "direct_token_overlap": [],
+          "as_candidate": {
+            "rank": 15,
+            "score": 0.0,
+            "padded": true
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R02",
+      "question": "牛肉poke 含哪些过敏原",
+      "pass": true,
+      "gold": [
+        "KB-040"
+      ],
+      "query_tokens": [
+        "牛肉poke",
+        "含哪些过敏原"
+      ],
+      "alias_expansions": [
+        "牛肉poke",
+        "牛肉波奇饭",
+        "Beef Poke"
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-031",
+          "chunk_id": "KB-031#1",
+          "score": 3.990837644712566,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#3",
+          "score": 3.369241064108653,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-050",
+          "chunk_id": "KB-050#1",
+          "score": 3.2212435278573337,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-040",
+          "chunk_id": "KB-040#2",
+          "score": 3.0610880086562453,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-060",
+          "chunk_id": "KB-060#2",
+          "score": 1.5626373565539573,
+          "padded": false
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-040": {
+          "direct_token_overlap": [
+            "牛肉poke"
+          ],
+          "as_candidate": {
+            "rank": 8,
+            "score": 3.0610880086562453,
+            "padded": false
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R03",
+      "question": "Super Souper 周五晚上营业到几点",
+      "pass": true,
+      "gold": [
+        "KB-062"
+      ],
+      "query_tokens": [
+        "super",
+        "souper",
+        "周五晚上营业到几点"
+      ],
+      "alias_expansions": [
+        "Super Souper",
+        "SS",
+        "汤面店"
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-030",
+          "chunk_id": "KB-030#1",
+          "score": 18.391773030206863,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-053",
+          "chunk_id": "KB-053#1",
+          "score": 14.84509897762125,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 9.701212154470907,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-034",
+          "chunk_id": "KB-034#1",
+          "score": 7.749539310973352,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-027",
+          "chunk_id": "KB-027#1",
+          "score": 6.98357035299019,
+          "padded": false
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-062": {
+          "direct_token_overlap": [
+            "souper",
+            "super"
+          ],
+          "as_candidate": {
+            "rank": 11,
+            "score": 9.701212154470907,
+            "padded": false
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R04",
+      "question": "三文鱼那次断供供应商赔了多少钱",
+      "pass": false,
+      "gold": [
+        "KB-022"
+      ],
+      "query_tokens": [
+        "三文鱼那次断供供应商赔了多少钱"
+      ],
+      "alias_expansions": [],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-022": {
+          "direct_token_overlap": [],
+          "as_candidate": {
+            "rank": 6,
+            "score": 0.0,
+            "padded": true
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R05",
+      "question": "发票怎么开",
+      "pass": false,
+      "gold": [
+        "KB-061"
+      ],
+      "query_tokens": [
+        "发票怎么开"
+      ],
+      "alias_expansions": [],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-061": {
+          "direct_token_overlap": [],
+          "as_candidate": {
+            "rank": 23,
+            "score": 0.0,
+            "padded": true
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R06",
+      "question": "净营业额怎么算，退款算不算进去",
+      "pass": true,
+      "gold": [
+        "KB-001"
+      ],
+      "query_tokens": [
+        "净营业额怎么算,退款算不算进去"
+      ],
+      "alias_expansions": [],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-001": {
+          "direct_token_overlap": [],
+          "as_candidate": {
+            "rank": 1,
+            "score": 0.0,
+            "padded": true
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R07",
+      "question": "今年 618 牛肉poke 的活动价和目标销量",
+      "pass": true,
+      "gold": [
+        "KB-023"
+      ],
+      "query_tokens": [
+        "今年",
+        "618",
+        "牛肉poke",
+        "的活动价和目标销量"
+      ],
+      "alias_expansions": [
+        "牛肉poke",
+        "牛肉波奇饭",
+        "Beef Poke"
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-023",
+          "chunk_id": "KB-023#1",
+          "score": 14.942929746402182,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-024",
+          "chunk_id": "KB-024#1",
+          "score": 6.751126138704089,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-050",
+          "chunk_id": "KB-050#2",
+          "score": 5.997413921604252,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-031",
+          "chunk_id": "KB-031#1",
+          "score": 3.990837644712566,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#3",
+          "score": 3.369241064108653,
+          "padded": false
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-023": {
+          "direct_token_overlap": [
+            "618",
+            "今年"
+          ],
+          "as_candidate": {
+            "rank": 1,
+            "score": 14.942929746402182,
+            "padded": false
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R08",
+      "question": "现在单笔充值 500 送多少",
+      "pass": true,
+      "gold": [
+        "KB-011"
+      ],
+      "query_tokens": [
+        "现在单笔充值",
+        "500",
+        "送多少"
+      ],
+      "alias_expansions": [],
+      "top5": [
+        {
+          "doc_id": "KB-011",
+          "chunk_id": "KB-011#3",
+          "score": 5.130050418852578,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-011",
+          "chunk_id": "KB-011#4",
+          "score": 4.843806200226224,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-027",
+          "chunk_id": "KB-027#4",
+          "score": 4.474010799709935,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-011": {
+          "direct_token_overlap": [
+            "500"
+          ],
+          "as_candidate": {
+            "rank": 1,
+            "score": 5.130050418852578,
+            "padded": false
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R09",
+      "question": "味噌拉面在数据库里叫什么",
+      "pass": true,
+      "gold": [
+        "KB-003"
+      ],
+      "query_tokens": [
+        "味噌拉面在数据库里叫什么"
+      ],
+      "alias_expansions": [
+        "味增拉面",
+        "味噌拉面",
+        "Miso Ramen"
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#3",
+          "score": 1.3552979166101111,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-040",
+          "chunk_id": "KB-040#2",
+          "score": 1.1479080032460918,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-003": {
+          "direct_token_overlap": [],
+          "as_candidate": {
+            "rank": 1,
+            "score": 1.3552979166101111,
+            "padded": false
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R10",
+      "question": "S04 为什么不卖吞拿鱼三明治了",
+      "pass": true,
+      "gold": [
+        "KB-029"
+      ],
+      "query_tokens": [
+        "s04",
+        "为什么不卖吞拿鱼三明治了"
+      ],
+      "alias_expansions": [
+        "吞拿鱼三明治",
+        "金枪鱼三明治",
+        "Tuna Sando",
+        "Arigato Sando",
+        "阿里嘎多",
+        "AS"
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-033",
+          "chunk_id": "KB-033#1",
+          "score": 18.812471800088733,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-042",
+          "chunk_id": "KB-042#2",
+          "score": 6.229152606102977,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-060",
+          "chunk_id": "KB-060#4",
+          "score": 6.01505106490274,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#6",
+          "score": 3.87273678799967,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-029",
+          "chunk_id": "KB-029#5",
+          "score": 3.005370081875002,
+          "padded": false
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-029": {
+          "direct_token_overlap": [
+            "s04"
+          ],
+          "as_candidate": {
+            "rank": 13,
+            "score": 3.005370081875002,
+            "padded": false
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R11",
+      "question": "冷萃乌龙茶首月的目标销量是多少",
+      "pass": false,
+      "gold": [
+        "KB-028"
+      ],
+      "query_tokens": [
+        "冷萃乌龙茶首月的目标销量是多少"
+      ],
+      "alias_expansions": [
+        "冷萃乌龙茶",
+        "冷萃乌龙",
+        "Cold Brew Oolong"
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#4",
+          "score": 2.7393166058409952,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-022",
+          "chunk_id": "KB-022#1",
+          "score": 2.553577318553359,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-022",
+          "chunk_id": "KB-022#8",
+          "score": 2.492967555044254,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-040",
+          "chunk_id": "KB-040#5",
+          "score": 1.1286329542629503,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-041",
+          "chunk_id": "KB-041#2",
+          "score": 0.8847434905650053,
+          "padded": false
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-028": {
+          "direct_token_overlap": [],
+          "as_candidate": {
+            "rank": 23,
+            "score": 0.0,
+            "padded": true
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R12",
+      "question": "S03 六月停业几天，什么原因",
+      "pass": true,
+      "gold": [
+        "KB-020",
+        "KB-051"
+      ],
+      "query_tokens": [
+        "s03",
+        "六月停业几天,什么原因"
+      ],
+      "alias_expansions": [
+        "Juicy Bao Bao",
+        "JBB",
+        "包包店"
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 13.480041254492708,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-051",
+          "chunk_id": "KB-051#1",
+          "score": 12.624081253868495,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-032",
+          "chunk_id": "KB-032#1",
+          "score": 12.345997910482195,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-042",
+          "chunk_id": "KB-042#2",
+          "score": 4.943099564969282,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-060",
+          "chunk_id": "KB-060#4",
+          "score": 4.785129257743025,
+          "padded": false
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-020": {
+          "direct_token_overlap": [
+            "s03"
+          ],
+          "as_candidate": {
+            "rank": 1,
+            "score": 13.480041254492708,
+            "padded": false
+          },
+          "filters": []
+        },
+        "KB-051": {
+          "direct_token_overlap": [
+            "s03"
+          ],
+          "as_candidate": {
+            "rank": 2,
+            "score": 12.624081253868495,
+            "padded": false
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R13",
+      "question": "台风那天几点提前闭店",
+      "pass": false,
+      "gold": [
+        "KB-026",
+        "KB-053"
+      ],
+      "query_tokens": [
+        "台风那天几点提前闭店"
+      ],
+      "alias_expansions": [],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-026": {
+          "direct_token_overlap": [],
+          "as_candidate": {
+            "rank": 10,
+            "score": 0.0,
+            "padded": true
+          },
+          "filters": []
+        },
+        "KB-053": {
+          "direct_token_overlap": [],
+          "as_candidate": {
+            "rank": 27,
+            "score": 0.0,
+            "padded": true
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R14",
+      "question": "S05 那天为什么只能收现金",
+      "pass": true,
+      "gold": [
+        "KB-027",
+        "KB-052"
+      ],
+      "query_tokens": [
+        "s05",
+        "那天为什么只能收现金"
+      ],
+      "alias_expansions": [
+        "Super Tetsudo",
+        "铁道",
+        "ST"
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-027",
+          "chunk_id": "KB-027#1",
+          "score": 11.204694024162482,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-034",
+          "chunk_id": "KB-034#1",
+          "score": 10.69538152415737,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-052",
+          "chunk_id": "KB-052#1",
+          "score": 10.688343753594935,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-042",
+          "chunk_id": "KB-042#2",
+          "score": 4.233783883151855,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-060",
+          "chunk_id": "KB-060#4",
+          "score": 4.097174776607252,
+          "padded": false
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-027": {
+          "direct_token_overlap": [
+            "s05"
+          ],
+          "as_candidate": {
+            "rank": 1,
+            "score": 11.204694024162482,
+            "padded": false
+          },
+          "filters": []
+        },
+        "KB-052": {
+          "direct_token_overlap": [
+            "s05"
+          ],
+          "as_candidate": {
+            "rank": 3,
+            "score": 10.688343753594935,
+            "padded": false
+          },
+          "filters": []
+        }
+      }
+    },
+    {
+      "id": "R15",
+      "question": "员工折扣几折，能不能和活动叠加",
+      "pass": false,
+      "gold": [
+        "KB-014"
+      ],
+      "query_tokens": [
+        "员工折扣几折,能不能和活动叠加"
+      ],
+      "alias_expansions": [],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_diagnostics": {
+        "KB-014": {
+          "direct_token_overlap": [],
+          "as_candidate": {
+            "rank": 16,
+            "score": 0.0,
+            "padded": true
+          },
+          "filters": []
+        }
+      }
+    }
+  ]
+}

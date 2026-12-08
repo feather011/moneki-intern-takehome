@@ -1,0 +1,1814 @@
+{
+  "version": "tokenizer-2",
+  "index_key": "3946b908d866eb07aef12e9be8c015e847a22c20cbe510a2349ae68eac2d1fa3",
+  "docs": 35,
+  "chunks": 186,
+  "records": [
+    {
+      "id": "R01",
+      "query": "外卖订单多久内可以申请退款",
+      "gold": [
+        "KB-013"
+      ],
+      "query_tokens": [
+        "外卖订单多久内可以申请退款"
+      ],
+      "content_tokens": [
+        "外卖订单多久内可以申请退款"
+      ],
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": [],
+      "weights": {
+        "外卖订单多久内可以申请退款": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-013",
+          "first": {
+            "rank": 15,
+            "chunk_id": "KB-013#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "gold_chunks": [
+        {
+          "chunk_id": "KB-013#1",
+          "text": "退款政策 v2 > 退款政策 v2\n退款政策 v2\n制定部门：总部运营部\n生效日期：2026-06-15\nv1 的受理窗口在执行中争议很多：隔了好几天再回来要退的单子，既核不了餐品状态，也对不上当班人员。从本版起收紧受理窗口，并明确审批门槛。",
+          "tokens": [
+            "退款政策",
+            "v2",
+            ">",
+            "退款政策",
+            "v2",
+            "退款政策",
+            "v2",
+            "制定部门:总部运营部",
+            "生效日期:2026-06-15",
+            "v1",
+            "的受理窗口在执行中争议很多:隔了好几天再回来要退的单子,既核不了餐品状态,也对不上当班人员。从本版起收紧受理窗口,并明确审批门槛。"
+          ],
+          "indexed_tokens": [
+            "退款政策",
+            "v2",
+            ">",
+            "退款政策",
+            "v2",
+            "退款政策",
+            "v2",
+            "制定部门:总部运营部",
+            "生效日期:2026-06-15",
+            "v1",
+            "的受理窗口在执行中争议很多:隔了好几天再回来要退的单子,既核不了餐品状态,也对不上当班人员。从本版起收紧受理窗口,并明确审批门槛。"
+          ],
+          "overlap": [],
+          "raw_bm25": 0,
+          "concept_score": 0,
+          "strict_mentions": []
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "query": "牛肉poke 含哪些过敏原",
+      "gold": [
+        "KB-040"
+      ],
+      "query_tokens": [
+        "牛肉poke",
+        "含哪些过敏原"
+      ],
+      "content_tokens": [
+        "牛肉poke",
+        "含哪些过敏原"
+      ],
+      "mentions": [
+        "牛肉poke"
+      ],
+      "strict_mentions": [
+        "牛肉poke"
+      ],
+      "expansions": [
+        "牛肉poke",
+        "牛肉波奇饭",
+        "Beef Poke"
+      ],
+      "weights": {
+        "牛肉poke": 1.0,
+        "含哪些过敏原": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-031",
+          "chunk_id": "KB-031#1",
+          "score": 3.990837644712566,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#3",
+          "score": 3.369241064108653,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-050",
+          "chunk_id": "KB-050#1",
+          "score": 3.2212435278573337,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-040",
+          "chunk_id": "KB-040#2",
+          "score": 3.0610880086562453,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-060",
+          "chunk_id": "KB-060#2",
+          "score": 1.5626373565539573,
+          "padded": false
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-040",
+          "first": {
+            "rank": 8,
+            "chunk_id": "KB-040#2",
+            "score": 3.0610880086562453,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "query": "Super Souper 周五晚上营业到几点",
+      "gold": [
+        "KB-062"
+      ],
+      "query_tokens": [
+        "super",
+        "souper",
+        "周五晚上营业到几点"
+      ],
+      "content_tokens": [
+        "super",
+        "souper",
+        "周五晚上营业到几点"
+      ],
+      "mentions": [
+        "Super Souper"
+      ],
+      "strict_mentions": [
+        "Super Souper"
+      ],
+      "expansions": [
+        "Super Souper",
+        "SS",
+        "汤面店"
+      ],
+      "weights": {
+        "super": 1.0,
+        "souper": 1.0,
+        "周五晚上营业到几点": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-030",
+          "chunk_id": "KB-030#1",
+          "score": 18.391773030206863,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-053",
+          "chunk_id": "KB-053#1",
+          "score": 14.84509897762125,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 9.701212154470907,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-034",
+          "chunk_id": "KB-034#1",
+          "score": 7.749539310973352,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-027",
+          "chunk_id": "KB-027#1",
+          "score": 6.98357035299019,
+          "padded": false
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-062",
+          "first": {
+            "rank": 11,
+            "chunk_id": "KB-062#1",
+            "score": 9.701212154470907,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "query": "三文鱼那次断供供应商赔了多少钱",
+      "gold": [
+        "KB-022"
+      ],
+      "query_tokens": [
+        "三文鱼那次断供供应商赔了多少钱"
+      ],
+      "content_tokens": [
+        "三文鱼那次断供供应商赔了多少钱"
+      ],
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": [],
+      "weights": {
+        "三文鱼那次断供供应商赔了多少钱": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-022",
+          "first": {
+            "rank": 6,
+            "chunk_id": "KB-022#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "gold_chunks": [
+        {
+          "chunk_id": "KB-022#1",
+          "text": "[Tasman Cold Chain Seafood] Salmon delivery of 2026-07-04 - reefer failure, all 3 pallets rejected\nFrom: Daniel Whitcombe <d.whitcombe@tasmancoldchain.example>\nTo: Xu Min <xu.min@hewei-catering.example>\nCc: Procurement Team <procurement@hewei-catering.example>; Lu Songping <lu.songping@hewei-catering.example>\nDate: Sat, 04 Jul 2026 19:42:11 +0800\nSubject: [Tasman Cold Chain Seafood] Salmon delivery of 2026-07-04 - reefer failure, all 3 pallets rejected\nDear Xu Min,",
+          "tokens": [
+            "[tasman",
+            "cold",
+            "chain",
+            "seafood]",
+            "salmon",
+            "delivery",
+            "of",
+            "2026-07-04",
+            "-",
+            "reefer",
+            "failure,",
+            "all",
+            "3",
+            "pallets",
+            "rejected",
+            "from:",
+            "daniel",
+            "whitcombe",
+            "<d.whitcombe@tasmancoldchain.example>",
+            "to:",
+            "xu",
+            "min",
+            "<xu.min@hewei-catering.example>",
+            "cc:",
+            "procurement",
+            "team",
+            "<procurement@hewei-catering.example>;",
+            "lu",
+            "songping",
+            "<lu.songping@hewei-catering.example>",
+            "date:",
+            "sat,",
+            "04",
+            "jul",
+            "2026",
+            "19:42:11",
+            "+0800",
+            "subject:",
+            "[tasman",
+            "cold",
+            "chain",
+            "seafood]",
+            "salmon",
+            "delivery",
+            "of",
+            "2026-07-04",
+            "-",
+            "reefer",
+            "failure,",
+            "all",
+            "3",
+            "pallets",
+            "rejected",
+            "dear",
+            "xu",
+            "min,"
+          ],
+          "indexed_tokens": [
+            "[tasman",
+            "cold",
+            "chain",
+            "seafood]",
+            "salmon",
+            "delivery",
+            "of",
+            "2026-07-04",
+            "-",
+            "reefer",
+            "failure,",
+            "all",
+            "3",
+            "pallets",
+            "rejected",
+            "from:",
+            "daniel",
+            "whitcombe",
+            "<d.whitcombe@tasmancoldchain.example>",
+            "to:",
+            "xu",
+            "min",
+            "<xu.min@hewei-catering.example>",
+            "cc:",
+            "procurement",
+            "team",
+            "<procurement@hewei-catering.example>;",
+            "lu",
+            "songping",
+            "<lu.songping@hewei-catering.example>",
+            "date:",
+            "sat,",
+            "04",
+            "jul",
+            "2026",
+            "19:42:11",
+            "+0800",
+            "subject:",
+            "[tasman",
+            "cold",
+            "chain",
+            "seafood]",
+            "salmon",
+            "delivery",
+            "of",
+            "2026-07-04",
+            "-",
+            "reefer",
+            "failure,",
+            "all",
+            "3",
+            "pallets",
+            "rejected",
+            "dear",
+            "xu",
+            "min,",
+            "三文鱼poke",
+            "冷萃乌龙茶"
+          ],
+          "overlap": [],
+          "raw_bm25": 0,
+          "concept_score": 0,
+          "strict_mentions": [
+            "三文鱼poke",
+            "冷萃乌龙茶"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "query": "发票怎么开",
+      "gold": [
+        "KB-061"
+      ],
+      "query_tokens": [
+        "发票怎么开"
+      ],
+      "content_tokens": [
+        "发票怎么开"
+      ],
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": [],
+      "weights": {
+        "发票怎么开": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-061",
+          "first": {
+            "rank": 23,
+            "chunk_id": "KB-061#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "gold_chunks": [
+        {
+          "chunk_id": "KB-061#1",
+          "text": "常见问题 FAQ\n合味餐饮\n常见问题 FAQ\n最后更新：2026-03-01  |  维护：总部市场部  |  适用范围：Super Souper、Makai Poke、Juicy Bao Bao、Arigato Sando、Super Tetsudo 五家门店\n怎么开发票？发票 小程序\n发票在小程序“我的订单”里自助开具。找到对应订单点“开发票”，填抬头和税号后提交，电子发票会发到填写的邮箱，通常几分钟内到，最长不超过 24 小时。门店不提供纸质发票，也不代开。订单超过 90 天的无法自助开具，请联系客服处理。可以带宠物进店吗？宠物 就餐规则\n宠物仅限户外座位，室内区域不能带宠物进入，导盲犬等工作犬除外。在户外座位请给宠物牵绳，不要让宠物上椅子和桌面。部分门店没有户外座位，具体以门店现场为准。店里有 Wi-Fi 吗？密码是多少？Wi-Fi\n五家门店都有免费 Wi-Fi。",
+          "tokens": [
+            "常见问题",
+            "faq",
+            "合味餐饮",
+            "常见问题",
+            "faq",
+            "最后更新:2026-03-01",
+            "|",
+            "维护:总部市场部",
+            "|",
+            "适用范围:super",
+            "souper、makai",
+            "poke、juicy",
+            "bao",
+            "bao、arigato",
+            "sando、super",
+            "tetsudo",
+            "五家门店",
+            "怎么开发票?发票",
+            "小程序",
+            "发票在小程序“我的订单”里自助开具。找到对应订单点“开发票”,填抬头和税号后提交,电子发票会发到填写的邮箱,通常几分钟内到,最长不超过",
+            "24",
+            "小时。门店不提供纸质发票,也不代开。订单超过",
+            "90",
+            "天的无法自助开具,请联系客服处理。可以带宠物进店吗?宠物",
+            "就餐规则",
+            "宠物仅限户外座位,室内区域不能带宠物进入,导盲犬等工作犬除外。在户外座位请给宠物牵绳,不要让宠物上椅子和桌面。部分门店没有户外座位,具体以门店现场为准。店里有",
+            "wi-fi",
+            "吗?密码是多少?wi-fi",
+            "五家门店都有免费",
+            "wi-fi。"
+          ],
+          "indexed_tokens": [
+            "常见问题",
+            "faq",
+            "合味餐饮",
+            "常见问题",
+            "faq",
+            "最后更新:2026-03-01",
+            "|",
+            "维护:总部市场部",
+            "|",
+            "适用范围:super",
+            "souper、makai",
+            "poke、juicy",
+            "bao",
+            "bao、arigato",
+            "sando、super",
+            "tetsudo",
+            "五家门店",
+            "怎么开发票?发票",
+            "小程序",
+            "发票在小程序“我的订单”里自助开具。找到对应订单点“开发票”,填抬头和税号后提交,电子发票会发到填写的邮箱,通常几分钟内到,最长不超过",
+            "24",
+            "小时。门店不提供纸质发票,也不代开。订单超过",
+            "90",
+            "天的无法自助开具,请联系客服处理。可以带宠物进店吗?宠物",
+            "就餐规则",
+            "宠物仅限户外座位,室内区域不能带宠物进入,导盲犬等工作犬除外。在户外座位请给宠物牵绳,不要让宠物上椅子和桌面。部分门店没有户外座位,具体以门店现场为准。店里有",
+            "wi-fi",
+            "吗?密码是多少?wi-fi",
+            "五家门店都有免费",
+            "wi-fi。"
+          ],
+          "overlap": [],
+          "raw_bm25": 0,
+          "concept_score": 0,
+          "strict_mentions": [
+            "Super Souper",
+            "Makai Poke",
+            "Juicy Bao Bao",
+            "Arigato Sando",
+            "Super Tetsudo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "query": "净营业额怎么算，退款算不算进去",
+      "gold": [
+        "KB-001"
+      ],
+      "query_tokens": [
+        "净营业额怎么算,退款算不算进去"
+      ],
+      "content_tokens": [
+        "净营业额怎么算,退款算不算进去"
+      ],
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": [],
+      "weights": {
+        "净营业额怎么算,退款算不算进去": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-001",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-001#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "gold_chunks": [
+        {
+          "chunk_id": "KB-001#1",
+          "text": "指标口径手册 v3 > 指标口径手册 v3\n指标口径手册 v3\n适用范围：总部运营部、财务部、各门店店长，以及所有基于 POS 导出数据出具的经营报表与对外口径。\n本手册自 2026-05-01 起生效，取代 v2（KB-002）。此前的模板、表格、月报里凡与本手册不一致的算法，一律以本手册为准。",
+          "tokens": [
+            "指标口径手册",
+            "v3",
+            ">",
+            "指标口径手册",
+            "v3",
+            "指标口径手册",
+            "v3",
+            "适用范围:总部运营部、财务部、各门店店长,以及所有基于",
+            "pos",
+            "导出数据出具的经营报表与对外口径。",
+            "本手册自",
+            "2026-05-01",
+            "起生效,取代",
+            "v2(kb-002)。此前的模板、表格、月报里凡与本手册不一致的算法,一律以本手册为准。"
+          ],
+          "indexed_tokens": [
+            "指标口径手册",
+            "v3",
+            ">",
+            "指标口径手册",
+            "v3",
+            "指标口径手册",
+            "v3",
+            "适用范围:总部运营部、财务部、各门店店长,以及所有基于",
+            "pos",
+            "导出数据出具的经营报表与对外口径。",
+            "本手册自",
+            "2026-05-01",
+            "起生效,取代",
+            "v2(kb-002)。此前的模板、表格、月报里凡与本手册不一致的算法,一律以本手册为准。"
+          ],
+          "overlap": [],
+          "raw_bm25": 0,
+          "concept_score": 0,
+          "strict_mentions": []
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "query": "今年 618 牛肉poke 的活动价和目标销量",
+      "gold": [
+        "KB-023"
+      ],
+      "query_tokens": [
+        "今年",
+        "618",
+        "牛肉poke",
+        "的活动价和目标销量"
+      ],
+      "content_tokens": [
+        "今年",
+        "618",
+        "牛肉poke",
+        "的活动价和目标销量"
+      ],
+      "mentions": [
+        "牛肉poke"
+      ],
+      "strict_mentions": [
+        "牛肉poke"
+      ],
+      "expansions": [
+        "牛肉poke",
+        "牛肉波奇饭",
+        "Beef Poke"
+      ],
+      "weights": {
+        "今年": 1.0,
+        "618": 1.0,
+        "牛肉poke": 1.0,
+        "的活动价和目标销量": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-023",
+          "chunk_id": "KB-023#1",
+          "score": 14.942929746402182,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-024",
+          "chunk_id": "KB-024#1",
+          "score": 6.751126138704089,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-050",
+          "chunk_id": "KB-050#2",
+          "score": 5.997413921604252,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-031",
+          "chunk_id": "KB-031#1",
+          "score": 3.990837644712566,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#3",
+          "score": 3.369241064108653,
+          "padded": false
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-023",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-023#1",
+            "score": 14.942929746402182,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "query": "现在单笔充值 500 送多少",
+      "gold": [
+        "KB-011"
+      ],
+      "query_tokens": [
+        "现在单笔充值",
+        "500",
+        "送多少"
+      ],
+      "content_tokens": [
+        "现在单笔充值",
+        "500",
+        "送多少"
+      ],
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": [],
+      "weights": {
+        "现在单笔充值": 1.0,
+        "500": 1.0,
+        "送多少": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-011",
+          "chunk_id": "KB-011#3",
+          "score": 5.130050418852578,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-011",
+          "chunk_id": "KB-011#4",
+          "score": 4.843806200226224,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-027",
+          "chunk_id": "KB-027#4",
+          "score": 4.474010799709935,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-011",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-011#3",
+            "score": 5.130050418852578,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "query": "味噌拉面在数据库里叫什么",
+      "gold": [
+        "KB-003"
+      ],
+      "query_tokens": [
+        "味噌拉面在数据库里叫什么"
+      ],
+      "content_tokens": [
+        "味噌拉面在数据库里叫什么"
+      ],
+      "mentions": [
+        "味增拉面"
+      ],
+      "strict_mentions": [
+        "味增拉面"
+      ],
+      "expansions": [
+        "味增拉面",
+        "味噌拉面",
+        "Miso Ramen"
+      ],
+      "weights": {
+        "味噌拉面在数据库里叫什么": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#3",
+          "score": 1.3552979166101111,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-040",
+          "chunk_id": "KB-040#2",
+          "score": 1.1479080032460918,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-003",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-003#3",
+            "score": 1.3552979166101111,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "query": "S04 为什么不卖吞拿鱼三明治了",
+      "gold": [
+        "KB-029"
+      ],
+      "query_tokens": [
+        "s04",
+        "为什么不卖吞拿鱼三明治了"
+      ],
+      "content_tokens": [
+        "s04",
+        "为什么不卖吞拿鱼三明治了"
+      ],
+      "mentions": [
+        "吞拿鱼三明治"
+      ],
+      "strict_mentions": [
+        "吞拿鱼三明治"
+      ],
+      "expansions": [
+        "吞拿鱼三明治",
+        "金枪鱼三明治",
+        "Tuna Sando",
+        "Arigato Sando",
+        "阿里嘎多",
+        "AS"
+      ],
+      "weights": {
+        "s04": 1.0,
+        "为什么不卖吞拿鱼三明治了": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-033",
+          "chunk_id": "KB-033#1",
+          "score": 18.812471800088733,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-042",
+          "chunk_id": "KB-042#2",
+          "score": 6.229152606102977,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-060",
+          "chunk_id": "KB-060#4",
+          "score": 6.01505106490274,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#6",
+          "score": 3.87273678799967,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-029",
+          "chunk_id": "KB-029#5",
+          "score": 3.005370081875002,
+          "padded": false
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-029",
+          "first": {
+            "rank": 13,
+            "chunk_id": "KB-029#5",
+            "score": 3.005370081875002,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "query": "冷萃乌龙茶首月的目标销量是多少",
+      "gold": [
+        "KB-028"
+      ],
+      "query_tokens": [
+        "冷萃乌龙茶首月的目标销量是多少"
+      ],
+      "content_tokens": [
+        "冷萃乌龙茶首月的目标销量是多少"
+      ],
+      "mentions": [
+        "冷萃乌龙茶"
+      ],
+      "strict_mentions": [
+        "冷萃乌龙茶"
+      ],
+      "expansions": [
+        "冷萃乌龙茶",
+        "冷萃乌龙",
+        "Cold Brew Oolong"
+      ],
+      "weights": {
+        "冷萃乌龙茶首月的目标销量是多少": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#4",
+          "score": 2.7393166058409952,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-022",
+          "chunk_id": "KB-022#1",
+          "score": 2.553577318553359,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-022",
+          "chunk_id": "KB-022#8",
+          "score": 2.492967555044254,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-040",
+          "chunk_id": "KB-040#5",
+          "score": 1.1286329542629503,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-041",
+          "chunk_id": "KB-041#2",
+          "score": 0.8847434905650053,
+          "padded": false
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-028",
+          "first": {
+            "rank": 23,
+            "chunk_id": "KB-028#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "gold_chunks": [
+        {
+          "chunk_id": "KB-028#1",
+          "text": "新品上市通知：冷萃乌龙茶 > 新品上市通知：冷萃乌龙茶\n新品上市通知：冷萃乌龙茶\n发布部门：总部市场部 / 运营部\n发布日期：2026-07-27\n夏季饮料结构偏甜，缺一款能配主食、又不抢味道的无糖茶。经三轮试品和两周门店试销，冷萃乌龙茶定版上市。",
+          "tokens": [
+            "新品上市通知:冷萃乌龙茶",
+            ">",
+            "新品上市通知:冷萃乌龙茶",
+            "新品上市通知:冷萃乌龙茶",
+            "发布部门:总部市场部",
+            "/",
+            "运营部",
+            "发布日期:2026-07-27",
+            "夏季饮料结构偏甜,缺一款能配主食、又不抢味道的无糖茶。经三轮试品和两周门店试销,冷萃乌龙茶定版上市。"
+          ],
+          "indexed_tokens": [
+            "新品上市通知:冷萃乌龙茶",
+            ">",
+            "新品上市通知:冷萃乌龙茶",
+            "新品上市通知:冷萃乌龙茶",
+            "发布部门:总部市场部",
+            "/",
+            "运营部",
+            "发布日期:2026-07-27",
+            "夏季饮料结构偏甜,缺一款能配主食、又不抢味道的无糖茶。经三轮试品和两周门店试销,冷萃乌龙茶定版上市。"
+          ],
+          "overlap": [],
+          "raw_bm25": 0,
+          "concept_score": 0,
+          "strict_mentions": [
+            "冷萃乌龙茶"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "query": "S03 六月停业几天，什么原因",
+      "gold": [
+        "KB-020",
+        "KB-051"
+      ],
+      "query_tokens": [
+        "s03",
+        "六月停业几天,什么原因"
+      ],
+      "content_tokens": [
+        "s03",
+        "六月停业几天,什么原因"
+      ],
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": [
+        "Juicy Bao Bao",
+        "JBB",
+        "包包店"
+      ],
+      "weights": {
+        "s03": 1.0,
+        "六月停业几天,什么原因": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 13.480041254492708,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-051",
+          "chunk_id": "KB-051#1",
+          "score": 12.624081253868495,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-032",
+          "chunk_id": "KB-032#1",
+          "score": 12.345997910482195,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-042",
+          "chunk_id": "KB-042#2",
+          "score": 4.943099564969282,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-060",
+          "chunk_id": "KB-060#4",
+          "score": 4.785129257743025,
+          "padded": false
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-020",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-020#1",
+            "score": 13.480041254492708,
+            "padded": false
+          }
+        },
+        {
+          "doc_id": "KB-051",
+          "first": {
+            "rank": 2,
+            "chunk_id": "KB-051#1",
+            "score": 12.624081253868495,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "query": "台风那天几点提前闭店",
+      "gold": [
+        "KB-026",
+        "KB-053"
+      ],
+      "query_tokens": [
+        "台风那天几点提前闭店"
+      ],
+      "content_tokens": [
+        "台风那天几点提前闭店"
+      ],
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": [],
+      "weights": {
+        "台风那天几点提前闭店": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-026",
+          "first": {
+            "rank": 10,
+            "chunk_id": "KB-026#1",
+            "score": 0.0,
+            "padded": true
+          }
+        },
+        {
+          "doc_id": "KB-053",
+          "first": {
+            "rank": 27,
+            "chunk_id": "KB-053#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "gold_chunks": [
+        {
+          "chunk_id": "KB-026#1",
+          "text": "台风“白鹭”提前闭店通知 > 台风“白鹭”提前闭店通知\n台风“白鹭”提前闭店通知\n发布部门：总部运营部\n发布时间：2026-07-24 08:40\n今晨气象部门发布台风“白鹭”橙色预警，预计 7 月 24 日下午到夜间本市有大风暴雨，商场和写字楼陆续通知提前关闭。\n以安全为第一原则，现决定：",
+          "tokens": [
+            "台风“白鹭”提前闭店通知",
+            ">",
+            "台风“白鹭”提前闭店通知",
+            "台风“白鹭”提前闭店通知",
+            "发布部门:总部运营部",
+            "发布时间:2026-07-24",
+            "08:40",
+            "今晨气象部门发布台风“白鹭”橙色预警,预计",
+            "7",
+            "月",
+            "24",
+            "日下午到夜间本市有大风暴雨,商场和写字楼陆续通知提前关闭。",
+            "以安全为第一原则,现决定:"
+          ],
+          "indexed_tokens": [
+            "台风“白鹭”提前闭店通知",
+            ">",
+            "台风“白鹭”提前闭店通知",
+            "台风“白鹭”提前闭店通知",
+            "发布部门:总部运营部",
+            "发布时间:2026-07-24",
+            "08:40",
+            "今晨气象部门发布台风“白鹭”橙色预警,预计",
+            "7",
+            "月",
+            "24",
+            "日下午到夜间本市有大风暴雨,商场和写字楼陆续通知提前关闭。",
+            "以安全为第一原则,现决定:"
+          ],
+          "overlap": [],
+          "raw_bm25": 0,
+          "concept_score": 0,
+          "strict_mentions": []
+        },
+        {
+          "chunk_id": "KB-053#1",
+          "text": "S01 店长周报 2026-07-20 至 2026-07-26 > S01 Super Souper 店长周报（2026-07-20 至 2026-07-26）\nS01 Super Souper 店长周报（2026-07-20 至 2026-07-26）\n店长：周岚\n提交日期：2026-07-27",
+          "tokens": [
+            "s01",
+            "店长周报",
+            "2026-07-20",
+            "至",
+            "2026-07-26",
+            ">",
+            "s01",
+            "super",
+            "souper",
+            "店长周报(2026-07-20",
+            "至",
+            "2026-07-26)",
+            "s01",
+            "super",
+            "souper",
+            "店长周报(2026-07-20",
+            "至",
+            "2026-07-26)",
+            "店长:周岚",
+            "提交日期:2026-07-27"
+          ],
+          "indexed_tokens": [
+            "s01",
+            "店长周报",
+            "2026-07-20",
+            "至",
+            "2026-07-26",
+            ">",
+            "s01",
+            "super",
+            "souper",
+            "店长周报(2026-07-20",
+            "至",
+            "2026-07-26)",
+            "s01",
+            "super",
+            "souper",
+            "店长周报(2026-07-20",
+            "至",
+            "2026-07-26)",
+            "店长:周岚",
+            "提交日期:2026-07-27"
+          ],
+          "overlap": [],
+          "raw_bm25": 0,
+          "concept_score": 0,
+          "strict_mentions": [
+            "Super Souper"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "query": "S05 那天为什么只能收现金",
+      "gold": [
+        "KB-027",
+        "KB-052"
+      ],
+      "query_tokens": [
+        "s05",
+        "那天为什么只能收现金"
+      ],
+      "content_tokens": [
+        "s05",
+        "那天为什么只能收现金"
+      ],
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": [
+        "Super Tetsudo",
+        "铁道",
+        "ST"
+      ],
+      "weights": {
+        "s05": 1.0,
+        "那天为什么只能收现金": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-027",
+          "chunk_id": "KB-027#1",
+          "score": 11.204694024162482,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-034",
+          "chunk_id": "KB-034#1",
+          "score": 10.69538152415737,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-052",
+          "chunk_id": "KB-052#1",
+          "score": 10.688343753594935,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-042",
+          "chunk_id": "KB-042#2",
+          "score": 4.233783883151855,
+          "padded": false
+        },
+        {
+          "doc_id": "KB-060",
+          "chunk_id": "KB-060#4",
+          "score": 4.097174776607252,
+          "padded": false
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-027",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-027#1",
+            "score": 11.204694024162482,
+            "padded": false
+          }
+        },
+        {
+          "doc_id": "KB-052",
+          "first": {
+            "rank": 3,
+            "chunk_id": "KB-052#1",
+            "score": 10.688343753594935,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "query": "员工折扣几折，能不能和活动叠加",
+      "gold": [
+        "KB-014"
+      ],
+      "query_tokens": [
+        "员工折扣几折,能不能和活动叠加"
+      ],
+      "content_tokens": [
+        "员工折扣几折,能不能和活动叠加"
+      ],
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": [],
+      "weights": {
+        "员工折扣几折,能不能和活动叠加": 1.0
+      },
+      "filters": [
+        {
+          "doc_id": "KB-002",
+          "reason": "该版本自 2026-05-01 起已被 KB-001 取代"
+        },
+        {
+          "doc_id": "KB-010",
+          "reason": "该版本自 2026-07-01 起已被 KB-011 取代"
+        },
+        {
+          "doc_id": "KB-012",
+          "reason": "该版本自 2026-06-15 起已被 KB-013 取代"
+        }
+      ],
+      "top5": [
+        {
+          "doc_id": "KB-001",
+          "chunk_id": "KB-001#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-003",
+          "chunk_id": "KB-003#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-062",
+          "chunk_id": "KB-062#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-020",
+          "chunk_id": "KB-020#1",
+          "score": 0.0,
+          "padded": true
+        },
+        {
+          "doc_id": "KB-021",
+          "chunk_id": "KB-021#1",
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "gold_ranks": [
+        {
+          "doc_id": "KB-014",
+          "first": {
+            "rank": 16,
+            "chunk_id": "KB-014#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "gold_chunks": [
+        {
+          "chunk_id": "KB-014#1",
+          "text": "员工餐与员工折扣制度 > 员工餐与员工折扣制度\n员工餐与员工折扣制度\n制定部门：总部运营部 / 人事行政\n生效日期：2025-07-01",
+          "tokens": [
+            "员工餐与员工折扣制度",
+            ">",
+            "员工餐与员工折扣制度",
+            "员工餐与员工折扣制度",
+            "制定部门:总部运营部",
+            "/",
+            "人事行政",
+            "生效日期:2025-07-01"
+          ],
+          "indexed_tokens": [
+            "员工餐与员工折扣制度",
+            ">",
+            "员工餐与员工折扣制度",
+            "员工餐与员工折扣制度",
+            "制定部门:总部运营部",
+            "/",
+            "人事行政",
+            "生效日期:2025-07-01"
+          ],
+          "overlap": [],
+          "raw_bm25": 0,
+          "concept_score": 0,
+          "strict_mentions": []
+        }
+      ]
+    }
+  ],
+  "distinctive_tokens": {
+    "miso": "味增拉面",
+    "tonkotsu": "豚骨拉面",
+    "beef": "牛肉poke",
+    "salmon": "三文鱼poke",
+    "chicken": "鸡肉poke",
+    "tuna": "吞拿鱼三明治",
+    "teriyaki": "照烧三明治",
+    "cold": "冷萃乌龙茶",
+    "brew": "冷萃乌龙茶",
+    "oolong": "冷萃乌龙茶",
+    "matcha": "抹茶拿铁",
+    "latte": "抹茶拿铁",
+    "edamame": "毛豆",
+    "souper": "Super Souper",
+    "makai": "Makai Poke",
+    "juicy": "Juicy Bao Bao",
+    "arigato": "Arigato Sando",
+    "tetsudo": "Super Tetsudo"
+  },
+  "alias_probes": [
+    {
+      "text": "三文鱼断供",
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": []
+    },
+    {
+      "text": "牛肉poke",
+      "mentions": [
+        "牛肉poke"
+      ],
+      "strict_mentions": [
+        "牛肉poke"
+      ],
+      "expansions": [
+        "牛肉波奇饭",
+        "Beef Poke"
+      ]
+    },
+    {
+      "text": "Chicken Poke",
+      "mentions": [
+        "鸡肉poke"
+      ],
+      "strict_mentions": [
+        "鸡肉poke"
+      ],
+      "expansions": [
+        "鸡肉poke"
+      ]
+    },
+    {
+      "text": "as",
+      "mentions": [
+        "Arigato Sando"
+      ],
+      "strict_mentions": [],
+      "expansions": [
+        "Arigato Sando",
+        "阿里嘎多"
+      ]
+    },
+    {
+      "text": "The salmon shipment",
+      "mentions": [],
+      "strict_mentions": [
+        "三文鱼poke"
+      ],
+      "expansions": []
+    },
+    {
+      "text": "This item is available",
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": []
+    },
+    {
+      "text": "汤面",
+      "mentions": [],
+      "strict_mentions": [],
+      "expansions": []
+    },
+    {
+      "text": "冷萃乌龙茶",
+      "mentions": [
+        "冷萃乌龙茶"
+      ],
+      "strict_mentions": [
+        "冷萃乌龙茶"
+      ],
+      "expansions": [
+        "Cold Brew Oolong"
+      ]
+    }
+  ],
+  "scope": "七道重点题各保留每个金标文档最高直接及概念分的片段，15题保留查询、过滤及排名"
+}

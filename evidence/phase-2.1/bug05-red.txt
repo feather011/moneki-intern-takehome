@@ -1,0 +1,54 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________ test_index_keeps_all_chunker_output _____________________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3451/test_index_keeps_all_chunker_o0')
+
+    def test_index_keeps_all_chunker_output(tmp_path):
+        (tmp_path / "KB-731_指南.md").write_text(
+            "## 库存\ninventory_marker 冷藏。\n\n"
+            "## 付款\npayment_marker 收银。\n\n"
+            "## 招聘\nhiring_marker 面试。\n",
+            encoding="utf-8",
+        )
+        (tmp_path / "KB-732_制度.md").write_text("## 报销\nexpense_marker 办理。", encoding="utf-8")
+        documents, _ = load_knowledge_base(tmp_path)
+        expected = chunk_documents(documents)
+        index = build_index(tmp_path)
+
+        assert len(expected) == 4
+>       assert index.chunks == expected
+E       AssertionError: assert [Chunk(doc_id...le_header=[])] == [Chunk(doc_id...le_header=[])]
+E
+E         At index 0 diff: Chunk(doc_id='KB-731', chunk_id='KB-731#3', text='库存 > 招聘\n招聘\nhiring_marker 面试。', source_text='招聘\nhiring_marker 面试。', heading='库存 > 招聘', kind='text', table_header=[]) != Chunk(doc_id='KB-731', chunk_id='KB-731#1', text='库存 > 库存\n库存\ninventory_marker 冷藏。', source_text='库存\ninventory_marker 冷藏。', heading='库存 > 库存', kind='text', table_header=[])
+E         Right contains 2 more items, first extra item: Chunk(doc_id='KB-731', chunk_id='KB-731#3', text='库存 > 招聘\n招聘\nhiring_marker 面试。', source_text='招聘\nhiring_marker 面试。', heading='库存 > 招聘', kind='text', table_header=[])
+E         Use -v to get more diff
+
+starter\tests\test_index_coverage.py:21: AssertionError
+___________ test_persisted_index_retains_every_section_after_reload ___________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3451/test_persisted_index_retains_e0')
+
+    def test_persisted_index_retains_every_section_after_reload(tmp_path):
+        kb = tmp_path / "kb"
+        kb.mkdir()
+        (kb / "KB-731_指南.md").write_text(
+            "## 领用\nfirst_topic 如何领用。\n\n## 归还\nlast_topic 如何归还。\n",
+            encoding="utf-8",
+        )
+        cache = tmp_path / "index.json"
+        built = load_index(kb, cache)
+        reloaded = load_index(kb, cache)
+
+>       assert [chunk.chunk_id for chunk in reloaded.chunks] == ["KB-731#1", "KB-731#2"]
+E       AssertionError: assert ['KB-731#2'] == ['KB-731#1', 'KB-731#2']
+E
+E         At index 0 diff: 'KB-731#2' != 'KB-731#1'
+E         Right contains one more item: 'KB-731#2'
+E         Use -v to get more diff
+
+starter\tests\test_index_coverage.py:39: AssertionError
+=========================== short test summary info ===========================
+FAILED starter/tests/test_index_coverage.py::test_index_keeps_all_chunker_output
+FAILED starter/tests/test_index_coverage.py::test_persisted_index_retains_every_section_after_reload
+2 failed in 0.41s

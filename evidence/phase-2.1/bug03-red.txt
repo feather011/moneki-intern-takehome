@@ -1,0 +1,174 @@
+FF..FF.F                                                                 [100%]
+================================== FAILURES ===================================
+__________ test_cache_tracks_document_edits_additions_and_deletions ___________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_cache_tracks_document_edi0')
+
+    def test_cache_tracks_document_edits_additions_and_deletions(tmp_path):
+        kb = tmp_path / "kb"
+        kb.mkdir()
+        doc = kb / "KB-701_手册.md"
+        doc.write_text("旧版内容", encoding="utf-8")
+        cache = tmp_path / "cache.json"
+        initial = load_index(kb, cache)
+        assert initial.texts == {"KB-701": "旧版内容"}
+
+        extra = kb / "KB-702_通知.md"
+        extra.write_text("新增通知", encoding="utf-8")
+        added = load_index(kb, cache)
+        doc.write_text("新版内容", encoding="utf-8")
+        edited = load_index(kb, cache)
+        extra.unlink()
+        deleted = load_index(kb, cache)
+
+>       assert added.texts == {"KB-701": "旧版内容", "KB-702": "新增通知"}
+E       AssertionError: assert {'KB-701': '旧版内容'} == {'KB-701': '旧...-702': '新增通知'}
+E
+E         Omitting 1 identical items, use -vv to show
+E         Right contains 1 more item:
+E         {'KB-702': '新增通知'}
+E         Use -v to get more diff
+
+starter\tests\test_index_cache.py:30: AssertionError
+____________ test_cache_key_uses_relative_paths_and_sorted_inputs _____________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_cache_key_uses_relative_p0')
+
+    def test_cache_key_uses_relative_paths_and_sorted_inputs(tmp_path):
+        original = tmp_path / "old"
+        subdir = original / "subdir"
+        subdir.mkdir(parents=True)
+        (original / "KB-701_a.md").write_text("甲", encoding="utf-8")
+        doc = subdir / "KB-702_b.md"
+        doc.write_text("乙", encoding="utf-8")
+        (original / "README.md").write_text("说明一", encoding="utf-8")
+
+        # 交换创建顺序、移动整个目录，且修改不入库的说明文件。
+        moved = tmp_path / "new"
+        (moved / "subdir").mkdir(parents=True)
+        shutil.copyfile(doc, moved / "subdir" / doc.name)
+        shutil.copyfile(original / "KB-701_a.md", moved / "KB-701_a.md")
+        (moved / "README.md").write_text("说明二", encoding="utf-8")
+        assert content_key(original) == content_key(moved)
+        assert content_key(moved) == content_key(moved)
+
+        (moved / "subdir" / doc.name).rename(moved / doc.name)
+>       assert content_key(original) != content_key(moved)
+E       AssertionError: assert '8651fac326e24579cc7211a1dba52144e93a5947868c193e0c8391dd25a0ca21' != '8651fac326e24579cc7211a1dba52144e93a5947868c193e0c8391dd25a0ca21'
+E        +  where '8651fac326e24579cc7211a1dba52144e93a5947868c193e0c8391dd25a0ca21' = content_key(WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_cache_key_uses_relative_p0/old'))
+E        +  and   '8651fac326e24579cc7211a1dba52144e93a5947868c193e0c8391dd25a0ca21' = content_key(WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_cache_key_uses_relative_p0/new'))
+
+starter\tests\test_index_cache.py:55: AssertionError
+_______________ test_missing_and_damaged_cache_is_rebuilt[null] _______________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_missing_and_damaged_cache2')
+damaged = b'null'
+
+    @pytest.mark.parametrize("damaged", [b"{", b"\xff", b"null", b"[]"])
+    def test_missing_and_damaged_cache_is_rebuilt(tmp_path, damaged):
+        (tmp_path / "KB-701_a.md").write_text("正文", encoding="utf-8")
+        cache = tmp_path / "index.json"
+        expected = load_index(tmp_path, cache).to_json()
+        cache.write_bytes(damaged)
+
+>       assert load_index(tmp_path, cache).to_json() == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+starter\tests\test_index_cache.py:65:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kb_dir = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_missing_and_damaged_cache2')
+path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_missing_and_damaged_cache2/index.json')
+rebuild = False
+
+    def load_index(kb_dir: Path, path: Path, rebuild: bool = False) -> BM25Index:
+        """缓存命中就直接用，内容对不上就重建。"""
+        key = content_key(kb_dir)
+        if not rebuild and path.exists():
+            try:
+                with path.open(encoding="utf-8") as handle:
+                    payload = json.load(handle)
+>               if payload.get("key") == key and payload.get("version") == INDEX_VERSION:
+                   ^^^^^^^^^^^
+E               AttributeError: 'NoneType' object has no attribute 'get'
+
+starter\kbqa\index.py:181: AttributeError
+________________ test_missing_and_damaged_cache_is_rebuilt[[]] ________________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_missing_and_damaged_cache3')
+damaged = b'[]'
+
+    @pytest.mark.parametrize("damaged", [b"{", b"\xff", b"null", b"[]"])
+    def test_missing_and_damaged_cache_is_rebuilt(tmp_path, damaged):
+        (tmp_path / "KB-701_a.md").write_text("正文", encoding="utf-8")
+        cache = tmp_path / "index.json"
+        expected = load_index(tmp_path, cache).to_json()
+        cache.write_bytes(damaged)
+
+>       assert load_index(tmp_path, cache).to_json() == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+starter\tests\test_index_cache.py:65:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+kb_dir = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_missing_and_damaged_cache3')
+path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_missing_and_damaged_cache3/index.json')
+rebuild = False
+
+    def load_index(kb_dir: Path, path: Path, rebuild: bool = False) -> BM25Index:
+        """缓存命中就直接用，内容对不上就重建。"""
+        key = content_key(kb_dir)
+        if not rebuild and path.exists():
+            try:
+                with path.open(encoding="utf-8") as handle:
+                    payload = json.load(handle)
+>               if payload.get("key") == key and payload.get("version") == INDEX_VERSION:
+                   ^^^^^^^^^^^
+E               AttributeError: 'list' object has no attribute 'get'
+
+starter\kbqa\index.py:181: AttributeError
+________________ test_official_rebuild_uses_replacement_corpus ________________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3447/test_official_rebuild_uses_rep0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000239816660C0>
+
+    def test_official_rebuild_uses_replacement_corpus(tmp_path, monkeypatch):
+        # 原实现也只可在临时路径落盘。修复后 VAR_DIR 本身就能隔离缓存。
+        monkeypatch.setattr(config, "PROJECT_DIR", tmp_path)
+        monkeypatch.setenv("DATA_DIR", str(Path(__file__).resolve().parents[2] / "data"))
+        monkeypatch.setenv("VAR_DIR", str(tmp_path / "var"))
+        for suffix, doc_id, body in (("original", "KB-701", "旧语料"), ("replacement", "KB-702", "新语料")):
+            kb = tmp_path / suffix
+            kb.mkdir()
+            (kb / f"{doc_id}_文件.md").write_text(body, encoding="utf-8")
+            monkeypatch.setenv("KB_DIR", str(kb))
+            assert rebuild.main() == 0
+            cache = json.loads(config.load_settings().index_path.read_text(encoding="utf-8"))
+>           assert cache["texts"] == {doc_id: body}
+E           AssertionError: assert {'KB-701': '旧语料'} == {'KB-702': '新语料'}
+E
+E             Left contains 1 more item:
+E             {'KB-701': '旧语料'}
+E             Right contains 1 more item:
+E             {'KB-702': '新语料'}
+E             Use -v to get more diff
+
+starter\tests\test_index_cache.py:93: AssertionError
+---------------------------- Captured stdout call -----------------------------
+数据目录：D:\For MorrisPRC\moneki-intern-takehome\data
+知识库目录：C:\Users\ffff1\AppData\Local\Temp\pytest-of-ffff1\pytest-3447\test_official_rebuild_uses_rep0\original
+清洗完成：{"raw_rows": 18506, "removed": {"1_unparseable_date": 8, "2_empty_amount": 150, "3_qty_le_zero": 30, "4_store_not_in_stores": 10, "5_product_not_in_products": 40, "6_duplicate_row": 100, "note_unparseable_amount": 0}, "kept_rows": 18168, "kept_sales_rows": 18086, "kept_refund_rows": 82}
+索引完成：1 篇文档，1 个片段，缓存键 8651fac326e2
+产物：C:\Users\ffff1\AppData\Local\Temp\pytest-of-ffff1\pytest-3447\test_official_rebuild_uses_rep0\var\clean.db、C:\Users\ffff1\AppData\Local\Temp\pytest-of-ffff1\pytest-3447\test_official_rebuild_uses_rep0\.cache\index.json（0.4 秒）
+数据目录：D:\For MorrisPRC\moneki-intern-takehome\data
+知识库目录：C:\Users\ffff1\AppData\Local\Temp\pytest-of-ffff1\pytest-3447\test_official_rebuild_uses_rep0\replacement
+清洗完成：{"raw_rows": 18506, "removed": {"1_unparseable_date": 8, "2_empty_amount": 150, "3_qty_le_zero": 30, "4_store_not_in_stores": 10, "5_product_not_in_products": 40, "6_duplicate_row": 100, "note_unparseable_amount": 0}, "kept_rows": 18168, "kept_sales_rows": 18086, "kept_refund_rows": 82}
+索引完成：1 篇文档，1 个片段，缓存键 8651fac326e2
+产物：C:\Users\ffff1\AppData\Local\Temp\pytest-of-ffff1\pytest-3447\test_official_rebuild_uses_rep0\var\clean.db、C:\Users\ffff1\AppData\Local\Temp\pytest-of-ffff1\pytest-3447\test_official_rebuild_uses_rep0\.cache\index.json（0.3 秒）
+=========================== short test summary info ===========================
+FAILED starter/tests/test_index_cache.py::test_cache_tracks_document_edits_additions_and_deletions
+FAILED starter/tests/test_index_cache.py::test_cache_key_uses_relative_paths_and_sorted_inputs
+FAILED starter/tests/test_index_cache.py::test_missing_and_damaged_cache_is_rebuilt[null]
+FAILED starter/tests/test_index_cache.py::test_missing_and_damaged_cache_is_rebuilt[[]]
+FAILED starter/tests/test_index_cache.py::test_official_rebuild_uses_replacement_corpus
+5 failed, 3 passed in 1.26s

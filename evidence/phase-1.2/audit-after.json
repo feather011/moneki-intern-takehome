@@ -1,0 +1,3615 @@
+[
+  {
+    "params": {
+      "start": "2026-06-01",
+      "end": "2026-06-30"
+    },
+    "inputs": {
+      "sales_rows": 4343,
+      "refund_rows": 17,
+      "zero_rows": 0,
+      "positive_cents": 15842800,
+      "refund_cents": 71100,
+      "sold_qty": 6601,
+      "refunded_qty": 29
+    },
+    "expected_summary": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "store_id": null,
+      "product_id": null,
+      "net_revenue": 157717.0,
+      "refund_amount": 711.0,
+      "orders": 4286,
+      "aov": 36.8,
+      "qty": 6572
+    },
+    "actual_summary": {
+      "start": "2026-06-01",
+      "end": "2026-06-30",
+      "store_id": null,
+      "product_id": null,
+      "net_revenue": 157717.0,
+      "refund_amount": 711.0,
+      "orders": 4286,
+      "aov": 36.8,
+      "qty": 6572
+    },
+    "expected_daily": {
+      "days": [
+        {
+          "date": "2026-06-01",
+          "net_revenue": 4415.0,
+          "orders": 127,
+          "aov": 34.76
+        },
+        {
+          "date": "2026-06-02",
+          "net_revenue": 4665.0,
+          "orders": 128,
+          "aov": 36.45
+        },
+        {
+          "date": "2026-06-03",
+          "net_revenue": 4434.0,
+          "orders": 130,
+          "aov": 34.11
+        },
+        {
+          "date": "2026-06-04",
+          "net_revenue": 4929.0,
+          "orders": 131,
+          "aov": 37.63
+        },
+        {
+          "date": "2026-06-05",
+          "net_revenue": 4199.0,
+          "orders": 123,
+          "aov": 34.14
+        },
+        {
+          "date": "2026-06-06",
+          "net_revenue": 6513.0,
+          "orders": 193,
+          "aov": 33.75
+        },
+        {
+          "date": "2026-06-07",
+          "net_revenue": 7477.0,
+          "orders": 187,
+          "aov": 39.98
+        },
+        {
+          "date": "2026-06-08",
+          "net_revenue": 4242.0,
+          "orders": 106,
+          "aov": 40.02
+        },
+        {
+          "date": "2026-06-09",
+          "net_revenue": 4033.0,
+          "orders": 105,
+          "aov": 38.41
+        },
+        {
+          "date": "2026-06-10",
+          "net_revenue": 3307.0,
+          "orders": 101,
+          "aov": 32.74
+        },
+        {
+          "date": "2026-06-11",
+          "net_revenue": 3382.0,
+          "orders": 98,
+          "aov": 34.51
+        },
+        {
+          "date": "2026-06-12",
+          "net_revenue": 4346.0,
+          "orders": 126,
+          "aov": 34.49
+        },
+        {
+          "date": "2026-06-13",
+          "net_revenue": 7702.0,
+          "orders": 201,
+          "aov": 38.32
+        },
+        {
+          "date": "2026-06-14",
+          "net_revenue": 7414.0,
+          "orders": 194,
+          "aov": 38.22
+        },
+        {
+          "date": "2026-06-15",
+          "net_revenue": 4761.0,
+          "orders": 130,
+          "aov": 36.62
+        },
+        {
+          "date": "2026-06-16",
+          "net_revenue": 4561.0,
+          "orders": 118,
+          "aov": 38.65
+        },
+        {
+          "date": "2026-06-17",
+          "net_revenue": 4604.0,
+          "orders": 125,
+          "aov": 36.83
+        },
+        {
+          "date": "2026-06-18",
+          "net_revenue": 8153.0,
+          "orders": 188,
+          "aov": 43.37
+        },
+        {
+          "date": "2026-06-19",
+          "net_revenue": 4497.0,
+          "orders": 126,
+          "aov": 35.69
+        },
+        {
+          "date": "2026-06-20",
+          "net_revenue": 7090.0,
+          "orders": 196,
+          "aov": 36.17
+        },
+        {
+          "date": "2026-06-21",
+          "net_revenue": 6636.0,
+          "orders": 183,
+          "aov": 36.26
+        },
+        {
+          "date": "2026-06-22",
+          "net_revenue": 4379.0,
+          "orders": 124,
+          "aov": 35.31
+        },
+        {
+          "date": "2026-06-23",
+          "net_revenue": 5060.0,
+          "orders": 134,
+          "aov": 37.76
+        },
+        {
+          "date": "2026-06-24",
+          "net_revenue": 4026.0,
+          "orders": 126,
+          "aov": 31.95
+        },
+        {
+          "date": "2026-06-25",
+          "net_revenue": 4266.0,
+          "orders": 125,
+          "aov": 34.13
+        },
+        {
+          "date": "2026-06-26",
+          "net_revenue": 4751.0,
+          "orders": 128,
+          "aov": 37.12
+        },
+        {
+          "date": "2026-06-27",
+          "net_revenue": 6763.0,
+          "orders": 188,
+          "aov": 35.97
+        },
+        {
+          "date": "2026-06-28",
+          "net_revenue": 7762.0,
+          "orders": 191,
+          "aov": 40.64
+        },
+        {
+          "date": "2026-06-29",
+          "net_revenue": 4925.0,
+          "orders": 130,
+          "aov": 37.88
+        },
+        {
+          "date": "2026-06-30",
+          "net_revenue": 4425.0,
+          "orders": 124,
+          "aov": 35.69
+        }
+      ]
+    },
+    "actual_daily": {
+      "days": [
+        {
+          "date": "2026-06-01",
+          "net_revenue": 4415.0,
+          "orders": 127,
+          "aov": 34.76
+        },
+        {
+          "date": "2026-06-02",
+          "net_revenue": 4665.0,
+          "orders": 128,
+          "aov": 36.45
+        },
+        {
+          "date": "2026-06-03",
+          "net_revenue": 4434.0,
+          "orders": 130,
+          "aov": 34.11
+        },
+        {
+          "date": "2026-06-04",
+          "net_revenue": 4929.0,
+          "orders": 131,
+          "aov": 37.63
+        },
+        {
+          "date": "2026-06-05",
+          "net_revenue": 4199.0,
+          "orders": 123,
+          "aov": 34.14
+        },
+        {
+          "date": "2026-06-06",
+          "net_revenue": 6513.0,
+          "orders": 193,
+          "aov": 33.75
+        },
+        {
+          "date": "2026-06-07",
+          "net_revenue": 7477.0,
+          "orders": 187,
+          "aov": 39.98
+        },
+        {
+          "date": "2026-06-08",
+          "net_revenue": 4242.0,
+          "orders": 106,
+          "aov": 40.02
+        },
+        {
+          "date": "2026-06-09",
+          "net_revenue": 4033.0,
+          "orders": 105,
+          "aov": 38.41
+        },
+        {
+          "date": "2026-06-10",
+          "net_revenue": 3307.0,
+          "orders": 101,
+          "aov": 32.74
+        },
+        {
+          "date": "2026-06-11",
+          "net_revenue": 3382.0,
+          "orders": 98,
+          "aov": 34.51
+        },
+        {
+          "date": "2026-06-12",
+          "net_revenue": 4346.0,
+          "orders": 126,
+          "aov": 34.49
+        },
+        {
+          "date": "2026-06-13",
+          "net_revenue": 7702.0,
+          "orders": 201,
+          "aov": 38.32
+        },
+        {
+          "date": "2026-06-14",
+          "net_revenue": 7414.0,
+          "orders": 194,
+          "aov": 38.22
+        },
+        {
+          "date": "2026-06-15",
+          "net_revenue": 4761.0,
+          "orders": 130,
+          "aov": 36.62
+        },
+        {
+          "date": "2026-06-16",
+          "net_revenue": 4561.0,
+          "orders": 118,
+          "aov": 38.65
+        },
+        {
+          "date": "2026-06-17",
+          "net_revenue": 4604.0,
+          "orders": 125,
+          "aov": 36.83
+        },
+        {
+          "date": "2026-06-18",
+          "net_revenue": 8153.0,
+          "orders": 188,
+          "aov": 43.37
+        },
+        {
+          "date": "2026-06-19",
+          "net_revenue": 4497.0,
+          "orders": 126,
+          "aov": 35.69
+        },
+        {
+          "date": "2026-06-20",
+          "net_revenue": 7090.0,
+          "orders": 196,
+          "aov": 36.17
+        },
+        {
+          "date": "2026-06-21",
+          "net_revenue": 6636.0,
+          "orders": 183,
+          "aov": 36.26
+        },
+        {
+          "date": "2026-06-22",
+          "net_revenue": 4379.0,
+          "orders": 124,
+          "aov": 35.31
+        },
+        {
+          "date": "2026-06-23",
+          "net_revenue": 5060.0,
+          "orders": 134,
+          "aov": 37.76
+        },
+        {
+          "date": "2026-06-24",
+          "net_revenue": 4026.0,
+          "orders": 126,
+          "aov": 31.95
+        },
+        {
+          "date": "2026-06-25",
+          "net_revenue": 4266.0,
+          "orders": 125,
+          "aov": 34.13
+        },
+        {
+          "date": "2026-06-26",
+          "net_revenue": 4751.0,
+          "orders": 128,
+          "aov": 37.12
+        },
+        {
+          "date": "2026-06-27",
+          "net_revenue": 6763.0,
+          "orders": 188,
+          "aov": 35.97
+        },
+        {
+          "date": "2026-06-28",
+          "net_revenue": 7762.0,
+          "orders": 191,
+          "aov": 40.64
+        },
+        {
+          "date": "2026-06-29",
+          "net_revenue": 4925.0,
+          "orders": 130,
+          "aov": 37.88
+        },
+        {
+          "date": "2026-06-30",
+          "net_revenue": 4425.0,
+          "orders": 124,
+          "aov": 35.69
+        }
+      ]
+    },
+    "summary_matches": true,
+    "daily_matches": true
+  },
+  {
+    "params": {
+      "start": "2026-07-01",
+      "end": "2026-07-31",
+      "store_id": "S02"
+    },
+    "inputs": {
+      "sales_rows": 895,
+      "refund_rows": 3,
+      "zero_rows": 0,
+      "positive_cents": 4131200,
+      "refund_cents": 21400,
+      "sold_qty": 1338,
+      "refunded_qty": 5
+    },
+    "expected_summary": {
+      "start": "2026-07-01",
+      "end": "2026-07-31",
+      "store_id": "S02",
+      "product_id": null,
+      "net_revenue": 41098.0,
+      "refund_amount": 214.0,
+      "orders": 883,
+      "aov": 46.54,
+      "qty": 1333
+    },
+    "actual_summary": {
+      "start": "2026-07-01",
+      "end": "2026-07-31",
+      "store_id": "S02",
+      "product_id": null,
+      "net_revenue": 41098.0,
+      "refund_amount": 214.0,
+      "orders": 883,
+      "aov": 46.54,
+      "qty": 1333
+    },
+    "expected_daily": {
+      "days": [
+        {
+          "date": "2026-07-01",
+          "net_revenue": 1237.0,
+          "orders": 27,
+          "aov": 45.81
+        },
+        {
+          "date": "2026-07-02",
+          "net_revenue": 1092.0,
+          "orders": 24,
+          "aov": 45.5
+        },
+        {
+          "date": "2026-07-03",
+          "net_revenue": 1505.0,
+          "orders": 29,
+          "aov": 51.9
+        },
+        {
+          "date": "2026-07-04",
+          "net_revenue": 1579.0,
+          "orders": 38,
+          "aov": 41.55
+        },
+        {
+          "date": "2026-07-05",
+          "net_revenue": 1619.0,
+          "orders": 38,
+          "aov": 42.61
+        },
+        {
+          "date": "2026-07-06",
+          "net_revenue": 1200.0,
+          "orders": 24,
+          "aov": 50.0
+        },
+        {
+          "date": "2026-07-07",
+          "net_revenue": 696.0,
+          "orders": 25,
+          "aov": 27.84
+        },
+        {
+          "date": "2026-07-08",
+          "net_revenue": 1026.0,
+          "orders": 25,
+          "aov": 41.04
+        },
+        {
+          "date": "2026-07-09",
+          "net_revenue": 1287.0,
+          "orders": 29,
+          "aov": 44.38
+        },
+        {
+          "date": "2026-07-10",
+          "net_revenue": 1345.0,
+          "orders": 27,
+          "aov": 49.81
+        },
+        {
+          "date": "2026-07-11",
+          "net_revenue": 1578.0,
+          "orders": 34,
+          "aov": 46.41
+        },
+        {
+          "date": "2026-07-12",
+          "net_revenue": 2048.0,
+          "orders": 43,
+          "aov": 47.63
+        },
+        {
+          "date": "2026-07-13",
+          "net_revenue": 1206.0,
+          "orders": 23,
+          "aov": 52.43
+        },
+        {
+          "date": "2026-07-14",
+          "net_revenue": 1166.0,
+          "orders": 28,
+          "aov": 41.64
+        },
+        {
+          "date": "2026-07-15",
+          "net_revenue": 1640.0,
+          "orders": 29,
+          "aov": 56.55
+        },
+        {
+          "date": "2026-07-16",
+          "net_revenue": 1325.0,
+          "orders": 26,
+          "aov": 50.96
+        },
+        {
+          "date": "2026-07-17",
+          "net_revenue": 1355.0,
+          "orders": 29,
+          "aov": 46.72
+        },
+        {
+          "date": "2026-07-18",
+          "net_revenue": 1746.0,
+          "orders": 37,
+          "aov": 47.19
+        },
+        {
+          "date": "2026-07-19",
+          "net_revenue": 1825.0,
+          "orders": 37,
+          "aov": 49.32
+        },
+        {
+          "date": "2026-07-20",
+          "net_revenue": 1048.0,
+          "orders": 24,
+          "aov": 43.67
+        },
+        {
+          "date": "2026-07-21",
+          "net_revenue": 1014.0,
+          "orders": 25,
+          "aov": 40.56
+        },
+        {
+          "date": "2026-07-22",
+          "net_revenue": 904.0,
+          "orders": 23,
+          "aov": 39.3
+        },
+        {
+          "date": "2026-07-23",
+          "net_revenue": 1326.0,
+          "orders": 25,
+          "aov": 53.04
+        },
+        {
+          "date": "2026-07-24",
+          "net_revenue": 454.0,
+          "orders": 9,
+          "aov": 50.44
+        },
+        {
+          "date": "2026-07-25",
+          "net_revenue": 2042.0,
+          "orders": 41,
+          "aov": 49.8
+        },
+        {
+          "date": "2026-07-26",
+          "net_revenue": 2131.0,
+          "orders": 39,
+          "aov": 54.64
+        },
+        {
+          "date": "2026-07-27",
+          "net_revenue": 1123.0,
+          "orders": 27,
+          "aov": 41.59
+        },
+        {
+          "date": "2026-07-28",
+          "net_revenue": 1434.0,
+          "orders": 26,
+          "aov": 55.15
+        },
+        {
+          "date": "2026-07-29",
+          "net_revenue": 1287.0,
+          "orders": 26,
+          "aov": 49.5
+        },
+        {
+          "date": "2026-07-30",
+          "net_revenue": 1014.0,
+          "orders": 24,
+          "aov": 42.25
+        },
+        {
+          "date": "2026-07-31",
+          "net_revenue": 846.0,
+          "orders": 22,
+          "aov": 38.45
+        }
+      ]
+    },
+    "actual_daily": {
+      "days": [
+        {
+          "date": "2026-07-01",
+          "net_revenue": 1237.0,
+          "orders": 27,
+          "aov": 45.81
+        },
+        {
+          "date": "2026-07-02",
+          "net_revenue": 1092.0,
+          "orders": 24,
+          "aov": 45.5
+        },
+        {
+          "date": "2026-07-03",
+          "net_revenue": 1505.0,
+          "orders": 29,
+          "aov": 51.9
+        },
+        {
+          "date": "2026-07-04",
+          "net_revenue": 1579.0,
+          "orders": 38,
+          "aov": 41.55
+        },
+        {
+          "date": "2026-07-05",
+          "net_revenue": 1619.0,
+          "orders": 38,
+          "aov": 42.61
+        },
+        {
+          "date": "2026-07-06",
+          "net_revenue": 1200.0,
+          "orders": 24,
+          "aov": 50.0
+        },
+        {
+          "date": "2026-07-07",
+          "net_revenue": 696.0,
+          "orders": 25,
+          "aov": 27.84
+        },
+        {
+          "date": "2026-07-08",
+          "net_revenue": 1026.0,
+          "orders": 25,
+          "aov": 41.04
+        },
+        {
+          "date": "2026-07-09",
+          "net_revenue": 1287.0,
+          "orders": 29,
+          "aov": 44.38
+        },
+        {
+          "date": "2026-07-10",
+          "net_revenue": 1345.0,
+          "orders": 27,
+          "aov": 49.81
+        },
+        {
+          "date": "2026-07-11",
+          "net_revenue": 1578.0,
+          "orders": 34,
+          "aov": 46.41
+        },
+        {
+          "date": "2026-07-12",
+          "net_revenue": 2048.0,
+          "orders": 43,
+          "aov": 47.63
+        },
+        {
+          "date": "2026-07-13",
+          "net_revenue": 1206.0,
+          "orders": 23,
+          "aov": 52.43
+        },
+        {
+          "date": "2026-07-14",
+          "net_revenue": 1166.0,
+          "orders": 28,
+          "aov": 41.64
+        },
+        {
+          "date": "2026-07-15",
+          "net_revenue": 1640.0,
+          "orders": 29,
+          "aov": 56.55
+        },
+        {
+          "date": "2026-07-16",
+          "net_revenue": 1325.0,
+          "orders": 26,
+          "aov": 50.96
+        },
+        {
+          "date": "2026-07-17",
+          "net_revenue": 1355.0,
+          "orders": 29,
+          "aov": 46.72
+        },
+        {
+          "date": "2026-07-18",
+          "net_revenue": 1746.0,
+          "orders": 37,
+          "aov": 47.19
+        },
+        {
+          "date": "2026-07-19",
+          "net_revenue": 1825.0,
+          "orders": 37,
+          "aov": 49.32
+        },
+        {
+          "date": "2026-07-20",
+          "net_revenue": 1048.0,
+          "orders": 24,
+          "aov": 43.67
+        },
+        {
+          "date": "2026-07-21",
+          "net_revenue": 1014.0,
+          "orders": 25,
+          "aov": 40.56
+        },
+        {
+          "date": "2026-07-22",
+          "net_revenue": 904.0,
+          "orders": 23,
+          "aov": 39.3
+        },
+        {
+          "date": "2026-07-23",
+          "net_revenue": 1326.0,
+          "orders": 25,
+          "aov": 53.04
+        },
+        {
+          "date": "2026-07-24",
+          "net_revenue": 454.0,
+          "orders": 9,
+          "aov": 50.44
+        },
+        {
+          "date": "2026-07-25",
+          "net_revenue": 2042.0,
+          "orders": 41,
+          "aov": 49.8
+        },
+        {
+          "date": "2026-07-26",
+          "net_revenue": 2131.0,
+          "orders": 39,
+          "aov": 54.64
+        },
+        {
+          "date": "2026-07-27",
+          "net_revenue": 1123.0,
+          "orders": 27,
+          "aov": 41.59
+        },
+        {
+          "date": "2026-07-28",
+          "net_revenue": 1434.0,
+          "orders": 26,
+          "aov": 55.15
+        },
+        {
+          "date": "2026-07-29",
+          "net_revenue": 1287.0,
+          "orders": 26,
+          "aov": 49.5
+        },
+        {
+          "date": "2026-07-30",
+          "net_revenue": 1014.0,
+          "orders": 24,
+          "aov": 42.25
+        },
+        {
+          "date": "2026-07-31",
+          "net_revenue": 846.0,
+          "orders": 22,
+          "aov": 38.45
+        }
+      ]
+    },
+    "summary_matches": true,
+    "daily_matches": true
+  },
+  {
+    "params": {
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "product_id": "P21"
+    },
+    "inputs": {
+      "sales_rows": 463,
+      "refund_rows": 0,
+      "zero_rows": 0,
+      "positive_cents": 1107200,
+      "refund_cents": 0,
+      "sold_qty": 692,
+      "refunded_qty": 0
+    },
+    "expected_summary": {
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "store_id": null,
+      "product_id": "P21",
+      "net_revenue": 11072.0,
+      "refund_amount": 0.0,
+      "orders": 463,
+      "aov": 23.91,
+      "qty": 692
+    },
+    "actual_summary": {
+      "start": "2026-08-01",
+      "end": "2026-08-31",
+      "store_id": null,
+      "product_id": "P21",
+      "net_revenue": 11072.0,
+      "refund_amount": 0.0,
+      "orders": 463,
+      "aov": 23.91,
+      "qty": 692
+    },
+    "expected_daily": {
+      "days": [
+        {
+          "date": "2026-08-01",
+          "net_revenue": 592.0,
+          "orders": 24,
+          "aov": 24.67
+        },
+        {
+          "date": "2026-08-02",
+          "net_revenue": 528.0,
+          "orders": 17,
+          "aov": 31.06
+        },
+        {
+          "date": "2026-08-03",
+          "net_revenue": 336.0,
+          "orders": 12,
+          "aov": 28.0
+        },
+        {
+          "date": "2026-08-04",
+          "net_revenue": 304.0,
+          "orders": 11,
+          "aov": 27.64
+        },
+        {
+          "date": "2026-08-05",
+          "net_revenue": 176.0,
+          "orders": 7,
+          "aov": 25.14
+        },
+        {
+          "date": "2026-08-06",
+          "net_revenue": 192.0,
+          "orders": 8,
+          "aov": 24.0
+        },
+        {
+          "date": "2026-08-07",
+          "net_revenue": 384.0,
+          "orders": 14,
+          "aov": 27.43
+        },
+        {
+          "date": "2026-08-08",
+          "net_revenue": 448.0,
+          "orders": 19,
+          "aov": 23.58
+        },
+        {
+          "date": "2026-08-09",
+          "net_revenue": 336.0,
+          "orders": 15,
+          "aov": 22.4
+        },
+        {
+          "date": "2026-08-10",
+          "net_revenue": 368.0,
+          "orders": 18,
+          "aov": 20.44
+        },
+        {
+          "date": "2026-08-11",
+          "net_revenue": 336.0,
+          "orders": 15,
+          "aov": 22.4
+        },
+        {
+          "date": "2026-08-12",
+          "net_revenue": 192.0,
+          "orders": 9,
+          "aov": 21.33
+        },
+        {
+          "date": "2026-08-13",
+          "net_revenue": 304.0,
+          "orders": 12,
+          "aov": 25.33
+        },
+        {
+          "date": "2026-08-14",
+          "net_revenue": 432.0,
+          "orders": 19,
+          "aov": 22.74
+        },
+        {
+          "date": "2026-08-15",
+          "net_revenue": 432.0,
+          "orders": 19,
+          "aov": 22.74
+        },
+        {
+          "date": "2026-08-16",
+          "net_revenue": 656.0,
+          "orders": 25,
+          "aov": 26.24
+        },
+        {
+          "date": "2026-08-17",
+          "net_revenue": 240.0,
+          "orders": 12,
+          "aov": 20.0
+        },
+        {
+          "date": "2026-08-18",
+          "net_revenue": 384.0,
+          "orders": 16,
+          "aov": 24.0
+        },
+        {
+          "date": "2026-08-19",
+          "net_revenue": 144.0,
+          "orders": 6,
+          "aov": 24.0
+        },
+        {
+          "date": "2026-08-20",
+          "net_revenue": 400.0,
+          "orders": 16,
+          "aov": 25.0
+        },
+        {
+          "date": "2026-08-21",
+          "net_revenue": 304.0,
+          "orders": 12,
+          "aov": 25.33
+        },
+        {
+          "date": "2026-08-22",
+          "net_revenue": 432.0,
+          "orders": 20,
+          "aov": 21.6
+        },
+        {
+          "date": "2026-08-23",
+          "net_revenue": 448.0,
+          "orders": 17,
+          "aov": 26.35
+        },
+        {
+          "date": "2026-08-24",
+          "net_revenue": 256.0,
+          "orders": 11,
+          "aov": 23.27
+        },
+        {
+          "date": "2026-08-25",
+          "net_revenue": 256.0,
+          "orders": 11,
+          "aov": 23.27
+        },
+        {
+          "date": "2026-08-26",
+          "net_revenue": 576.0,
+          "orders": 19,
+          "aov": 30.32
+        },
+        {
+          "date": "2026-08-27",
+          "net_revenue": 224.0,
+          "orders": 13,
+          "aov": 17.23
+        },
+        {
+          "date": "2026-08-28",
+          "net_revenue": 352.0,
+          "orders": 17,
+          "aov": 20.71
+        },
+        {
+          "date": "2026-08-29",
+          "net_revenue": 336.0,
+          "orders": 15,
+          "aov": 22.4
+        },
+        {
+          "date": "2026-08-30",
+          "net_revenue": 576.0,
+          "orders": 27,
+          "aov": 21.33
+        },
+        {
+          "date": "2026-08-31",
+          "net_revenue": 128.0,
+          "orders": 7,
+          "aov": 18.29
+        }
+      ]
+    },
+    "actual_daily": {
+      "days": [
+        {
+          "date": "2026-08-01",
+          "net_revenue": 592.0,
+          "orders": 24,
+          "aov": 24.67
+        },
+        {
+          "date": "2026-08-02",
+          "net_revenue": 528.0,
+          "orders": 17,
+          "aov": 31.06
+        },
+        {
+          "date": "2026-08-03",
+          "net_revenue": 336.0,
+          "orders": 12,
+          "aov": 28.0
+        },
+        {
+          "date": "2026-08-04",
+          "net_revenue": 304.0,
+          "orders": 11,
+          "aov": 27.64
+        },
+        {
+          "date": "2026-08-05",
+          "net_revenue": 176.0,
+          "orders": 7,
+          "aov": 25.14
+        },
+        {
+          "date": "2026-08-06",
+          "net_revenue": 192.0,
+          "orders": 8,
+          "aov": 24.0
+        },
+        {
+          "date": "2026-08-07",
+          "net_revenue": 384.0,
+          "orders": 14,
+          "aov": 27.43
+        },
+        {
+          "date": "2026-08-08",
+          "net_revenue": 448.0,
+          "orders": 19,
+          "aov": 23.58
+        },
+        {
+          "date": "2026-08-09",
+          "net_revenue": 336.0,
+          "orders": 15,
+          "aov": 22.4
+        },
+        {
+          "date": "2026-08-10",
+          "net_revenue": 368.0,
+          "orders": 18,
+          "aov": 20.44
+        },
+        {
+          "date": "2026-08-11",
+          "net_revenue": 336.0,
+          "orders": 15,
+          "aov": 22.4
+        },
+        {
+          "date": "2026-08-12",
+          "net_revenue": 192.0,
+          "orders": 9,
+          "aov": 21.33
+        },
+        {
+          "date": "2026-08-13",
+          "net_revenue": 304.0,
+          "orders": 12,
+          "aov": 25.33
+        },
+        {
+          "date": "2026-08-14",
+          "net_revenue": 432.0,
+          "orders": 19,
+          "aov": 22.74
+        },
+        {
+          "date": "2026-08-15",
+          "net_revenue": 432.0,
+          "orders": 19,
+          "aov": 22.74
+        },
+        {
+          "date": "2026-08-16",
+          "net_revenue": 656.0,
+          "orders": 25,
+          "aov": 26.24
+        },
+        {
+          "date": "2026-08-17",
+          "net_revenue": 240.0,
+          "orders": 12,
+          "aov": 20.0
+        },
+        {
+          "date": "2026-08-18",
+          "net_revenue": 384.0,
+          "orders": 16,
+          "aov": 24.0
+        },
+        {
+          "date": "2026-08-19",
+          "net_revenue": 144.0,
+          "orders": 6,
+          "aov": 24.0
+        },
+        {
+          "date": "2026-08-20",
+          "net_revenue": 400.0,
+          "orders": 16,
+          "aov": 25.0
+        },
+        {
+          "date": "2026-08-21",
+          "net_revenue": 304.0,
+          "orders": 12,
+          "aov": 25.33
+        },
+        {
+          "date": "2026-08-22",
+          "net_revenue": 432.0,
+          "orders": 20,
+          "aov": 21.6
+        },
+        {
+          "date": "2026-08-23",
+          "net_revenue": 448.0,
+          "orders": 17,
+          "aov": 26.35
+        },
+        {
+          "date": "2026-08-24",
+          "net_revenue": 256.0,
+          "orders": 11,
+          "aov": 23.27
+        },
+        {
+          "date": "2026-08-25",
+          "net_revenue": 256.0,
+          "orders": 11,
+          "aov": 23.27
+        },
+        {
+          "date": "2026-08-26",
+          "net_revenue": 576.0,
+          "orders": 19,
+          "aov": 30.32
+        },
+        {
+          "date": "2026-08-27",
+          "net_revenue": 224.0,
+          "orders": 13,
+          "aov": 17.23
+        },
+        {
+          "date": "2026-08-28",
+          "net_revenue": 352.0,
+          "orders": 17,
+          "aov": 20.71
+        },
+        {
+          "date": "2026-08-29",
+          "net_revenue": 336.0,
+          "orders": 15,
+          "aov": 22.4
+        },
+        {
+          "date": "2026-08-30",
+          "net_revenue": 576.0,
+          "orders": 27,
+          "aov": 21.33
+        },
+        {
+          "date": "2026-08-31",
+          "net_revenue": 128.0,
+          "orders": 7,
+          "aov": 18.29
+        }
+      ]
+    },
+    "summary_matches": true,
+    "daily_matches": true
+  },
+  {
+    "params": {
+      "start": "2026-06-08",
+      "end": "2026-06-12",
+      "store_id": "S03"
+    },
+    "inputs": {
+      "sales_rows": 28,
+      "refund_rows": 0,
+      "zero_rows": 0,
+      "positive_cents": 84200,
+      "refund_cents": 0,
+      "sold_qty": 42,
+      "refunded_qty": 0
+    },
+    "expected_summary": {
+      "start": "2026-06-08",
+      "end": "2026-06-12",
+      "store_id": "S03",
+      "product_id": null,
+      "net_revenue": 842.0,
+      "refund_amount": 0.0,
+      "orders": 27,
+      "aov": 31.19,
+      "qty": 42
+    },
+    "actual_summary": {
+      "start": "2026-06-08",
+      "end": "2026-06-12",
+      "store_id": "S03",
+      "product_id": null,
+      "net_revenue": 842.0,
+      "refund_amount": 0.0,
+      "orders": 27,
+      "aov": 31.19,
+      "qty": 42
+    },
+    "expected_daily": {
+      "days": [
+        {
+          "date": "2026-06-08",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-06-09",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-06-10",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-06-11",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-06-12",
+          "net_revenue": 842.0,
+          "orders": 27,
+          "aov": 31.19
+        }
+      ]
+    },
+    "actual_daily": {
+      "days": [
+        {
+          "date": "2026-06-08",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-06-09",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-06-10",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-06-11",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-06-12",
+          "net_revenue": 842.0,
+          "orders": 27,
+          "aov": 31.19
+        }
+      ]
+    },
+    "summary_matches": true,
+    "daily_matches": true
+  },
+  {
+    "params": {
+      "start": "2026-07-10",
+      "end": "2026-07-23",
+      "store_id": " s04 ",
+      "product_id": " p10 "
+    },
+    "inputs": {
+      "sales_rows": 90,
+      "refund_rows": 0,
+      "zero_rows": 0,
+      "positive_cents": 316800,
+      "refund_cents": 0,
+      "sold_qty": 132,
+      "refunded_qty": 0
+    },
+    "expected_summary": {
+      "start": "2026-07-10",
+      "end": "2026-07-23",
+      "store_id": " s04 ",
+      "product_id": " p10 ",
+      "net_revenue": 3168.0,
+      "refund_amount": 0.0,
+      "orders": 90,
+      "aov": 35.2,
+      "qty": 132
+    },
+    "actual_summary": {
+      "start": "2026-07-10",
+      "end": "2026-07-23",
+      "store_id": " s04 ",
+      "product_id": " p10 ",
+      "net_revenue": 3168.0,
+      "refund_amount": 0.0,
+      "orders": 90,
+      "aov": 35.2,
+      "qty": 132
+    },
+    "expected_daily": {
+      "days": [
+        {
+          "date": "2026-07-10",
+          "net_revenue": 144.0,
+          "orders": 5,
+          "aov": 28.8
+        },
+        {
+          "date": "2026-07-11",
+          "net_revenue": 384.0,
+          "orders": 9,
+          "aov": 42.67
+        },
+        {
+          "date": "2026-07-12",
+          "net_revenue": 312.0,
+          "orders": 7,
+          "aov": 44.57
+        },
+        {
+          "date": "2026-07-13",
+          "net_revenue": 144.0,
+          "orders": 4,
+          "aov": 36.0
+        },
+        {
+          "date": "2026-07-14",
+          "net_revenue": 240.0,
+          "orders": 7,
+          "aov": 34.29
+        },
+        {
+          "date": "2026-07-15",
+          "net_revenue": 168.0,
+          "orders": 6,
+          "aov": 28.0
+        },
+        {
+          "date": "2026-07-16",
+          "net_revenue": 96.0,
+          "orders": 3,
+          "aov": 32.0
+        },
+        {
+          "date": "2026-07-17",
+          "net_revenue": 288.0,
+          "orders": 8,
+          "aov": 36.0
+        },
+        {
+          "date": "2026-07-18",
+          "net_revenue": 264.0,
+          "orders": 8,
+          "aov": 33.0
+        },
+        {
+          "date": "2026-07-19",
+          "net_revenue": 360.0,
+          "orders": 11,
+          "aov": 32.73
+        },
+        {
+          "date": "2026-07-20",
+          "net_revenue": 264.0,
+          "orders": 7,
+          "aov": 37.71
+        },
+        {
+          "date": "2026-07-21",
+          "net_revenue": 48.0,
+          "orders": 2,
+          "aov": 24.0
+        },
+        {
+          "date": "2026-07-22",
+          "net_revenue": 96.0,
+          "orders": 3,
+          "aov": 32.0
+        },
+        {
+          "date": "2026-07-23",
+          "net_revenue": 360.0,
+          "orders": 10,
+          "aov": 36.0
+        }
+      ]
+    },
+    "actual_daily": {
+      "days": [
+        {
+          "date": "2026-07-10",
+          "net_revenue": 144.0,
+          "orders": 5,
+          "aov": 28.8
+        },
+        {
+          "date": "2026-07-11",
+          "net_revenue": 384.0,
+          "orders": 9,
+          "aov": 42.67
+        },
+        {
+          "date": "2026-07-12",
+          "net_revenue": 312.0,
+          "orders": 7,
+          "aov": 44.57
+        },
+        {
+          "date": "2026-07-13",
+          "net_revenue": 144.0,
+          "orders": 4,
+          "aov": 36.0
+        },
+        {
+          "date": "2026-07-14",
+          "net_revenue": 240.0,
+          "orders": 7,
+          "aov": 34.29
+        },
+        {
+          "date": "2026-07-15",
+          "net_revenue": 168.0,
+          "orders": 6,
+          "aov": 28.0
+        },
+        {
+          "date": "2026-07-16",
+          "net_revenue": 96.0,
+          "orders": 3,
+          "aov": 32.0
+        },
+        {
+          "date": "2026-07-17",
+          "net_revenue": 288.0,
+          "orders": 8,
+          "aov": 36.0
+        },
+        {
+          "date": "2026-07-18",
+          "net_revenue": 264.0,
+          "orders": 8,
+          "aov": 33.0
+        },
+        {
+          "date": "2026-07-19",
+          "net_revenue": 360.0,
+          "orders": 11,
+          "aov": 32.73
+        },
+        {
+          "date": "2026-07-20",
+          "net_revenue": 264.0,
+          "orders": 7,
+          "aov": 37.71
+        },
+        {
+          "date": "2026-07-21",
+          "net_revenue": 48.0,
+          "orders": 2,
+          "aov": 24.0
+        },
+        {
+          "date": "2026-07-22",
+          "net_revenue": 96.0,
+          "orders": 3,
+          "aov": 32.0
+        },
+        {
+          "date": "2026-07-23",
+          "net_revenue": 360.0,
+          "orders": 10,
+          "aov": 36.0
+        }
+      ]
+    },
+    "summary_matches": true,
+    "daily_matches": true
+  },
+  {
+    "params": {
+      "start": "2026-05-10",
+      "end": "2026-05-24",
+      "store_id": "S05",
+      "product_id": "P20"
+    },
+    "inputs": {
+      "sales_rows": 43,
+      "refund_rows": 0,
+      "zero_rows": 0,
+      "positive_cents": 134200,
+      "refund_cents": 0,
+      "sold_qty": 61,
+      "refunded_qty": 0
+    },
+    "expected_summary": {
+      "start": "2026-05-10",
+      "end": "2026-05-24",
+      "store_id": "S05",
+      "product_id": "P20",
+      "net_revenue": 1342.0,
+      "refund_amount": 0.0,
+      "orders": 43,
+      "aov": 31.21,
+      "qty": 61
+    },
+    "actual_summary": {
+      "start": "2026-05-10",
+      "end": "2026-05-24",
+      "store_id": "S05",
+      "product_id": "P20",
+      "net_revenue": 1342.0,
+      "refund_amount": 0.0,
+      "orders": 43,
+      "aov": 31.21,
+      "qty": 61
+    },
+    "expected_daily": {
+      "days": [
+        {
+          "date": "2026-05-10",
+          "net_revenue": 110.0,
+          "orders": 4,
+          "aov": 27.5
+        },
+        {
+          "date": "2026-05-11",
+          "net_revenue": 132.0,
+          "orders": 3,
+          "aov": 44.0
+        },
+        {
+          "date": "2026-05-12",
+          "net_revenue": 22.0,
+          "orders": 1,
+          "aov": 22.0
+        },
+        {
+          "date": "2026-05-13",
+          "net_revenue": 154.0,
+          "orders": 4,
+          "aov": 38.5
+        },
+        {
+          "date": "2026-05-14",
+          "net_revenue": 44.0,
+          "orders": 2,
+          "aov": 22.0
+        },
+        {
+          "date": "2026-05-15",
+          "net_revenue": 132.0,
+          "orders": 3,
+          "aov": 44.0
+        },
+        {
+          "date": "2026-05-16",
+          "net_revenue": 132.0,
+          "orders": 4,
+          "aov": 33.0
+        },
+        {
+          "date": "2026-05-17",
+          "net_revenue": 44.0,
+          "orders": 2,
+          "aov": 22.0
+        },
+        {
+          "date": "2026-05-18",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-05-19",
+          "net_revenue": 66.0,
+          "orders": 2,
+          "aov": 33.0
+        },
+        {
+          "date": "2026-05-20",
+          "net_revenue": 198.0,
+          "orders": 5,
+          "aov": 39.6
+        },
+        {
+          "date": "2026-05-21",
+          "net_revenue": 66.0,
+          "orders": 3,
+          "aov": 22.0
+        },
+        {
+          "date": "2026-05-22",
+          "net_revenue": 132.0,
+          "orders": 5,
+          "aov": 26.4
+        },
+        {
+          "date": "2026-05-23",
+          "net_revenue": 44.0,
+          "orders": 2,
+          "aov": 22.0
+        },
+        {
+          "date": "2026-05-24",
+          "net_revenue": 66.0,
+          "orders": 3,
+          "aov": 22.0
+        }
+      ]
+    },
+    "actual_daily": {
+      "days": [
+        {
+          "date": "2026-05-10",
+          "net_revenue": 110.0,
+          "orders": 4,
+          "aov": 27.5
+        },
+        {
+          "date": "2026-05-11",
+          "net_revenue": 132.0,
+          "orders": 3,
+          "aov": 44.0
+        },
+        {
+          "date": "2026-05-12",
+          "net_revenue": 22.0,
+          "orders": 1,
+          "aov": 22.0
+        },
+        {
+          "date": "2026-05-13",
+          "net_revenue": 154.0,
+          "orders": 4,
+          "aov": 38.5
+        },
+        {
+          "date": "2026-05-14",
+          "net_revenue": 44.0,
+          "orders": 2,
+          "aov": 22.0
+        },
+        {
+          "date": "2026-05-15",
+          "net_revenue": 132.0,
+          "orders": 3,
+          "aov": 44.0
+        },
+        {
+          "date": "2026-05-16",
+          "net_revenue": 132.0,
+          "orders": 4,
+          "aov": 33.0
+        },
+        {
+          "date": "2026-05-17",
+          "net_revenue": 44.0,
+          "orders": 2,
+          "aov": 22.0
+        },
+        {
+          "date": "2026-05-18",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-05-19",
+          "net_revenue": 66.0,
+          "orders": 2,
+          "aov": 33.0
+        },
+        {
+          "date": "2026-05-20",
+          "net_revenue": 198.0,
+          "orders": 5,
+          "aov": 39.6
+        },
+        {
+          "date": "2026-05-21",
+          "net_revenue": 66.0,
+          "orders": 3,
+          "aov": 22.0
+        },
+        {
+          "date": "2026-05-22",
+          "net_revenue": 132.0,
+          "orders": 5,
+          "aov": 26.4
+        },
+        {
+          "date": "2026-05-23",
+          "net_revenue": 44.0,
+          "orders": 2,
+          "aov": 22.0
+        },
+        {
+          "date": "2026-05-24",
+          "net_revenue": 66.0,
+          "orders": 3,
+          "aov": 22.0
+        }
+      ]
+    },
+    "summary_matches": true,
+    "daily_matches": true
+  },
+  {
+    "params": {
+      "start": "2026-08-11",
+      "end": "2026-08-13",
+      "store_id": "S02",
+      "product_id": "P20"
+    },
+    "inputs": {
+      "sales_rows": 4,
+      "refund_rows": 1,
+      "zero_rows": 0,
+      "positive_cents": 13200,
+      "refund_cents": 2200,
+      "sold_qty": 6,
+      "refunded_qty": 1
+    },
+    "expected_summary": {
+      "start": "2026-08-11",
+      "end": "2026-08-13",
+      "store_id": "S02",
+      "product_id": "P20",
+      "net_revenue": 110.0,
+      "refund_amount": 22.0,
+      "orders": 4,
+      "aov": 27.5,
+      "qty": 5
+    },
+    "actual_summary": {
+      "start": "2026-08-11",
+      "end": "2026-08-13",
+      "store_id": "S02",
+      "product_id": "P20",
+      "net_revenue": 110.0,
+      "refund_amount": 22.0,
+      "orders": 4,
+      "aov": 27.5,
+      "qty": 5
+    },
+    "expected_daily": {
+      "days": [
+        {
+          "date": "2026-08-11",
+          "net_revenue": 110.0,
+          "orders": 3,
+          "aov": 36.67
+        },
+        {
+          "date": "2026-08-12",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-08-13",
+          "net_revenue": 0.0,
+          "orders": 1,
+          "aov": 0.0
+        }
+      ]
+    },
+    "actual_daily": {
+      "days": [
+        {
+          "date": "2026-08-11",
+          "net_revenue": 110.0,
+          "orders": 3,
+          "aov": 36.67
+        },
+        {
+          "date": "2026-08-12",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-08-13",
+          "net_revenue": 0.0,
+          "orders": 1,
+          "aov": 0.0
+        }
+      ]
+    },
+    "summary_matches": true,
+    "daily_matches": true
+  },
+  {
+    "params": {
+      "start": "2026-09-01",
+      "end": "2026-09-05"
+    },
+    "inputs": {
+      "sales_rows": 0,
+      "refund_rows": 0,
+      "zero_rows": 0,
+      "positive_cents": 0,
+      "refund_cents": 0,
+      "sold_qty": 0,
+      "refunded_qty": 0
+    },
+    "expected_summary": {
+      "start": "2026-09-01",
+      "end": "2026-09-05",
+      "store_id": null,
+      "product_id": null,
+      "net_revenue": 0.0,
+      "refund_amount": 0.0,
+      "orders": 0,
+      "aov": null,
+      "qty": 0
+    },
+    "actual_summary": {
+      "start": "2026-09-01",
+      "end": "2026-09-05",
+      "store_id": null,
+      "product_id": null,
+      "net_revenue": 0.0,
+      "refund_amount": 0.0,
+      "orders": 0,
+      "aov": null,
+      "qty": 0
+    },
+    "expected_daily": {
+      "days": [
+        {
+          "date": "2026-09-01",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-09-02",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-09-03",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-09-04",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-09-05",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        }
+      ]
+    },
+    "actual_daily": {
+      "days": [
+        {
+          "date": "2026-09-01",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-09-02",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-09-03",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-09-04",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-09-05",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        }
+      ]
+    },
+    "summary_matches": true,
+    "daily_matches": true
+  },
+  {
+    "params": {
+      "start": "2026-05-01",
+      "end": "2026-08-31"
+    },
+    "inputs": {
+      "sales_rows": 18086,
+      "refund_rows": 82,
+      "zero_rows": 0,
+      "positive_cents": 64161300,
+      "refund_cents": 326700,
+      "sold_qty": 27155,
+      "refunded_qty": 125
+    },
+    "expected_summary": {
+      "start": "2026-05-01",
+      "end": "2026-08-31",
+      "store_id": null,
+      "product_id": null,
+      "net_revenue": 638346.0,
+      "refund_amount": 3267.0,
+      "orders": 17839,
+      "aov": 35.78,
+      "qty": 27030
+    },
+    "actual_summary": {
+      "start": "2026-05-01",
+      "end": "2026-08-31",
+      "store_id": null,
+      "product_id": null,
+      "net_revenue": 638346.0,
+      "refund_amount": 3267.0,
+      "orders": 17839,
+      "aov": 35.78,
+      "qty": 27030
+    },
+    "expected_daily": {
+      "days": [
+        {
+          "date": "2026-05-01",
+          "net_revenue": 4709.0,
+          "orders": 128,
+          "aov": 36.79
+        },
+        {
+          "date": "2026-05-02",
+          "net_revenue": 6858.0,
+          "orders": 195,
+          "aov": 35.17
+        },
+        {
+          "date": "2026-05-03",
+          "net_revenue": 7494.0,
+          "orders": 198,
+          "aov": 37.85
+        },
+        {
+          "date": "2026-05-04",
+          "net_revenue": 4757.0,
+          "orders": 124,
+          "aov": 38.36
+        },
+        {
+          "date": "2026-05-05",
+          "net_revenue": 4446.0,
+          "orders": 124,
+          "aov": 35.85
+        },
+        {
+          "date": "2026-05-06",
+          "net_revenue": 4165.0,
+          "orders": 134,
+          "aov": 31.08
+        },
+        {
+          "date": "2026-05-07",
+          "net_revenue": 4970.0,
+          "orders": 137,
+          "aov": 36.28
+        },
+        {
+          "date": "2026-05-08",
+          "net_revenue": 5023.0,
+          "orders": 139,
+          "aov": 36.14
+        },
+        {
+          "date": "2026-05-09",
+          "net_revenue": 6753.0,
+          "orders": 191,
+          "aov": 35.36
+        },
+        {
+          "date": "2026-05-10",
+          "net_revenue": 7238.0,
+          "orders": 197,
+          "aov": 36.74
+        },
+        {
+          "date": "2026-05-11",
+          "net_revenue": 4909.0,
+          "orders": 138,
+          "aov": 35.57
+        },
+        {
+          "date": "2026-05-12",
+          "net_revenue": 4317.0,
+          "orders": 126,
+          "aov": 34.26
+        },
+        {
+          "date": "2026-05-13",
+          "net_revenue": 3868.0,
+          "orders": 119,
+          "aov": 32.5
+        },
+        {
+          "date": "2026-05-14",
+          "net_revenue": 4349.0,
+          "orders": 123,
+          "aov": 35.36
+        },
+        {
+          "date": "2026-05-15",
+          "net_revenue": 4866.0,
+          "orders": 127,
+          "aov": 38.31
+        },
+        {
+          "date": "2026-05-16",
+          "net_revenue": 7052.0,
+          "orders": 190,
+          "aov": 37.12
+        },
+        {
+          "date": "2026-05-17",
+          "net_revenue": 6705.0,
+          "orders": 184,
+          "aov": 36.44
+        },
+        {
+          "date": "2026-05-18",
+          "net_revenue": 4461.0,
+          "orders": 118,
+          "aov": 37.81
+        },
+        {
+          "date": "2026-05-19",
+          "net_revenue": 4206.0,
+          "orders": 123,
+          "aov": 34.2
+        },
+        {
+          "date": "2026-05-20",
+          "net_revenue": 4617.0,
+          "orders": 130,
+          "aov": 35.52
+        },
+        {
+          "date": "2026-05-21",
+          "net_revenue": 4321.0,
+          "orders": 125,
+          "aov": 34.57
+        },
+        {
+          "date": "2026-05-22",
+          "net_revenue": 4459.0,
+          "orders": 131,
+          "aov": 34.04
+        },
+        {
+          "date": "2026-05-23",
+          "net_revenue": 6144.0,
+          "orders": 182,
+          "aov": 33.76
+        },
+        {
+          "date": "2026-05-24",
+          "net_revenue": 7114.0,
+          "orders": 206,
+          "aov": 34.53
+        },
+        {
+          "date": "2026-05-25",
+          "net_revenue": 4706.0,
+          "orders": 128,
+          "aov": 36.77
+        },
+        {
+          "date": "2026-05-26",
+          "net_revenue": 4579.0,
+          "orders": 123,
+          "aov": 37.23
+        },
+        {
+          "date": "2026-05-27",
+          "net_revenue": 4385.0,
+          "orders": 127,
+          "aov": 34.53
+        },
+        {
+          "date": "2026-05-28",
+          "net_revenue": 4926.0,
+          "orders": 134,
+          "aov": 36.76
+        },
+        {
+          "date": "2026-05-29",
+          "net_revenue": 4497.0,
+          "orders": 130,
+          "aov": 34.59
+        },
+        {
+          "date": "2026-05-30",
+          "net_revenue": 6936.0,
+          "orders": 193,
+          "aov": 35.94
+        },
+        {
+          "date": "2026-05-31",
+          "net_revenue": 7093.0,
+          "orders": 204,
+          "aov": 34.77
+        },
+        {
+          "date": "2026-06-01",
+          "net_revenue": 4415.0,
+          "orders": 127,
+          "aov": 34.76
+        },
+        {
+          "date": "2026-06-02",
+          "net_revenue": 4665.0,
+          "orders": 128,
+          "aov": 36.45
+        },
+        {
+          "date": "2026-06-03",
+          "net_revenue": 4434.0,
+          "orders": 130,
+          "aov": 34.11
+        },
+        {
+          "date": "2026-06-04",
+          "net_revenue": 4929.0,
+          "orders": 131,
+          "aov": 37.63
+        },
+        {
+          "date": "2026-06-05",
+          "net_revenue": 4199.0,
+          "orders": 123,
+          "aov": 34.14
+        },
+        {
+          "date": "2026-06-06",
+          "net_revenue": 6513.0,
+          "orders": 193,
+          "aov": 33.75
+        },
+        {
+          "date": "2026-06-07",
+          "net_revenue": 7477.0,
+          "orders": 187,
+          "aov": 39.98
+        },
+        {
+          "date": "2026-06-08",
+          "net_revenue": 4242.0,
+          "orders": 106,
+          "aov": 40.02
+        },
+        {
+          "date": "2026-06-09",
+          "net_revenue": 4033.0,
+          "orders": 105,
+          "aov": 38.41
+        },
+        {
+          "date": "2026-06-10",
+          "net_revenue": 3307.0,
+          "orders": 101,
+          "aov": 32.74
+        },
+        {
+          "date": "2026-06-11",
+          "net_revenue": 3382.0,
+          "orders": 98,
+          "aov": 34.51
+        },
+        {
+          "date": "2026-06-12",
+          "net_revenue": 4346.0,
+          "orders": 126,
+          "aov": 34.49
+        },
+        {
+          "date": "2026-06-13",
+          "net_revenue": 7702.0,
+          "orders": 201,
+          "aov": 38.32
+        },
+        {
+          "date": "2026-06-14",
+          "net_revenue": 7414.0,
+          "orders": 194,
+          "aov": 38.22
+        },
+        {
+          "date": "2026-06-15",
+          "net_revenue": 4761.0,
+          "orders": 130,
+          "aov": 36.62
+        },
+        {
+          "date": "2026-06-16",
+          "net_revenue": 4561.0,
+          "orders": 118,
+          "aov": 38.65
+        },
+        {
+          "date": "2026-06-17",
+          "net_revenue": 4604.0,
+          "orders": 125,
+          "aov": 36.83
+        },
+        {
+          "date": "2026-06-18",
+          "net_revenue": 8153.0,
+          "orders": 188,
+          "aov": 43.37
+        },
+        {
+          "date": "2026-06-19",
+          "net_revenue": 4497.0,
+          "orders": 126,
+          "aov": 35.69
+        },
+        {
+          "date": "2026-06-20",
+          "net_revenue": 7090.0,
+          "orders": 196,
+          "aov": 36.17
+        },
+        {
+          "date": "2026-06-21",
+          "net_revenue": 6636.0,
+          "orders": 183,
+          "aov": 36.26
+        },
+        {
+          "date": "2026-06-22",
+          "net_revenue": 4379.0,
+          "orders": 124,
+          "aov": 35.31
+        },
+        {
+          "date": "2026-06-23",
+          "net_revenue": 5060.0,
+          "orders": 134,
+          "aov": 37.76
+        },
+        {
+          "date": "2026-06-24",
+          "net_revenue": 4026.0,
+          "orders": 126,
+          "aov": 31.95
+        },
+        {
+          "date": "2026-06-25",
+          "net_revenue": 4266.0,
+          "orders": 125,
+          "aov": 34.13
+        },
+        {
+          "date": "2026-06-26",
+          "net_revenue": 4751.0,
+          "orders": 128,
+          "aov": 37.12
+        },
+        {
+          "date": "2026-06-27",
+          "net_revenue": 6763.0,
+          "orders": 188,
+          "aov": 35.97
+        },
+        {
+          "date": "2026-06-28",
+          "net_revenue": 7762.0,
+          "orders": 191,
+          "aov": 40.64
+        },
+        {
+          "date": "2026-06-29",
+          "net_revenue": 4925.0,
+          "orders": 130,
+          "aov": 37.88
+        },
+        {
+          "date": "2026-06-30",
+          "net_revenue": 4425.0,
+          "orders": 124,
+          "aov": 35.69
+        },
+        {
+          "date": "2026-07-01",
+          "net_revenue": 4822.0,
+          "orders": 125,
+          "aov": 38.58
+        },
+        {
+          "date": "2026-07-02",
+          "net_revenue": 4611.0,
+          "orders": 124,
+          "aov": 37.19
+        },
+        {
+          "date": "2026-07-03",
+          "net_revenue": 5252.0,
+          "orders": 134,
+          "aov": 39.19
+        },
+        {
+          "date": "2026-07-04",
+          "net_revenue": 6161.0,
+          "orders": 192,
+          "aov": 32.09
+        },
+        {
+          "date": "2026-07-05",
+          "net_revenue": 6851.0,
+          "orders": 197,
+          "aov": 34.78
+        },
+        {
+          "date": "2026-07-06",
+          "net_revenue": 4288.0,
+          "orders": 124,
+          "aov": 34.58
+        },
+        {
+          "date": "2026-07-07",
+          "net_revenue": 4336.0,
+          "orders": 132,
+          "aov": 32.85
+        },
+        {
+          "date": "2026-07-08",
+          "net_revenue": 4088.0,
+          "orders": 125,
+          "aov": 32.7
+        },
+        {
+          "date": "2026-07-09",
+          "net_revenue": 4602.0,
+          "orders": 134,
+          "aov": 34.34
+        },
+        {
+          "date": "2026-07-10",
+          "net_revenue": 4508.0,
+          "orders": 126,
+          "aov": 35.78
+        },
+        {
+          "date": "2026-07-11",
+          "net_revenue": 5884.0,
+          "orders": 179,
+          "aov": 32.87
+        },
+        {
+          "date": "2026-07-12",
+          "net_revenue": 7283.0,
+          "orders": 189,
+          "aov": 38.53
+        },
+        {
+          "date": "2026-07-13",
+          "net_revenue": 4549.0,
+          "orders": 124,
+          "aov": 36.69
+        },
+        {
+          "date": "2026-07-14",
+          "net_revenue": 4792.0,
+          "orders": 134,
+          "aov": 35.76
+        },
+        {
+          "date": "2026-07-15",
+          "net_revenue": 4936.0,
+          "orders": 127,
+          "aov": 38.87
+        },
+        {
+          "date": "2026-07-16",
+          "net_revenue": 4835.0,
+          "orders": 128,
+          "aov": 37.77
+        },
+        {
+          "date": "2026-07-17",
+          "net_revenue": 5272.0,
+          "orders": 133,
+          "aov": 39.64
+        },
+        {
+          "date": "2026-07-18",
+          "net_revenue": 7090.0,
+          "orders": 189,
+          "aov": 37.51
+        },
+        {
+          "date": "2026-07-19",
+          "net_revenue": 7368.0,
+          "orders": 197,
+          "aov": 37.4
+        },
+        {
+          "date": "2026-07-20",
+          "net_revenue": 4788.0,
+          "orders": 125,
+          "aov": 38.3
+        },
+        {
+          "date": "2026-07-21",
+          "net_revenue": 4664.0,
+          "orders": 124,
+          "aov": 37.61
+        },
+        {
+          "date": "2026-07-22",
+          "net_revenue": 4138.0,
+          "orders": 123,
+          "aov": 33.64
+        },
+        {
+          "date": "2026-07-23",
+          "net_revenue": 5299.0,
+          "orders": 133,
+          "aov": 39.84
+        },
+        {
+          "date": "2026-07-24",
+          "net_revenue": 1717.0,
+          "orders": 49,
+          "aov": 35.04
+        },
+        {
+          "date": "2026-07-25",
+          "net_revenue": 7237.0,
+          "orders": 188,
+          "aov": 38.49
+        },
+        {
+          "date": "2026-07-26",
+          "net_revenue": 7002.0,
+          "orders": 201,
+          "aov": 34.84
+        },
+        {
+          "date": "2026-07-27",
+          "net_revenue": 4417.0,
+          "orders": 135,
+          "aov": 32.72
+        },
+        {
+          "date": "2026-07-28",
+          "net_revenue": 5121.0,
+          "orders": 130,
+          "aov": 39.39
+        },
+        {
+          "date": "2026-07-29",
+          "net_revenue": 4556.0,
+          "orders": 127,
+          "aov": 35.87
+        },
+        {
+          "date": "2026-07-30",
+          "net_revenue": 4483.0,
+          "orders": 122,
+          "aov": 36.75
+        },
+        {
+          "date": "2026-07-31",
+          "net_revenue": 4515.0,
+          "orders": 128,
+          "aov": 35.27
+        },
+        {
+          "date": "2026-08-01",
+          "net_revenue": 6481.0,
+          "orders": 179,
+          "aov": 36.21
+        },
+        {
+          "date": "2026-08-02",
+          "net_revenue": 6838.0,
+          "orders": 185,
+          "aov": 36.96
+        },
+        {
+          "date": "2026-08-03",
+          "net_revenue": 4132.0,
+          "orders": 127,
+          "aov": 32.54
+        },
+        {
+          "date": "2026-08-04",
+          "net_revenue": 3892.0,
+          "orders": 126,
+          "aov": 30.89
+        },
+        {
+          "date": "2026-08-05",
+          "net_revenue": 4607.0,
+          "orders": 124,
+          "aov": 37.15
+        },
+        {
+          "date": "2026-08-06",
+          "net_revenue": 4766.0,
+          "orders": 126,
+          "aov": 37.83
+        },
+        {
+          "date": "2026-08-07",
+          "net_revenue": 4424.0,
+          "orders": 131,
+          "aov": 33.77
+        },
+        {
+          "date": "2026-08-08",
+          "net_revenue": 6601.0,
+          "orders": 192,
+          "aov": 34.38
+        },
+        {
+          "date": "2026-08-09",
+          "net_revenue": 7066.0,
+          "orders": 186,
+          "aov": 37.99
+        },
+        {
+          "date": "2026-08-10",
+          "net_revenue": 4015.0,
+          "orders": 131,
+          "aov": 30.65
+        },
+        {
+          "date": "2026-08-11",
+          "net_revenue": 4304.0,
+          "orders": 128,
+          "aov": 33.63
+        },
+        {
+          "date": "2026-08-12",
+          "net_revenue": 3612.0,
+          "orders": 125,
+          "aov": 28.9
+        },
+        {
+          "date": "2026-08-13",
+          "net_revenue": 4826.0,
+          "orders": 132,
+          "aov": 36.56
+        },
+        {
+          "date": "2026-08-14",
+          "net_revenue": 4517.0,
+          "orders": 130,
+          "aov": 34.75
+        },
+        {
+          "date": "2026-08-15",
+          "net_revenue": 7565.0,
+          "orders": 202,
+          "aov": 37.45
+        },
+        {
+          "date": "2026-08-16",
+          "net_revenue": 6597.0,
+          "orders": 188,
+          "aov": 35.09
+        },
+        {
+          "date": "2026-08-17",
+          "net_revenue": 2934.0,
+          "orders": 105,
+          "aov": 27.94
+        },
+        {
+          "date": "2026-08-18",
+          "net_revenue": 3159.0,
+          "orders": 102,
+          "aov": 30.97
+        },
+        {
+          "date": "2026-08-19",
+          "net_revenue": 3347.0,
+          "orders": 99,
+          "aov": 33.81
+        },
+        {
+          "date": "2026-08-20",
+          "net_revenue": 4588.0,
+          "orders": 126,
+          "aov": 36.41
+        },
+        {
+          "date": "2026-08-21",
+          "net_revenue": 4852.0,
+          "orders": 128,
+          "aov": 37.91
+        },
+        {
+          "date": "2026-08-22",
+          "net_revenue": 6702.0,
+          "orders": 195,
+          "aov": 34.37
+        },
+        {
+          "date": "2026-08-23",
+          "net_revenue": 6852.0,
+          "orders": 206,
+          "aov": 33.26
+        },
+        {
+          "date": "2026-08-24",
+          "net_revenue": 5000.0,
+          "orders": 135,
+          "aov": 37.04
+        },
+        {
+          "date": "2026-08-25",
+          "net_revenue": 4297.0,
+          "orders": 128,
+          "aov": 33.57
+        },
+        {
+          "date": "2026-08-26",
+          "net_revenue": 4729.0,
+          "orders": 129,
+          "aov": 36.66
+        },
+        {
+          "date": "2026-08-27",
+          "net_revenue": 4167.0,
+          "orders": 126,
+          "aov": 33.07
+        },
+        {
+          "date": "2026-08-28",
+          "net_revenue": 3995.0,
+          "orders": 124,
+          "aov": 32.22
+        },
+        {
+          "date": "2026-08-29",
+          "net_revenue": 6645.0,
+          "orders": 189,
+          "aov": 35.16
+        },
+        {
+          "date": "2026-08-30",
+          "net_revenue": 6768.0,
+          "orders": 196,
+          "aov": 34.53
+        },
+        {
+          "date": "2026-08-31",
+          "net_revenue": 3963.0,
+          "orders": 127,
+          "aov": 31.2
+        }
+      ]
+    },
+    "actual_daily": {
+      "days": [
+        {
+          "date": "2026-05-01",
+          "net_revenue": 4709.0,
+          "orders": 128,
+          "aov": 36.79
+        },
+        {
+          "date": "2026-05-02",
+          "net_revenue": 6858.0,
+          "orders": 195,
+          "aov": 35.17
+        },
+        {
+          "date": "2026-05-03",
+          "net_revenue": 7494.0,
+          "orders": 198,
+          "aov": 37.85
+        },
+        {
+          "date": "2026-05-04",
+          "net_revenue": 4757.0,
+          "orders": 124,
+          "aov": 38.36
+        },
+        {
+          "date": "2026-05-05",
+          "net_revenue": 4446.0,
+          "orders": 124,
+          "aov": 35.85
+        },
+        {
+          "date": "2026-05-06",
+          "net_revenue": 4165.0,
+          "orders": 134,
+          "aov": 31.08
+        },
+        {
+          "date": "2026-05-07",
+          "net_revenue": 4970.0,
+          "orders": 137,
+          "aov": 36.28
+        },
+        {
+          "date": "2026-05-08",
+          "net_revenue": 5023.0,
+          "orders": 139,
+          "aov": 36.14
+        },
+        {
+          "date": "2026-05-09",
+          "net_revenue": 6753.0,
+          "orders": 191,
+          "aov": 35.36
+        },
+        {
+          "date": "2026-05-10",
+          "net_revenue": 7238.0,
+          "orders": 197,
+          "aov": 36.74
+        },
+        {
+          "date": "2026-05-11",
+          "net_revenue": 4909.0,
+          "orders": 138,
+          "aov": 35.57
+        },
+        {
+          "date": "2026-05-12",
+          "net_revenue": 4317.0,
+          "orders": 126,
+          "aov": 34.26
+        },
+        {
+          "date": "2026-05-13",
+          "net_revenue": 3868.0,
+          "orders": 119,
+          "aov": 32.5
+        },
+        {
+          "date": "2026-05-14",
+          "net_revenue": 4349.0,
+          "orders": 123,
+          "aov": 35.36
+        },
+        {
+          "date": "2026-05-15",
+          "net_revenue": 4866.0,
+          "orders": 127,
+          "aov": 38.31
+        },
+        {
+          "date": "2026-05-16",
+          "net_revenue": 7052.0,
+          "orders": 190,
+          "aov": 37.12
+        },
+        {
+          "date": "2026-05-17",
+          "net_revenue": 6705.0,
+          "orders": 184,
+          "aov": 36.44
+        },
+        {
+          "date": "2026-05-18",
+          "net_revenue": 4461.0,
+          "orders": 118,
+          "aov": 37.81
+        },
+        {
+          "date": "2026-05-19",
+          "net_revenue": 4206.0,
+          "orders": 123,
+          "aov": 34.2
+        },
+        {
+          "date": "2026-05-20",
+          "net_revenue": 4617.0,
+          "orders": 130,
+          "aov": 35.52
+        },
+        {
+          "date": "2026-05-21",
+          "net_revenue": 4321.0,
+          "orders": 125,
+          "aov": 34.57
+        },
+        {
+          "date": "2026-05-22",
+          "net_revenue": 4459.0,
+          "orders": 131,
+          "aov": 34.04
+        },
+        {
+          "date": "2026-05-23",
+          "net_revenue": 6144.0,
+          "orders": 182,
+          "aov": 33.76
+        },
+        {
+          "date": "2026-05-24",
+          "net_revenue": 7114.0,
+          "orders": 206,
+          "aov": 34.53
+        },
+        {
+          "date": "2026-05-25",
+          "net_revenue": 4706.0,
+          "orders": 128,
+          "aov": 36.77
+        },
+        {
+          "date": "2026-05-26",
+          "net_revenue": 4579.0,
+          "orders": 123,
+          "aov": 37.23
+        },
+        {
+          "date": "2026-05-27",
+          "net_revenue": 4385.0,
+          "orders": 127,
+          "aov": 34.53
+        },
+        {
+          "date": "2026-05-28",
+          "net_revenue": 4926.0,
+          "orders": 134,
+          "aov": 36.76
+        },
+        {
+          "date": "2026-05-29",
+          "net_revenue": 4497.0,
+          "orders": 130,
+          "aov": 34.59
+        },
+        {
+          "date": "2026-05-30",
+          "net_revenue": 6936.0,
+          "orders": 193,
+          "aov": 35.94
+        },
+        {
+          "date": "2026-05-31",
+          "net_revenue": 7093.0,
+          "orders": 204,
+          "aov": 34.77
+        },
+        {
+          "date": "2026-06-01",
+          "net_revenue": 4415.0,
+          "orders": 127,
+          "aov": 34.76
+        },
+        {
+          "date": "2026-06-02",
+          "net_revenue": 4665.0,
+          "orders": 128,
+          "aov": 36.45
+        },
+        {
+          "date": "2026-06-03",
+          "net_revenue": 4434.0,
+          "orders": 130,
+          "aov": 34.11
+        },
+        {
+          "date": "2026-06-04",
+          "net_revenue": 4929.0,
+          "orders": 131,
+          "aov": 37.63
+        },
+        {
+          "date": "2026-06-05",
+          "net_revenue": 4199.0,
+          "orders": 123,
+          "aov": 34.14
+        },
+        {
+          "date": "2026-06-06",
+          "net_revenue": 6513.0,
+          "orders": 193,
+          "aov": 33.75
+        },
+        {
+          "date": "2026-06-07",
+          "net_revenue": 7477.0,
+          "orders": 187,
+          "aov": 39.98
+        },
+        {
+          "date": "2026-06-08",
+          "net_revenue": 4242.0,
+          "orders": 106,
+          "aov": 40.02
+        },
+        {
+          "date": "2026-06-09",
+          "net_revenue": 4033.0,
+          "orders": 105,
+          "aov": 38.41
+        },
+        {
+          "date": "2026-06-10",
+          "net_revenue": 3307.0,
+          "orders": 101,
+          "aov": 32.74
+        },
+        {
+          "date": "2026-06-11",
+          "net_revenue": 3382.0,
+          "orders": 98,
+          "aov": 34.51
+        },
+        {
+          "date": "2026-06-12",
+          "net_revenue": 4346.0,
+          "orders": 126,
+          "aov": 34.49
+        },
+        {
+          "date": "2026-06-13",
+          "net_revenue": 7702.0,
+          "orders": 201,
+          "aov": 38.32
+        },
+        {
+          "date": "2026-06-14",
+          "net_revenue": 7414.0,
+          "orders": 194,
+          "aov": 38.22
+        },
+        {
+          "date": "2026-06-15",
+          "net_revenue": 4761.0,
+          "orders": 130,
+          "aov": 36.62
+        },
+        {
+          "date": "2026-06-16",
+          "net_revenue": 4561.0,
+          "orders": 118,
+          "aov": 38.65
+        },
+        {
+          "date": "2026-06-17",
+          "net_revenue": 4604.0,
+          "orders": 125,
+          "aov": 36.83
+        },
+        {
+          "date": "2026-06-18",
+          "net_revenue": 8153.0,
+          "orders": 188,
+          "aov": 43.37
+        },
+        {
+          "date": "2026-06-19",
+          "net_revenue": 4497.0,
+          "orders": 126,
+          "aov": 35.69
+        },
+        {
+          "date": "2026-06-20",
+          "net_revenue": 7090.0,
+          "orders": 196,
+          "aov": 36.17
+        },
+        {
+          "date": "2026-06-21",
+          "net_revenue": 6636.0,
+          "orders": 183,
+          "aov": 36.26
+        },
+        {
+          "date": "2026-06-22",
+          "net_revenue": 4379.0,
+          "orders": 124,
+          "aov": 35.31
+        },
+        {
+          "date": "2026-06-23",
+          "net_revenue": 5060.0,
+          "orders": 134,
+          "aov": 37.76
+        },
+        {
+          "date": "2026-06-24",
+          "net_revenue": 4026.0,
+          "orders": 126,
+          "aov": 31.95
+        },
+        {
+          "date": "2026-06-25",
+          "net_revenue": 4266.0,
+          "orders": 125,
+          "aov": 34.13
+        },
+        {
+          "date": "2026-06-26",
+          "net_revenue": 4751.0,
+          "orders": 128,
+          "aov": 37.12
+        },
+        {
+          "date": "2026-06-27",
+          "net_revenue": 6763.0,
+          "orders": 188,
+          "aov": 35.97
+        },
+        {
+          "date": "2026-06-28",
+          "net_revenue": 7762.0,
+          "orders": 191,
+          "aov": 40.64
+        },
+        {
+          "date": "2026-06-29",
+          "net_revenue": 4925.0,
+          "orders": 130,
+          "aov": 37.88
+        },
+        {
+          "date": "2026-06-30",
+          "net_revenue": 4425.0,
+          "orders": 124,
+          "aov": 35.69
+        },
+        {
+          "date": "2026-07-01",
+          "net_revenue": 4822.0,
+          "orders": 125,
+          "aov": 38.58
+        },
+        {
+          "date": "2026-07-02",
+          "net_revenue": 4611.0,
+          "orders": 124,
+          "aov": 37.19
+        },
+        {
+          "date": "2026-07-03",
+          "net_revenue": 5252.0,
+          "orders": 134,
+          "aov": 39.19
+        },
+        {
+          "date": "2026-07-04",
+          "net_revenue": 6161.0,
+          "orders": 192,
+          "aov": 32.09
+        },
+        {
+          "date": "2026-07-05",
+          "net_revenue": 6851.0,
+          "orders": 197,
+          "aov": 34.78
+        },
+        {
+          "date": "2026-07-06",
+          "net_revenue": 4288.0,
+          "orders": 124,
+          "aov": 34.58
+        },
+        {
+          "date": "2026-07-07",
+          "net_revenue": 4336.0,
+          "orders": 132,
+          "aov": 32.85
+        },
+        {
+          "date": "2026-07-08",
+          "net_revenue": 4088.0,
+          "orders": 125,
+          "aov": 32.7
+        },
+        {
+          "date": "2026-07-09",
+          "net_revenue": 4602.0,
+          "orders": 134,
+          "aov": 34.34
+        },
+        {
+          "date": "2026-07-10",
+          "net_revenue": 4508.0,
+          "orders": 126,
+          "aov": 35.78
+        },
+        {
+          "date": "2026-07-11",
+          "net_revenue": 5884.0,
+          "orders": 179,
+          "aov": 32.87
+        },
+        {
+          "date": "2026-07-12",
+          "net_revenue": 7283.0,
+          "orders": 189,
+          "aov": 38.53
+        },
+        {
+          "date": "2026-07-13",
+          "net_revenue": 4549.0,
+          "orders": 124,
+          "aov": 36.69
+        },
+        {
+          "date": "2026-07-14",
+          "net_revenue": 4792.0,
+          "orders": 134,
+          "aov": 35.76
+        },
+        {
+          "date": "2026-07-15",
+          "net_revenue": 4936.0,
+          "orders": 127,
+          "aov": 38.87
+        },
+        {
+          "date": "2026-07-16",
+          "net_revenue": 4835.0,
+          "orders": 128,
+          "aov": 37.77
+        },
+        {
+          "date": "2026-07-17",
+          "net_revenue": 5272.0,
+          "orders": 133,
+          "aov": 39.64
+        },
+        {
+          "date": "2026-07-18",
+          "net_revenue": 7090.0,
+          "orders": 189,
+          "aov": 37.51
+        },
+        {
+          "date": "2026-07-19",
+          "net_revenue": 7368.0,
+          "orders": 197,
+          "aov": 37.4
+        },
+        {
+          "date": "2026-07-20",
+          "net_revenue": 4788.0,
+          "orders": 125,
+          "aov": 38.3
+        },
+        {
+          "date": "2026-07-21",
+          "net_revenue": 4664.0,
+          "orders": 124,
+          "aov": 37.61
+        },
+        {
+          "date": "2026-07-22",
+          "net_revenue": 4138.0,
+          "orders": 123,
+          "aov": 33.64
+        },
+        {
+          "date": "2026-07-23",
+          "net_revenue": 5299.0,
+          "orders": 133,
+          "aov": 39.84
+        },
+        {
+          "date": "2026-07-24",
+          "net_revenue": 1717.0,
+          "orders": 49,
+          "aov": 35.04
+        },
+        {
+          "date": "2026-07-25",
+          "net_revenue": 7237.0,
+          "orders": 188,
+          "aov": 38.49
+        },
+        {
+          "date": "2026-07-26",
+          "net_revenue": 7002.0,
+          "orders": 201,
+          "aov": 34.84
+        },
+        {
+          "date": "2026-07-27",
+          "net_revenue": 4417.0,
+          "orders": 135,
+          "aov": 32.72
+        },
+        {
+          "date": "2026-07-28",
+          "net_revenue": 5121.0,
+          "orders": 130,
+          "aov": 39.39
+        },
+        {
+          "date": "2026-07-29",
+          "net_revenue": 4556.0,
+          "orders": 127,
+          "aov": 35.87
+        },
+        {
+          "date": "2026-07-30",
+          "net_revenue": 4483.0,
+          "orders": 122,
+          "aov": 36.75
+        },
+        {
+          "date": "2026-07-31",
+          "net_revenue": 4515.0,
+          "orders": 128,
+          "aov": 35.27
+        },
+        {
+          "date": "2026-08-01",
+          "net_revenue": 6481.0,
+          "orders": 179,
+          "aov": 36.21
+        },
+        {
+          "date": "2026-08-02",
+          "net_revenue": 6838.0,
+          "orders": 185,
+          "aov": 36.96
+        },
+        {
+          "date": "2026-08-03",
+          "net_revenue": 4132.0,
+          "orders": 127,
+          "aov": 32.54
+        },
+        {
+          "date": "2026-08-04",
+          "net_revenue": 3892.0,
+          "orders": 126,
+          "aov": 30.89
+        },
+        {
+          "date": "2026-08-05",
+          "net_revenue": 4607.0,
+          "orders": 124,
+          "aov": 37.15
+        },
+        {
+          "date": "2026-08-06",
+          "net_revenue": 4766.0,
+          "orders": 126,
+          "aov": 37.83
+        },
+        {
+          "date": "2026-08-07",
+          "net_revenue": 4424.0,
+          "orders": 131,
+          "aov": 33.77
+        },
+        {
+          "date": "2026-08-08",
+          "net_revenue": 6601.0,
+          "orders": 192,
+          "aov": 34.38
+        },
+        {
+          "date": "2026-08-09",
+          "net_revenue": 7066.0,
+          "orders": 186,
+          "aov": 37.99
+        },
+        {
+          "date": "2026-08-10",
+          "net_revenue": 4015.0,
+          "orders": 131,
+          "aov": 30.65
+        },
+        {
+          "date": "2026-08-11",
+          "net_revenue": 4304.0,
+          "orders": 128,
+          "aov": 33.63
+        },
+        {
+          "date": "2026-08-12",
+          "net_revenue": 3612.0,
+          "orders": 125,
+          "aov": 28.9
+        },
+        {
+          "date": "2026-08-13",
+          "net_revenue": 4826.0,
+          "orders": 132,
+          "aov": 36.56
+        },
+        {
+          "date": "2026-08-14",
+          "net_revenue": 4517.0,
+          "orders": 130,
+          "aov": 34.75
+        },
+        {
+          "date": "2026-08-15",
+          "net_revenue": 7565.0,
+          "orders": 202,
+          "aov": 37.45
+        },
+        {
+          "date": "2026-08-16",
+          "net_revenue": 6597.0,
+          "orders": 188,
+          "aov": 35.09
+        },
+        {
+          "date": "2026-08-17",
+          "net_revenue": 2934.0,
+          "orders": 105,
+          "aov": 27.94
+        },
+        {
+          "date": "2026-08-18",
+          "net_revenue": 3159.0,
+          "orders": 102,
+          "aov": 30.97
+        },
+        {
+          "date": "2026-08-19",
+          "net_revenue": 3347.0,
+          "orders": 99,
+          "aov": 33.81
+        },
+        {
+          "date": "2026-08-20",
+          "net_revenue": 4588.0,
+          "orders": 126,
+          "aov": 36.41
+        },
+        {
+          "date": "2026-08-21",
+          "net_revenue": 4852.0,
+          "orders": 128,
+          "aov": 37.91
+        },
+        {
+          "date": "2026-08-22",
+          "net_revenue": 6702.0,
+          "orders": 195,
+          "aov": 34.37
+        },
+        {
+          "date": "2026-08-23",
+          "net_revenue": 6852.0,
+          "orders": 206,
+          "aov": 33.26
+        },
+        {
+          "date": "2026-08-24",
+          "net_revenue": 5000.0,
+          "orders": 135,
+          "aov": 37.04
+        },
+        {
+          "date": "2026-08-25",
+          "net_revenue": 4297.0,
+          "orders": 128,
+          "aov": 33.57
+        },
+        {
+          "date": "2026-08-26",
+          "net_revenue": 4729.0,
+          "orders": 129,
+          "aov": 36.66
+        },
+        {
+          "date": "2026-08-27",
+          "net_revenue": 4167.0,
+          "orders": 126,
+          "aov": 33.07
+        },
+        {
+          "date": "2026-08-28",
+          "net_revenue": 3995.0,
+          "orders": 124,
+          "aov": 32.22
+        },
+        {
+          "date": "2026-08-29",
+          "net_revenue": 6645.0,
+          "orders": 189,
+          "aov": 35.16
+        },
+        {
+          "date": "2026-08-30",
+          "net_revenue": 6768.0,
+          "orders": 196,
+          "aov": 34.53
+        },
+        {
+          "date": "2026-08-31",
+          "net_revenue": 3963.0,
+          "orders": 127,
+          "aov": 31.2
+        }
+      ]
+    },
+    "summary_matches": true,
+    "daily_matches": true
+  },
+  {
+    "params": {
+      "start": "2026-08-01",
+      "end": "2026-08-04",
+      "store_id": "S99",
+      "product_id": "P20"
+    },
+    "inputs": {
+      "sales_rows": 0,
+      "refund_rows": 0,
+      "zero_rows": 0,
+      "positive_cents": 0,
+      "refund_cents": 0,
+      "sold_qty": 0,
+      "refunded_qty": 0
+    },
+    "expected_summary": {
+      "start": "2026-08-01",
+      "end": "2026-08-04",
+      "store_id": "S99",
+      "product_id": "P20",
+      "net_revenue": 0.0,
+      "refund_amount": 0.0,
+      "orders": 0,
+      "aov": null,
+      "qty": 0
+    },
+    "actual_summary": {
+      "start": "2026-08-01",
+      "end": "2026-08-04",
+      "store_id": "S99",
+      "product_id": "P20",
+      "net_revenue": 0.0,
+      "refund_amount": 0.0,
+      "orders": 0,
+      "aov": null,
+      "qty": 0
+    },
+    "expected_daily": {
+      "days": [
+        {
+          "date": "2026-08-01",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-08-02",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-08-03",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-08-04",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        }
+      ]
+    },
+    "actual_daily": {
+      "days": [
+        {
+          "date": "2026-08-01",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-08-02",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-08-03",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        },
+        {
+          "date": "2026-08-04",
+          "net_revenue": 0.0,
+          "orders": 0,
+          "aov": null
+        }
+      ]
+    },
+    "summary_matches": true,
+    "daily_matches": true
+  }
+]

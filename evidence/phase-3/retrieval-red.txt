@@ -1,0 +1,26 @@
+.F                                                                       [100%]
+================================== FAILURES ===================================
+__ test_public_api_fills_after_filter_without_admitting_padding_as_evidence ___
+
+corpus = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3476/test_public_api_fills_after_fi0/kb')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x0000025FA2A2E060>
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3476/test_public_api_fills_after_fi0')
+
+    def test_public_api_fills_after_filter_without_admitting_padding_as_evidence(corpus, monkeypatch, tmp_path):
+        monkeypatch.setenv("DATA_DIR", str(Path(__file__).resolve().parents[2] / "data"))
+        monkeypatch.setenv("KB_DIR", str(corpus))
+        monkeypatch.setenv("VAR_DIR", str(tmp_path / "var"))
+        service = Service()
+        index = service.index
+        assert len(index.chunks) >= 4
+        result = service.retrieve("配送制度", top_k=len(index.chunks))
+>       assert len(result["results"]) == len(index.chunks)
+E       AssertionError: assert 3 == 4
+E        +  where 3 = len([{'doc_id': 'KB-912', 'chunk_id': 'KB-912#1', 'score': 3.3343, 'text': '配送制度新版 > 新规定\n新规定\n配送制度新版一天。'}, {'doc_id': 'KB... 估算\n估算\n配送估算数字。'}, {'doc_id': 'KB-913', 'chunk_id': 'KB-913#1', 'score': 0.8357, 'text': 'S09门店制度 > 门店\n门店\n特殊排班流程。'}])
+E        +  and   4 = len([Chunk(doc_id='KB-911', chunk_id='KB-911#1', text='配送制度旧版 > 旧规定\n旧规定\n配送制度旧版三天。', source_text='旧规定\n配送制度旧版三天。', headin...B-914#1', text='店长周报 > 估算\n估算\n配送估算数字。', source_text='估算\n配送估算数字。', heading='店长周报 > 估算', kind='text', table_header=[])])
+E        +    where [Chunk(doc_id='KB-911', chunk_id='KB-911#1', text='配送制度旧版 > 旧规定\n旧规定\n配送制度旧版三天。', source_text='旧规定\n配送制度旧版三天。', headin...B-914#1', text='店长周报 > 估算\n估算\n配送估算数字。', source_text='估算\n配送估算数字。', heading='店长周报 > 估算', kind='text', table_header=[])] = <kbqa.index.BM25Index object at 0x0000025FA2A0B650>.chunks
+
+starter\tests\test_retrieval_contract.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED starter/tests/test_retrieval_contract.py::test_public_api_fills_after_filter_without_admitting_padding_as_evidence
+1 failed, 1 passed in 1.40s

@@ -1,0 +1,6 @@
+数据目录：D:\For MorrisPRC\phase-3\clean-check\data
+知识库目录：D:\For MorrisPRC\phase-3\clean-check\knowledge_base
+清洗完成：{"raw_rows": 18506, "removed": {"1_unparseable_date": 8, "2_empty_amount": 150, "3_qty_le_zero": 30, "4_store_not_in_stores": 10, "5_product_not_in_products": 40, "6_duplicate_row": 100, "note_unparseable_amount": 0}, "kept_rows": 18168, "kept_sales_rows": 18086, "kept_refund_rows": 82, "kept_zero_rows": 0}
+索引完成：35 篇文档，186 个片段，缓存键 81c2894aed32
+告警：跳过没有 KB 编号的文件：README.md
+产物：D:\For MorrisPRC\phase-3\clean-check\starter\var\clean.db、D:\For MorrisPRC\phase-3\clean-check\starter\var\index.json（0.8 秒）

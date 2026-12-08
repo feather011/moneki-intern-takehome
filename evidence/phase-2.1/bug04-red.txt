@@ -1,0 +1,55 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+______________ test_loads_markdown_utf8_gb18030_and_visible_html ______________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3449/test_loads_markdown_utf8_gb1800')
+
+    def test_loads_markdown_utf8_gb18030_and_visible_html(tmp_path):
+        (tmp_path / "KB-711_制度.md").write_text(
+            "---\ndoc_id: KB-711\ntitle: 制度标题\nstatus: 现行\n---\nMarkdown 正文", encoding="utf-8",
+        )
+        (tmp_path / "KB-712_通知.txt").write_bytes(
+            "标题：旧 OA 通知\n自 2026 年 8 月 15 日起执行。𠀀".encode("gb18030"),
+        )
+        (tmp_path / "KB-713_邮件.TXT").write_text("Subject: Supply Update\nUTF-8 正文", encoding="utf-8")
+        (tmp_path / "KB-714_常见问题.HTML").write_text(
+            "<html><head><title>营业 FAQ - 门店</title><meta name='test' content='irrelevant'>"
+            "</head><body><nav>隐藏导航</nav><style>隐藏样式</style>"
+            "<h2>门店开票</h2><p>电子发票 &amp; 抬头</p><script>隐藏脚本</script>"
+            "<footer>隐藏页脚</footer></body></html>",
+            encoding="utf-8",
+        )
+        docs, warnings = load_knowledge_base(tmp_path)
+        by_id = {doc.doc_id: doc for doc in docs}
+>       assert sorted(by_id) == ["KB-711", "KB-712", "KB-713", "KB-714"]
+E       AssertionError: assert ['KB-711'] == ['KB-711', 'K...13', 'KB-714']
+E
+E         Right contains 3 more items, first extra item: 'KB-712'
+E         Use -v to get more diff
+
+starter\tests\test_loader.py:25: AssertionError
+_________ test_filename_is_authoritative_and_unnumbered_file_excluded _________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3449/test_filename_is_authoritative0')
+
+    def test_filename_is_authoritative_and_unnumbered_file_excluded(tmp_path):
+        named = tmp_path / "KB-720_文件.md"
+        numbered_content = "---\ndoc_id: KB-999\ntitle: 文档\n---\n真实正文"
+        named.write_text(numbered_content, encoding="utf-8")
+        unnumbered = tmp_path / "README.md"
+        unnumbered.write_text(numbered_content, encoding="utf-8")
+        (tmp_path / "KB-721_不支持.csv").write_text("忽略这一项", encoding="utf-8")
+
+        docs, warnings = load_knowledge_base(tmp_path)
+
+>       assert [(doc.doc_id, doc.text) for doc in docs] == [("KB-720", "真实正文")]
+E       AssertionError: assert [('KB-999', '真实正文')] == [('KB-720', '真实正文')]
+E
+E         At index 0 diff: ('KB-999', '真实正文') != ('KB-720', '真实正文')
+E         Use -v to get more diff
+
+starter\tests\test_loader.py:47: AssertionError
+=========================== short test summary info ===========================
+FAILED starter/tests/test_loader.py::test_loads_markdown_utf8_gb18030_and_visible_html
+FAILED starter/tests/test_loader.py::test_filename_is_authoritative_and_unnumbered_file_excluded
+2 failed in 0.28s

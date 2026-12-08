@@ -1,0 +1,6 @@
+numeric= False
+KB-801 estimate= False score= 1.4175
+KB-802 estimate= True score= 1.2954
+numeric= True
+KB-801 estimate= False score= 1.4175
+KB-802 estimate= True score= 0.9068

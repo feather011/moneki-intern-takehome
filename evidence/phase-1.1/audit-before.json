@@ -1,0 +1,234 @@
+{
+  "raw_count": 18506,
+  "pre_dedup_exclusions": {
+    "invalid_date": 8,
+    "empty_amount": 150,
+    "invalid_quantity": 30,
+    "invalid_store": 10,
+    "invalid_product": 40
+  },
+  "pre_dedup": {
+    "rows": 18268,
+    "positive": 18186,
+    "negative": 82,
+    "zero": 0
+  },
+  "order_id_only": {
+    "rows": 17839,
+    "positive": 17802,
+    "negative": 37,
+    "zero": 0,
+    "duplicates_removed": 429
+  },
+  "seven_fields": {
+    "rows": 18168,
+    "positive": 18086,
+    "negative": 82,
+    "zero": 0,
+    "duplicates_removed": 100
+  },
+  "recovered": {
+    "rows": 329,
+    "positive": 284,
+    "negative": 45,
+    "zero": 0
+  },
+  "distinct_orders_with_multiple_details": 326,
+  "orders_with_multiple_positive_details": 247,
+  "orders_with_multiple_positive_products": 247,
+  "orders_with_sale_and_refund": 82,
+  "actual_db": {
+    "rows": 17839,
+    "positive": 17802,
+    "negative": 37,
+    "zero": 0
+  },
+  "actual_matches_order_id_only": true,
+  "actual_matches_seven_fields": false,
+  "samples": {
+    "ORD116316": {
+      "raw": [
+        [
+          236,
+          "ORD116316",
+          "2026-08-20",
+          "S04",
+          "P07",
+          "1",
+          "22.00",
+          "支付宝"
+        ],
+        [
+          1597,
+          "ORD116316",
+          "2026-08-20",
+          "S04",
+          "P07",
+          "1",
+          "22.00",
+          "支付宝"
+        ],
+        [
+          17486,
+          "ORD116316",
+          "2026-08-20",
+          "S04",
+          "P10",
+          "1",
+          "24.00",
+          "支付宝"
+        ]
+      ],
+      "normalized_with_rowid": [
+        [
+          236,
+          [
+            "ORD116316",
+            "2026-08-20",
+            "S04",
+            "P07",
+            1,
+            2200,
+            "支付宝"
+          ]
+        ],
+        [
+          1597,
+          [
+            "ORD116316",
+            "2026-08-20",
+            "S04",
+            "P07",
+            1,
+            2200,
+            "支付宝"
+          ]
+        ],
+        [
+          17486,
+          [
+            "ORD116316",
+            "2026-08-20",
+            "S04",
+            "P10",
+            1,
+            2400,
+            "支付宝"
+          ]
+        ]
+      ],
+      "kept_by_order_id": [
+        [
+          "ORD116316",
+          "2026-08-20",
+          "S04",
+          "P07",
+          1,
+          2200,
+          "支付宝"
+        ]
+      ],
+      "kept_by_seven_fields": [
+        [
+          "ORD116316",
+          "2026-08-20",
+          "S04",
+          "P07",
+          1,
+          2200,
+          "支付宝"
+        ],
+        [
+          "ORD116316",
+          "2026-08-20",
+          "S04",
+          "P10",
+          1,
+          2400,
+          "支付宝"
+        ]
+      ]
+    },
+    "ORD115035": {
+      "raw": [
+        [
+          125,
+          "ORD115035",
+          "2026-08-11",
+          "S02",
+          "P20",
+          "1",
+          "22.00",
+          "微信"
+        ],
+        [
+          14742,
+          "ORD115035",
+          "2026-08-13",
+          "S02",
+          "P20",
+          "1",
+          "-22.00",
+          "微信"
+        ]
+      ],
+      "normalized_with_rowid": [
+        [
+          125,
+          [
+            "ORD115035",
+            "2026-08-11",
+            "S02",
+            "P20",
+            1,
+            2200,
+            "微信"
+          ]
+        ],
+        [
+          14742,
+          [
+            "ORD115035",
+            "2026-08-13",
+            "S02",
+            "P20",
+            1,
+            -2200,
+            "微信"
+          ]
+        ]
+      ],
+      "kept_by_order_id": [
+        [
+          "ORD115035",
+          "2026-08-11",
+          "S02",
+          "P20",
+          1,
+          2200,
+          "微信"
+        ]
+      ],
+      "kept_by_seven_fields": [
+        [
+          "ORD115035",
+          "2026-08-11",
+          "S02",
+          "P20",
+          1,
+          2200,
+          "微信"
+        ],
+        [
+          "ORD115035",
+          "2026-08-13",
+          "S02",
+          "P20",
+          1,
+          -2200,
+          "微信"
+        ]
+      ]
+    }
+  }
+}

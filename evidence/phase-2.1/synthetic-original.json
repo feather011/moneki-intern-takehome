@@ -1,0 +1,28 @@
+{
+  "changes": {
+    "initial": {
+      "key": "8651fac326e24579cc7211a1dba52144e93a5947868c193e0c8391dd25a0ca21",
+      "texts": {
+        "KB-801": "原始库存\r\nstock_marker"
+      }
+    },
+    "add": {
+      "key": "8651fac326e24579cc7211a1dba52144e93a5947868c193e0c8391dd25a0ca21",
+      "texts": {
+        "KB-801": "原始库存\r\nstock_marker"
+      }
+    },
+    "edit": {
+      "key": "8651fac326e24579cc7211a1dba52144e93a5947868c193e0c8391dd25a0ca21",
+      "texts": {
+        "KB-801": "原始库存\r\nstock_marker"
+      }
+    },
+    "delete": {
+      "key": "8651fac326e24579cc7211a1dba52144e93a5947868c193e0c8391dd25a0ca21",
+      "texts": {
+        "KB-801": "原始库存\r\nstock_marker"
+      }
+    }
+  }
+}

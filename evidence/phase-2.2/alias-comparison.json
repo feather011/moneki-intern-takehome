@@ -1,0 +1,1087 @@
+{
+  "alias_probes": [
+    {
+      "query": "as",
+      "tokens": [
+        "as"
+      ],
+      "mentions": [
+        "Arigato Sando"
+      ],
+      "strict": [],
+      "expansions": [
+        "Arigato Sando",
+        "阿里嘎多",
+        "AS"
+      ],
+      "scored_docs": [
+        "KB-001",
+        "KB-002",
+        "KB-003",
+        "KB-010",
+        "KB-011",
+        "KB-012",
+        "KB-013",
+        "KB-014",
+        "KB-015",
+        "KB-016",
+        "KB-022",
+        "KB-023",
+        "KB-024",
+        "KB-025",
+        "KB-026",
+        "KB-027",
+        "KB-028",
+        "KB-029",
+        "KB-030",
+        "KB-031",
+        "KB-032",
+        "KB-033",
+        "KB-034",
+        "KB-040",
+        "KB-042",
+        "KB-050",
+        "KB-051",
+        "KB-052",
+        "KB-060",
+        "KB-061"
+      ]
+    },
+    {
+      "query": "as soon as possible",
+      "tokens": [
+        "as",
+        "soon",
+        "as",
+        "possible"
+      ],
+      "mentions": [
+        "Arigato Sando",
+        "Super Souper"
+      ],
+      "strict": [],
+      "expansions": [
+        "Arigato Sando",
+        "阿里嘎多",
+        "AS",
+        "Super Souper",
+        "SS",
+        "汤面店"
+      ],
+      "scored_docs": [
+        "KB-001",
+        "KB-002",
+        "KB-003",
+        "KB-010",
+        "KB-011",
+        "KB-012",
+        "KB-013",
+        "KB-014",
+        "KB-015",
+        "KB-016",
+        "KB-020",
+        "KB-021",
+        "KB-022",
+        "KB-023",
+        "KB-024",
+        "KB-025",
+        "KB-026",
+        "KB-027",
+        "KB-028",
+        "KB-029",
+        "KB-030",
+        "KB-031",
+        "KB-032",
+        "KB-033",
+        "KB-034",
+        "KB-040",
+        "KB-041",
+        "KB-042",
+        "KB-050",
+        "KB-051",
+        "KB-052",
+        "KB-053",
+        "KB-060",
+        "KB-061",
+        "KB-062"
+      ]
+    },
+    {
+      "query": "the supervisor asked",
+      "tokens": [
+        "the",
+        "supervisor",
+        "asked"
+      ],
+      "mentions": [
+        "Arigato Sando"
+      ],
+      "strict": [],
+      "expansions": [
+        "Arigato Sando",
+        "阿里嘎多",
+        "AS"
+      ],
+      "scored_docs": [
+        "KB-001",
+        "KB-002",
+        "KB-003",
+        "KB-010",
+        "KB-011",
+        "KB-012",
+        "KB-013",
+        "KB-014",
+        "KB-015",
+        "KB-016",
+        "KB-022",
+        "KB-023",
+        "KB-024",
+        "KB-025",
+        "KB-026",
+        "KB-027",
+        "KB-028",
+        "KB-029",
+        "KB-030",
+        "KB-031",
+        "KB-032",
+        "KB-033",
+        "KB-034",
+        "KB-040",
+        "KB-042",
+        "KB-050",
+        "KB-051",
+        "KB-052",
+        "KB-060",
+        "KB-061"
+      ]
+    },
+    {
+      "query": "poke",
+      "tokens": [
+        "poke"
+      ],
+      "mentions": [],
+      "strict": [],
+      "expansions": [],
+      "scored_docs": []
+    },
+    {
+      "query": "Beef Poke",
+      "tokens": [
+        "beef",
+        "poke"
+      ],
+      "mentions": [
+        "牛肉poke"
+      ],
+      "strict": [
+        "牛肉poke"
+      ],
+      "expansions": [
+        "牛肉poke",
+        "牛肉波奇饭",
+        "Beef Poke"
+      ],
+      "scored_docs": [
+        "KB-003",
+        "KB-015",
+        "KB-021",
+        "KB-022",
+        "KB-023",
+        "KB-024",
+        "KB-025",
+        "KB-028",
+        "KB-029",
+        "KB-031",
+        "KB-040",
+        "KB-041",
+        "KB-042",
+        "KB-050",
+        "KB-051",
+        "KB-052",
+        "KB-060",
+        "KB-061"
+      ]
+    },
+    {
+      "query": "Chicken Poke",
+      "tokens": [
+        "chicken",
+        "poke"
+      ],
+      "mentions": [
+        "鸡肉poke"
+      ],
+      "strict": [
+        "鸡肉poke"
+      ],
+      "expansions": [
+        "鸡肉poke",
+        "Chicken Poke"
+      ],
+      "scored_docs": [
+        "KB-003",
+        "KB-015",
+        "KB-021",
+        "KB-022",
+        "KB-023",
+        "KB-024",
+        "KB-025",
+        "KB-028",
+        "KB-029",
+        "KB-030",
+        "KB-031",
+        "KB-040",
+        "KB-041",
+        "KB-042",
+        "KB-050",
+        "KB-060",
+        "KB-061"
+      ]
+    },
+    {
+      "query": "三文鱼断供",
+      "tokens": [
+        "三",
+        "文",
+        "鱼",
+        "断",
+        "供",
+        "三文",
+        "文鱼",
+        "鱼断",
+        "断供"
+      ],
+      "mentions": [
+        "三文鱼poke"
+      ],
+      "strict": [],
+      "expansions": [
+        "三文鱼poke",
+        "鲑鱼波奇饭",
+        "Salmon Poke"
+      ],
+      "scored_docs": [
+        "KB-001",
+        "KB-002",
+        "KB-003",
+        "KB-010",
+        "KB-011",
+        "KB-012",
+        "KB-013",
+        "KB-014",
+        "KB-015",
+        "KB-016",
+        "KB-021",
+        "KB-022",
+        "KB-023",
+        "KB-024",
+        "KB-025",
+        "KB-026",
+        "KB-027",
+        "KB-028",
+        "KB-029",
+        "KB-031",
+        "KB-033",
+        "KB-034",
+        "KB-040",
+        "KB-041",
+        "KB-042",
+        "KB-050",
+        "KB-051",
+        "KB-052",
+        "KB-053",
+        "KB-060",
+        "KB-061",
+        "KB-062"
+      ]
+    },
+    {
+      "query": "鱼",
+      "tokens": [
+        "鱼"
+      ],
+      "mentions": [],
+      "strict": [],
+      "expansions": [],
+      "scored_docs": []
+    },
+    {
+      "query": "三明治",
+      "tokens": [
+        "三",
+        "明",
+        "治",
+        "三明",
+        "明治"
+      ],
+      "mentions": [],
+      "strict": [],
+      "expansions": [],
+      "scored_docs": []
+    },
+    {
+      "query": "冷萃茶",
+      "tokens": [
+        "冷",
+        "萃",
+        "茶",
+        "冷萃",
+        "萃茶"
+      ],
+      "mentions": [],
+      "strict": [],
+      "expansions": [],
+      "scored_docs": []
+    },
+    {
+      "query": "汤",
+      "tokens": [
+        "汤"
+      ],
+      "mentions": [],
+      "strict": [],
+      "expansions": [],
+      "scored_docs": []
+    }
+  ],
+  "distinctive_tokens": {
+    "miso": "味增拉面",
+    "tonkotsu": "豚骨拉面",
+    "beef": "牛肉poke",
+    "salmon": "三文鱼poke",
+    "chicken": "鸡肉poke",
+    "tuna": "吞拿鱼三明治",
+    "teriyaki": "照烧三明治",
+    "cold": "冷萃乌龙茶",
+    "brew": "冷萃乌龙茶",
+    "oolong": "冷萃乌龙茶",
+    "matcha": "抹茶拿铁",
+    "latte": "抹茶拿铁",
+    "edamame": "毛豆",
+    "souper": "Super Souper",
+    "makai": "Makai Poke",
+    "juicy": "Juicy Bao Bao",
+    "arigato": "Arigato Sando",
+    "tetsudo": "Super Tetsudo"
+  },
+  "comparisons": [
+    {
+      "id": "R01",
+      "gold": [
+        "KB-013"
+      ],
+      "before_top5": [],
+      "after_top5": [
+        {
+          "doc": "KB-013",
+          "position": 2,
+          "score": 24.491682690880374,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-013",
+          "first": {
+            "rank": 15,
+            "chunk_id": "KB-013#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-013",
+          "first": {
+            "rank": 2,
+            "chunk_id": "KB-013#2",
+            "score": 24.491682690880374,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "gold": [
+        "KB-040"
+      ],
+      "before_top5": [
+        {
+          "doc": "KB-040",
+          "position": 4,
+          "score": 3.0610880086562453,
+          "padded": false
+        }
+      ],
+      "after_top5": [
+        {
+          "doc": "KB-040",
+          "position": 1,
+          "score": 43.48688696101593,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-040",
+          "first": {
+            "rank": 8,
+            "chunk_id": "KB-040#2",
+            "score": 3.0610880086562453,
+            "padded": false
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-040",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-040#2",
+            "score": 43.48688696101593,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "gold": [
+        "KB-062"
+      ],
+      "before_top5": [
+        {
+          "doc": "KB-062",
+          "position": 3,
+          "score": 9.701212154470907,
+          "padded": false
+        }
+      ],
+      "after_top5": [
+        {
+          "doc": "KB-062",
+          "position": 2,
+          "score": 22.002772050056798,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-062",
+          "first": {
+            "rank": 11,
+            "chunk_id": "KB-062#1",
+            "score": 9.701212154470907,
+            "padded": false
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-062",
+          "first": {
+            "rank": 3,
+            "chunk_id": "KB-062#2",
+            "score": 22.002772050056798,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "gold": [
+        "KB-022"
+      ],
+      "before_top5": [],
+      "after_top5": [
+        {
+          "doc": "KB-022",
+          "position": 5,
+          "score": 22.929181035275867,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-022",
+          "first": {
+            "rank": 6,
+            "chunk_id": "KB-022#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-022",
+          "first": {
+            "rank": 8,
+            "chunk_id": "KB-022#9",
+            "score": 22.929181035275867,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "gold": [
+        "KB-061"
+      ],
+      "before_top5": [],
+      "after_top5": [
+        {
+          "doc": "KB-061",
+          "position": 1,
+          "score": 24.05107737269711,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-061",
+          "first": {
+            "rank": 23,
+            "chunk_id": "KB-061#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-061",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-061#1",
+            "score": 24.05107737269711,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "gold": [
+        "KB-001"
+      ],
+      "before_top5": [
+        {
+          "doc": "KB-001",
+          "position": 1,
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "after_top5": [
+        {
+          "doc": "KB-001",
+          "position": 1,
+          "score": 29.914053236490215,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-001",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-001#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-001",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-001#5",
+            "score": 29.914053236490215,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "gold": [
+        "KB-023"
+      ],
+      "before_top5": [
+        {
+          "doc": "KB-023",
+          "position": 1,
+          "score": 14.942929746402182,
+          "padded": false
+        }
+      ],
+      "after_top5": [
+        {
+          "doc": "KB-023",
+          "position": 1,
+          "score": 63.44029111449187,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-023",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-023#1",
+            "score": 14.942929746402182,
+            "padded": false
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-023",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-023#4",
+            "score": 63.44029111449187,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "gold": [
+        "KB-011"
+      ],
+      "before_top5": [
+        {
+          "doc": "KB-011",
+          "position": 1,
+          "score": 5.130050418852578,
+          "padded": false
+        },
+        {
+          "doc": "KB-011",
+          "position": 2,
+          "score": 4.843806200226224,
+          "padded": true
+        }
+      ],
+      "after_top5": [
+        {
+          "doc": "KB-011",
+          "position": 1,
+          "score": 44.21770339272918,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-011",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-011#3",
+            "score": 5.130050418852578,
+            "padded": false
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-011",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-011#3",
+            "score": 44.21770339272918,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "gold": [
+        "KB-003"
+      ],
+      "before_top5": [
+        {
+          "doc": "KB-003",
+          "position": 1,
+          "score": 1.3552979166101111,
+          "padded": false
+        },
+        {
+          "doc": "KB-003",
+          "position": 4,
+          "score": 0.0,
+          "padded": true
+        }
+      ],
+      "after_top5": [
+        {
+          "doc": "KB-003",
+          "position": 1,
+          "score": 38.195334393954276,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-003",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-003#3",
+            "score": 1.3552979166101111,
+            "padded": false
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-003",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-003#3",
+            "score": 38.195334393954276,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "gold": [
+        "KB-029"
+      ],
+      "before_top5": [
+        {
+          "doc": "KB-029",
+          "position": 5,
+          "score": 3.005370081875002,
+          "padded": false
+        }
+      ],
+      "after_top5": [
+        {
+          "doc": "KB-029",
+          "position": 1,
+          "score": 85.30919759960501,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-029",
+          "first": {
+            "rank": 13,
+            "chunk_id": "KB-029#5",
+            "score": 3.005370081875002,
+            "padded": false
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-029",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-029#5",
+            "score": 85.30919759960501,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "gold": [
+        "KB-028"
+      ],
+      "before_top5": [],
+      "after_top5": [
+        {
+          "doc": "KB-028",
+          "position": 1,
+          "score": 85.00020008068337,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-028",
+          "first": {
+            "rank": 23,
+            "chunk_id": "KB-028#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-028",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-028#3",
+            "score": 85.00020008068337,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "gold": [
+        "KB-020",
+        "KB-051"
+      ],
+      "before_top5": [
+        {
+          "doc": "KB-020",
+          "position": 1,
+          "score": 13.480041254492708,
+          "padded": false
+        },
+        {
+          "doc": "KB-051",
+          "position": 2,
+          "score": 12.624081253868495,
+          "padded": false
+        }
+      ],
+      "after_top5": [
+        {
+          "doc": "KB-020",
+          "position": 1,
+          "score": 22.637822893654363,
+          "padded": false
+        },
+        {
+          "doc": "KB-051",
+          "position": 2,
+          "score": 22.524863769631665,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-020",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-020#1",
+            "score": 13.480041254492708,
+            "padded": false
+          }
+        },
+        {
+          "doc_id": "KB-051",
+          "first": {
+            "rank": 2,
+            "chunk_id": "KB-051#1",
+            "score": 12.624081253868495,
+            "padded": false
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-020",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-020#1",
+            "score": 22.637822893654363,
+            "padded": false
+          }
+        },
+        {
+          "doc_id": "KB-051",
+          "first": {
+            "rank": 2,
+            "chunk_id": "KB-051#4",
+            "score": 22.524863769631665,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "gold": [
+        "KB-026",
+        "KB-053"
+      ],
+      "before_top5": [],
+      "after_top5": [
+        {
+          "doc": "KB-026",
+          "position": 1,
+          "score": 33.26094095607773,
+          "padded": false
+        },
+        {
+          "doc": "KB-053",
+          "position": 2,
+          "score": 27.332416818607577,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-026",
+          "first": {
+            "rank": 10,
+            "chunk_id": "KB-026#1",
+            "score": 0.0,
+            "padded": true
+          }
+        },
+        {
+          "doc_id": "KB-053",
+          "first": {
+            "rank": 27,
+            "chunk_id": "KB-053#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-026",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-026#1",
+            "score": 33.26094095607773,
+            "padded": false
+          }
+        },
+        {
+          "doc_id": "KB-053",
+          "first": {
+            "rank": 2,
+            "chunk_id": "KB-053#2",
+            "score": 27.332416818607577,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "gold": [
+        "KB-027",
+        "KB-052"
+      ],
+      "before_top5": [
+        {
+          "doc": "KB-027",
+          "position": 1,
+          "score": 11.204694024162482,
+          "padded": false
+        },
+        {
+          "doc": "KB-052",
+          "position": 3,
+          "score": 10.688343753594935,
+          "padded": false
+        }
+      ],
+      "after_top5": [
+        {
+          "doc": "KB-052",
+          "position": 1,
+          "score": 22.21011262062685,
+          "padded": false
+        },
+        {
+          "doc": "KB-027",
+          "position": 2,
+          "score": 19.340092719526837,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-027",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-027#1",
+            "score": 11.204694024162482,
+            "padded": false
+          }
+        },
+        {
+          "doc_id": "KB-052",
+          "first": {
+            "rank": 3,
+            "chunk_id": "KB-052#1",
+            "score": 10.688343753594935,
+            "padded": false
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-027",
+          "first": {
+            "rank": 2,
+            "chunk_id": "KB-027#3",
+            "score": 19.340092719526837,
+            "padded": false
+          }
+        },
+        {
+          "doc_id": "KB-052",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-052#2",
+            "score": 22.21011262062685,
+            "padded": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "gold": [
+        "KB-014"
+      ],
+      "before_top5": [],
+      "after_top5": [
+        {
+          "doc": "KB-014",
+          "position": 1,
+          "score": 56.726658710555,
+          "padded": false
+        }
+      ],
+      "before_all_gold": [
+        {
+          "doc_id": "KB-014",
+          "first": {
+            "rank": 16,
+            "chunk_id": "KB-014#1",
+            "score": 0.0,
+            "padded": true
+          }
+        }
+      ],
+      "after_all_gold": [
+        {
+          "doc_id": "KB-014",
+          "first": {
+            "rank": 1,
+            "chunk_id": "KB-014#3",
+            "score": 56.726658710555,
+            "padded": false
+          }
+        }
+      ]
+    }
+  ]
+}

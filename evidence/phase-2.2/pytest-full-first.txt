@@ -1,0 +1,129 @@
+.......................................................... [ 35%]
+..................F............................... [ 66%]
+...............................FF..................FF.                   [100%]
+================================== FAILURES ===================================
+______________ TestAdversarialResponses.test_huge_response_body _______________
+
+self = <test_run_eval.TestAdversarialResponses testMethod=test_huge_response_body>
+
+    def test_huge_response_body(self):
+>       self.assert_failed_with(self.run_raw("huge_body", qid="G14"), "MB")
+
+eval\tests\test_run_eval.py:1315:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+eval\tests\test_run_eval.py:1297: in assert_failed_with
+    self.assertTrue(any(needle in r for r in reasons),
+E   AssertionError: False is not true : 没有一条原因提到 'MB'：['请求失败：[WinError 10054] 远程主机强迫关闭了一个现有的连接。']
+_____________________ test_index_keeps_all_chunker_output _____________________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3468/test_index_keeps_all_chunker_o0')
+
+    def test_index_keeps_all_chunker_output(tmp_path):
+        (tmp_path / "KB-731_指南.md").write_text(
+            "## 库存\ninventory_marker 冷藏。\n\n"
+            "## 付款\npayment_marker 收银。\n\n"
+            "## 招聘\nhiring_marker 面试。\n",
+            encoding="utf-8",
+        )
+        (tmp_path / "KB-732_制度.md").write_text("## 报销\nexpense_marker 办理。", encoding="utf-8")
+        documents, _ = load_knowledge_base(tmp_path)
+        expected = chunk_documents(documents)
+        index = build_index(tmp_path)
+
+        assert len(expected) == 4
+        assert index.chunks == expected
+        assert len({chunk.chunk_id for chunk in index.chunks}) == len(index.chunks)
+        for term, doc_id in (("inventory_marker", "KB-731#1"), ("hiring_marker", "KB-731#3")):
+            positions = index.score_terms({term: 1.0})
+>           assert [index.chunks[pos].chunk_id for pos in positions] == [doc_id]
+E           AssertionError: assert [] == ['KB-731#1']
+E
+E             Right contains one more item: 'KB-731#1'
+E             Use -v to get more diff
+
+starter\tests\test_index_coverage.py:25: AssertionError
+___________ test_persisted_index_retains_every_section_after_reload ___________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3468/test_persisted_index_retains_e0')
+
+    def test_persisted_index_retains_every_section_after_reload(tmp_path):
+        kb = tmp_path / "kb"
+        kb.mkdir()
+        (kb / "KB-731_指南.md").write_text(
+            "## 领用\nfirst_topic 如何领用。\n\n## 归还\nlast_topic 如何归还。\n",
+            encoding="utf-8",
+        )
+        cache = tmp_path / "index.json"
+        built = load_index(kb, cache)
+        reloaded = load_index(kb, cache)
+
+        assert [chunk.chunk_id for chunk in reloaded.chunks] == ["KB-731#1", "KB-731#2"]
+        assert reloaded.to_json() == built.to_json()
+        assert reloaded.postings == built.postings
+        assert reloaded.score_terms({"first_topic": 1.0}) == built.score_terms({"first_topic": 1.0})
+>       assert reloaded.score_terms({"first_topic": 1.0})
+E       AssertionError: assert {}
+E        +  where {} = score_terms({'first_topic': 1.0})
+E        +    where score_terms = <kbqa.index.BM25Index object at 0x0000021E75CE4650>.score_terms
+
+starter\tests\test_index_coverage.py:43: AssertionError
+__________ test_real_bm25_matches_chinese_paraphrase_and_zero_score ___________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3468/test_real_bm25_matches_chinese0')
+
+    def test_real_bm25_matches_chinese_paraphrase_and_zero_score(tmp_path):
+        (tmp_path / "KB-901_退换.md").write_text(
+            "## 门店流程\n商品发生质量问题可以办理退货。", encoding="utf-8"
+        )
+        (tmp_path / "KB-902_培训.md").write_text("## 培训\n新人学习排班流程。", encoding="utf-8")
+        idx = build_index(tmp_path)
+        retriever = Retriever(idx, date(2026, 9, 1))
+
+        result = retriever.search("质量有问题怎么退货", top_k=2)
+>       assert result.hits[0].doc_id == "KB-901"
+E       AssertionError: assert 'KB-013' == 'KB-901'
+E
+E         - KB-901
+E         ?    -
+E         + KB-013
+E         ?      +
+
+starter\tests\test_tokenizer_retrieval.py:44: AssertionError
+__________________ test_mixed_alias_matches_english_document __________________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3468/test_mixed_alias_matches_engli0')
+
+    def test_mixed_alias_matches_english_document(tmp_path):
+        (tmp_path / "KB-903_别名.md").write_text(
+            "| 数据库写法 | 常见别名 |\n|---|---|\n"
+            "| 海虾poke | shrimp poke、虾仁碗 |\n"
+            "| 鸡肉poke | chicken poke |\n", encoding="utf-8"
+        )
+        (tmp_path / "KB-904_供应.txt").write_text(
+            "The shrimp shipment arrived after a cold chain incident.", encoding="utf-8"
+        )
+        idx = build_index(tmp_path)
+        r = Retriever(idx, date(2026, 9, 1))
+        assert "海虾poke" in idx.aliases.mentions("海虾供货发生什么")
+        assert "海虾poke" in idx.aliases.strict_mentions("The shrimp shipment arrived.")
+        assert idx.aliases.distinctive_tokens()["shrimp"] == "海虾poke"
+        assert "poke" not in idx.aliases.distinctive_tokens()
+        result = r.search("海虾供货发生什么", top_k=2)
+>       hit = next(hit for hit in result.hits if hit.doc_id == "KB-904")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+starter\tests\test_tokenizer_retrieval.py:72: StopIteration
+============================== warnings summary ===============================
+starter\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\For MorrisPRC\moneki-intern-takehome\starter\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED eval/tests/test_run_eval.py::TestAdversarialResponses::test_huge_response_body
+FAILED starter/tests/test_index_coverage.py::test_index_keeps_all_chunker_output
+FAILED starter/tests/test_index_coverage.py::test_persisted_index_retains_every_section_after_reload
+FAILED starter/tests/test_tokenizer_retrieval.py::test_real_bm25_matches_chinese_paraphrase_and_zero_score
+FAILED starter/tests/test_tokenizer_retrieval.py::test_mixed_alias_matches_english_document
+5 failed, 157 passed, 1 warning, 36 subtests passed in 74.90s (0:01:14)

@@ -1,0 +1,528 @@
+{
+  "space": {
+    "target_top3": 0,
+    "target_top1": 0,
+    "cases": [
+      {
+        "query": "冷藏原料如何保存",
+        "gold": "KB-901",
+        "tokens": [
+          "冷藏原料如何保存"
+        ],
+        "positive_top3": [],
+        "target_rank": null
+      },
+      {
+        "query": "出差交通费怎么报销",
+        "gold": "KB-902",
+        "tokens": [
+          "出差交通费怎么报销"
+        ],
+        "positive_top3": [],
+        "target_rank": null
+      },
+      {
+        "query": "快递到了去哪里领取",
+        "gold": "KB-903",
+        "tokens": [
+          "快递到了去哪里领取"
+        ],
+        "positive_top3": [],
+        "target_rank": null
+      },
+      {
+        "query": "新员工怎样领电脑",
+        "gold": "KB-904",
+        "tokens": [
+          "新员工怎样领电脑"
+        ],
+        "positive_top3": [],
+        "target_rank": null
+      },
+      {
+        "query": "周末饮品有什么活动",
+        "gold": "KB-905",
+        "tokens": [
+          "周末饮品有什么活动"
+        ],
+        "positive_top3": [],
+        "target_rank": null
+      },
+      {
+        "query": "质量有问题怎么退货",
+        "gold": "KB-906",
+        "tokens": [
+          "质量有问题怎么退货"
+        ],
+        "positive_top3": [],
+        "target_rank": null
+      }
+    ],
+    "noise": [
+      {
+        "query": "退款发明",
+        "positive_docs": []
+      },
+      {
+        "query": "培训排班",
+        "positive_docs": []
+      },
+      {
+        "query": "abcxyzunknown",
+        "positive_docs": []
+      }
+    ]
+  },
+  "uni": {
+    "target_top3": 6,
+    "target_top1": 6,
+    "cases": [
+      {
+        "query": "冷藏原料如何保存",
+        "gold": "KB-901",
+        "tokens": [
+          "冷",
+          "藏",
+          "原",
+          "料",
+          "如",
+          "何",
+          "保",
+          "存"
+        ],
+        "positive_top3": [
+          "KB-901"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "出差交通费怎么报销",
+        "gold": "KB-902",
+        "tokens": [
+          "出",
+          "差",
+          "交",
+          "通",
+          "费",
+          "怎",
+          "么",
+          "报",
+          "销"
+        ],
+        "positive_top3": [
+          "KB-902",
+          "KB-905"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "快递到了去哪里领取",
+        "gold": "KB-903",
+        "tokens": [
+          "快",
+          "递",
+          "到",
+          "了",
+          "去",
+          "哪",
+          "里",
+          "领",
+          "取"
+        ],
+        "positive_top3": [
+          "KB-903",
+          "KB-904"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "新员工怎样领电脑",
+        "gold": "KB-904",
+        "tokens": [
+          "新",
+          "员",
+          "工",
+          "怎",
+          "样",
+          "领",
+          "电",
+          "脑"
+        ],
+        "positive_top3": [
+          "KB-904",
+          "KB-902",
+          "KB-903"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "周末饮品有什么活动",
+        "gold": "KB-905",
+        "tokens": [
+          "周",
+          "末",
+          "饮",
+          "品",
+          "有",
+          "什",
+          "么",
+          "活",
+          "动"
+        ],
+        "positive_top3": [
+          "KB-905",
+          "KB-906"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "质量有问题怎么退货",
+        "gold": "KB-906",
+        "tokens": [
+          "质",
+          "量",
+          "有",
+          "问",
+          "题",
+          "怎",
+          "么",
+          "退",
+          "货"
+        ],
+        "positive_top3": [
+          "KB-906"
+        ],
+        "target_rank": 1
+      }
+    ],
+    "noise": [
+      {
+        "query": "退款发明",
+        "positive_docs": [
+          "KB-906"
+        ]
+      },
+      {
+        "query": "培训排班",
+        "positive_docs": []
+      },
+      {
+        "query": "abcxyzunknown",
+        "positive_docs": []
+      }
+    ]
+  },
+  "bi": {
+    "target_top3": 6,
+    "target_top1": 6,
+    "cases": [
+      {
+        "query": "冷藏原料如何保存",
+        "gold": "KB-901",
+        "tokens": [
+          "冷藏",
+          "藏原",
+          "原料",
+          "料如",
+          "如何",
+          "何保",
+          "保存"
+        ],
+        "positive_top3": [
+          "KB-901"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "出差交通费怎么报销",
+        "gold": "KB-902",
+        "tokens": [
+          "出差",
+          "差交",
+          "交通",
+          "通费",
+          "费怎",
+          "怎么",
+          "么报",
+          "报销"
+        ],
+        "positive_top3": [
+          "KB-902"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "快递到了去哪里领取",
+        "gold": "KB-903",
+        "tokens": [
+          "快递",
+          "递到",
+          "到了",
+          "了去",
+          "去哪",
+          "哪里",
+          "里领",
+          "领取"
+        ],
+        "positive_top3": [
+          "KB-903",
+          "KB-904"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "新员工怎样领电脑",
+        "gold": "KB-904",
+        "tokens": [
+          "新员",
+          "员工",
+          "工怎",
+          "怎样",
+          "样领",
+          "领电",
+          "电脑"
+        ],
+        "positive_top3": [
+          "KB-904",
+          "KB-902"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "周末饮品有什么活动",
+        "gold": "KB-905",
+        "tokens": [
+          "周末",
+          "末饮",
+          "饮品",
+          "品有",
+          "有什",
+          "什么",
+          "么活",
+          "活动"
+        ],
+        "positive_top3": [
+          "KB-905"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "质量有问题怎么退货",
+        "gold": "KB-906",
+        "tokens": [
+          "质量",
+          "量有",
+          "有问",
+          "问题",
+          "题怎",
+          "怎么",
+          "么退",
+          "退货"
+        ],
+        "positive_top3": [
+          "KB-906"
+        ],
+        "target_rank": 1
+      }
+    ],
+    "noise": [
+      {
+        "query": "退款发明",
+        "positive_docs": []
+      },
+      {
+        "query": "培训排班",
+        "positive_docs": []
+      },
+      {
+        "query": "abcxyzunknown",
+        "positive_docs": []
+      }
+    ]
+  },
+  "both": {
+    "target_top3": 6,
+    "target_top1": 6,
+    "cases": [
+      {
+        "query": "冷藏原料如何保存",
+        "gold": "KB-901",
+        "tokens": [
+          "冷",
+          "藏",
+          "原",
+          "料",
+          "如",
+          "何",
+          "保",
+          "存",
+          "冷藏",
+          "藏原",
+          "原料",
+          "料如",
+          "如何",
+          "何保",
+          "保存"
+        ],
+        "positive_top3": [
+          "KB-901"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "出差交通费怎么报销",
+        "gold": "KB-902",
+        "tokens": [
+          "出",
+          "差",
+          "交",
+          "通",
+          "费",
+          "怎",
+          "么",
+          "报",
+          "销",
+          "出差",
+          "差交",
+          "交通",
+          "通费",
+          "费怎",
+          "怎么",
+          "么报",
+          "报销"
+        ],
+        "positive_top3": [
+          "KB-902",
+          "KB-905"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "快递到了去哪里领取",
+        "gold": "KB-903",
+        "tokens": [
+          "快",
+          "递",
+          "到",
+          "了",
+          "去",
+          "哪",
+          "里",
+          "领",
+          "取",
+          "快递",
+          "递到",
+          "到了",
+          "了去",
+          "去哪",
+          "哪里",
+          "里领",
+          "领取"
+        ],
+        "positive_top3": [
+          "KB-903",
+          "KB-904"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "新员工怎样领电脑",
+        "gold": "KB-904",
+        "tokens": [
+          "新",
+          "员",
+          "工",
+          "怎",
+          "样",
+          "领",
+          "电",
+          "脑",
+          "新员",
+          "员工",
+          "工怎",
+          "怎样",
+          "样领",
+          "领电",
+          "电脑"
+        ],
+        "positive_top3": [
+          "KB-904",
+          "KB-902",
+          "KB-903"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "周末饮品有什么活动",
+        "gold": "KB-905",
+        "tokens": [
+          "周",
+          "末",
+          "饮",
+          "品",
+          "有",
+          "什",
+          "么",
+          "活",
+          "动",
+          "周末",
+          "末饮",
+          "饮品",
+          "品有",
+          "有什",
+          "什么",
+          "么活",
+          "活动"
+        ],
+        "positive_top3": [
+          "KB-905",
+          "KB-906"
+        ],
+        "target_rank": 1
+      },
+      {
+        "query": "质量有问题怎么退货",
+        "gold": "KB-906",
+        "tokens": [
+          "质",
+          "量",
+          "有",
+          "问",
+          "题",
+          "怎",
+          "么",
+          "退",
+          "货",
+          "质量",
+          "量有",
+          "有问",
+          "问题",
+          "题怎",
+          "怎么",
+          "么退",
+          "退货"
+        ],
+        "positive_top3": [
+          "KB-906"
+        ],
+        "target_rank": 1
+      }
+    ],
+    "noise": [
+      {
+        "query": "退款发明",
+        "positive_docs": [
+          "KB-906"
+        ]
+      },
+      {
+        "query": "培训排班",
+        "positive_docs": []
+      },
+      {
+        "query": "abcxyzunknown",
+        "positive_docs": []
+      }
+    ]
+  }
+}
