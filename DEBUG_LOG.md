@@ -251,6 +251,14 @@ R01 的 KB-013#2 通过“外卖”“订单”“退款”等共享词从直接
 
 **选择和验证**。保留零金额明细供追溯，单独报告 `kept_zero_rows`。Health 只计非零行，指标的零金额贡献仍为零。这是对手册未明确清洗保留规则的假设。两项回归修复前 2 失败，修复后与清洗、指标用例合计 19 通过。执行 `python -m pytest -p no:cacheprovider -q starter/tests/test_zero_amount.py starter/tests/test_cleaning_boundaries.py starter/tests/test_cleaning.py starter/tests/test_metrics.py`。原始公开数据无零金额留存行，真实公开数据对照留在最终验收记录。
 
+## P3 · 过滤后 top_k 数量不足
+
+**现象和根因**。合成 4 块索引，旧版制度因现行日期被过滤，`Service.retrieve(top_k=4)` 只返回 3 条，违背索引块足够时恰好返回 top_k 的契约。原 `retriever.search` 的补齐只在 eligible 集合内执行。
+
+**假设与实验**。旧版制度不应冒充现行制度，但公开 API 有返回数量义务。合成 corpus 中还包含现行版本、旧版本、门店范围和周报，真实搜索验证历史查询、固定日期、门店过滤、零分查询、不同 top_k 与排序。两项测试修复前 1 失败、1 通过，实际 3 对期望 4。
+
+**修复与验证**。内部 `search` 默认保持过滤边界。仅 `Service.retrieve` 请求公开补齐，当 eligible 块不够时把被过滤的索引片段作为零分补齐，响应增加 `padded=true, eligible=false` 标志，供调用者识别。已选中的非补齐候选仍按原分数排序，补齐不进入内部 `SearchResult.ranked`。返回结果均带这两个布尔标志。测试经真实 FastAPI TestClient 调用，并与原 API 测试合计 19 通过。红测为 `test_public_api_fills_after_filter_without_admitting_padding_as_evidence`，执行 `python -m pytest -p no:cacheprovider -q starter/tests/test_retrieval_contract.py starter/tests/test_api.py`。不同业务消费方应检查补齐及适用标志，不能把零分补齐当作现行有效依据。
+
 ## AI 用法
 
 用户明确授权 P1.1，指定 KB-001 为核算依据、要求先红后绿，并告知 ChatGPT 已独立核对 API 契约、KB-001、`cleaning.py` 和 `tools.py`。Codex 编写并执行独立核算和回归测试，做最小修复、重建、实跑公开评测并记录结果。没有记录显示用户亲自运行了本轮实验。按订单号误删的假设经逐行比对得到验证，本轮没有记录到被实验推翻的 AI 业务诊断或错误修复。

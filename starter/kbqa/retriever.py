@@ -43,6 +43,7 @@ class Hit:
     kind: str = "text"
     table_header: list[str] = field(default_factory=list)
     dropped_instructions: list[str] = field(default_factory=list)
+    eligible: bool = True
     padded: bool = False
     """凑数补上的：契约 §4 要求恰好返回 top_k 条，但问答链路不会用它作答。"""
 
@@ -52,6 +53,8 @@ class Hit:
             "chunk_id": self.chunk_id,
             "score": round(self.score, 4),
             "text": self.text,
+            "padded": self.padded,
+            "eligible": self.eligible,
         }
 
 
@@ -201,7 +204,8 @@ class Retriever:
                 found.append(canonical)
         return found
 
-    def _hit(self, position: int, score: float, filtered: list[dict], padded: bool = False) -> Hit:
+    def _hit(self, position: int, score: float, filtered: list[dict],
+             padded: bool = False, eligible: bool = True) -> Hit:
         chunk = self.index.chunks[position]
         text, dropped = sanitize(chunk.text)
         if dropped:
@@ -224,6 +228,7 @@ class Retriever:
             table_header=chunk.table_header,
             dropped_instructions=dropped,
             padded=padded,
+            eligible=eligible,
         )
 
     def search(
@@ -236,6 +241,7 @@ class Retriever:
         window: Optional[tuple[str, str]] = None,
         numeric: bool = False,
         historical: Optional[bool] = None,
+        include_ineligible_padding: bool = False,
     ) -> SearchResult:
         as_of = as_of or self.today
         if historical is None:
@@ -314,6 +320,13 @@ class Retriever:
             # 每篇文档只占一格是挑片段的规则，不是排序的规则。
             hits.sort(key=lambda hit: -hit.score)
 
+        if include_ineligible_padding and len(hits) < top_k:
+            # 仅公开检索为满足条数契约补入被过滤片段，明确标记并赋零分。
+            for position, chunk in enumerate(self.index.chunks):
+                if chunk.doc_id in excluded and position not in taken:
+                    hits.append(self._hit(position, 0.0, filtered, padded=True, eligible=False))
+                    if len(hits) >= top_k:
+                        break
         return SearchResult(
             hits=hits,
             query=query,
