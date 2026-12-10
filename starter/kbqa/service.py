@@ -21,6 +21,7 @@ from .sessions import SessionStore
 from .toolspec import TOOL_NAMES, TOOLS
 from .tools import DataTools
 from .trace import Trace, TraceStore
+from .timeparse import parse_time
 
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _INT_PARAMS = {"top_k", "limit"}
@@ -89,7 +90,14 @@ class Service:
         `top_k` 大于索引里的片段总数时按总数封顶——这正是契约允许少给的那种情况。
         """
         wanted = max(1, min(int(top_k or 5), len(self.index.chunks) or 1))
-        result = self.retriever.search(query or "", top_k=wanted, include_ineligible_padding=True)
+        time_spec = parse_time(query or "", self.settings.today)
+        # 指明时间时按该时点筛选版本；无具体时间的“旧版”仍沿用历史检索。
+        result = self.retriever.search(
+            query or "", top_k=wanted,
+            as_of=time_spec.as_of if time_spec.windows else None,
+            historical=False if time_spec.windows else None,
+            include_ineligible_padding=True,
+        )
         return {"results": [hit.as_result() for hit in result.hits]}
 
     # -- 工具执行（live 模式下由模型驱动） ---------------------------------------

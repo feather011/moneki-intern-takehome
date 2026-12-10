@@ -1,0 +1,37 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________ test_public_retrieve_resolves_historical_version _______________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3685/test_public_retrieve_resolves_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x00000198D8D48740>
+
+    def test_public_retrieve_resolves_historical_version(tmp_path, monkeypatch):
+        kb = tmp_path / 'kb'
+        shutil.copytree(ROOT / 'knowledge_base', kb)
+        newer = kb / 'policies' / 'KB-013_退款政策_v2.md'
+        newer.write_text(newer.read_text(encoding='utf-8').replace('status: 现行', 'status: 已废止\nsuperseded_by: KB-902'), encoding='utf-8')
+        (kb / 'policies' / 'KB-902_退款政策_v3.md').write_text('---\ntitle: 退款政策 v3\nstatus: 现行\neffective_from: 2026-08-01\n---\n外卖订单退款期限为一天。', encoding='utf-8')
+        monkeypatch.setenv('DATA_DIR', str(ROOT / 'data'))
+        monkeypatch.setenv('KB_DIR', str(kb))
+        monkeypatch.setenv('VAR_DIR', str(tmp_path / 'var'))
+        service = Service()
+        monkeypatch.setattr(server, '_service', service)
+        with TestClient(server.app) as client:
+            for query, target in [('2026年5月的时候外卖订单的退款期限是多久', 'KB-012'), ('2026年6月的时候充500送多少', 'KB-010'), ('今年7月的时候外卖订单多久内可以退款', 'KB-013')]:
+                results = client.post('/api/retrieve', json={'query': query, 'top_k': 5}).json()['results']
+>               assert any(x['doc_id'] == target and x['eligible'] and not x['padded'] for x in results), (query, results)
+E               AssertionError: ('2026年5月的时候外卖订单的退款期限是多久', [{'doc_id': 'KB-902', 'chunk_id': 'KB-902#1', 'score': 53.1812, 'text': '退款政策 v3
+E                 外卖订单退款期限为...14 S03 会员群留言：早上七点半就有热的小笼包，这点在附近独一份，谢谢。- 07-19 S04 小程序评价：面包有点干，可能是放久了，别的都挺好。- 07-23 S02 小程序评价：配菜能不能自己选三样，两样有点少。', ...}])
+E               assert False
+E                +  where False = any(<generator object test_public_retrieve_resolves_historical_version.<locals>.<genexpr> at 0x00000198D82612F0>)
+
+starter\tests\test_round2_history.py:24: AssertionError
+============================== warnings summary ===============================
+starter\.venv\Lib\site-packages\fastapi\testclient.py:1
+  D:\For MorrisPRC\moneki-intern-takehome\starter\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED starter/tests/test_round2_history.py::test_public_retrieve_resolves_historical_version
+1 failed, 1 warning in 1.88s
