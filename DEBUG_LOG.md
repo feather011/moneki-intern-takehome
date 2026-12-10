@@ -327,3 +327,11 @@ P3 中用户批准合并别名可靠性、接口契约和交付核验，指定�
 **修复。** 公开入口复用已有 `parse_time`：识别到时间窗口时，把其 `as_of` 传入检索，按该时点的生效起点及后继版本生效日期过滤，并关闭不限定时点的旧版宽松模式。无时间窗口时保留原有“以前/旧版”行为。现有解析器将过去的月份或区间末日作为时点；月内发生换版时这不代表整个月只有一个版本，是本实现的明确限制，不应把月末结果推广到月初。
 
 **验证。** 原语料复制与新增版本覆盖三种反馈问题，另用三代人工制度检查取代日前一天、当天和后续月份；加上已有检索契约测试，`python -m pytest -p no:cacheprovider -q starter/tests/test_round2_history.py starter/tests/test_retrieval_contract.py` 为 4 passed，见 `evidence/round-2/history-green.txt`。过滤后仅作为数量补齐的非适用片段不能当作历史有效证据。
+
+### 第二轮提交与整体回归
+
+门店别名修复提交 be1b974；历史时间版本筛选修复提交 4d0e585。官方重建得到 18,168 条销售和退款、35 篇文档、186 个片段；真实 HTTP 公开评测 22/22（指标 6/6、检索 15/15、Health 1/1），报告见 evidence/round-2/public/。招聘方第三套数据及 42 道题没有提供，无法本地声称复测分数。
+
+Python 3.12.10 全量测试得到 173 passed、1 failed、36 subtests passed；新建 Python 3.12.12 环境按锁定依赖安装后首次全量同样得到 173 passed、1 failed、36 subtests passed。失败均为官方评测器 test_huge_response_body 遇到 WinError 10054，未包含预期的 MB；单项复跑 1 passed，随后 Python 3.12.12 完整复跑 174 passed、36 subtests passed、1 warning。原始输出分别见 evidence/round-2/pytest-full.txt、pytest-31212.txt、pytest-huge-retry.txt、pytest-31212-retry.txt。两种 Python 环境均出现过连接重置，原因未确认。
+
+LEARNING.md 根据真实协作和第一轮已有记录起草，AI 的错误明确归属于 AI；第一人称学习感受由用户在对外提交前核对。反馈用例在临时目录构造，eval/、data/、knowledge_base/ 的已跟踪内容与第一轮冻结版本一致。
