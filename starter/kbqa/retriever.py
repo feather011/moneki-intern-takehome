@@ -17,7 +17,7 @@ ALIAS_WEIGHT = 0.6
 SINGLE_CHAR_WEIGHT = 0.3
 YEAR_PENALTY = 0.25
 FUTURE_PENALTY = 0.6
-STORE_HINT_BOOST = 1.15
+STORE_HINT_BOOST = 1.5
 #: 问某个时间窗里“出了什么事”时，正好在这个窗里生效的文档最可能是答案。
 WINDOW_BOOST = 1.8
 #: 文档级先验：一篇文档整体命中得好，它的其它片段也更可能是答案所在。
@@ -144,7 +144,7 @@ class Retriever:
         starts = meta.get("effective_from")
         if starts and starts > as_of.isoformat():
             factor *= FUTURE_PENALTY
-        if store_id and store_id in (meta.get("stores") or []):
+        if store_id and meta.get("stores_explicit") and store_id in (meta.get("stores") or []):
             factor *= STORE_HINT_BOOST
         if window and starts and window[0] <= starts <= window[1]:
             factor *= WINDOW_BOOST
@@ -244,6 +244,13 @@ class Retriever:
         include_ineligible_padding: bool = False,
     ) -> SearchResult:
         as_of = as_of or self.today
+        if store_id is None:
+            # 只有明确命中唯一门店时才限定范围，避免商品的模糊匹配误伤。
+            names = self.index.aliases.strict_mentions(query) + self._store_concepts(query)
+            codes = {self.index.aliases.store_code_of[name] for name in names
+                     if name in self.index.aliases.store_code_of}
+            if len(codes) == 1:
+                store_id = codes.pop()
         if historical is None:
             # `/api/retrieve` 没有规划器，问句里的“旧口径/以前”只能在这里认。
             historical = wants_historical(query)

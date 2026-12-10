@@ -1,0 +1,23 @@
+F                                                                        [100%]
+================================== FAILURES ===================================
+________________ test_store_alias_matches_metadata_only_scope _________________
+
+tmp_path = WindowsPath('C:/Users/ffff1/AppData/Local/Temp/pytest-of-ffff1/pytest-3681/test_store_alias_matches_metad0')
+
+    def test_store_alias_matches_metadata_only_scope(tmp_path):
+        kb = tmp_path / 'kb'
+        shutil.copytree(ROOT / 'knowledge_base', kb)
+        aliases = kb / 'handbook' / 'KB-003_商品与门店别名词典.md'
+        aliases.write_text(aliases.read_text(encoding='utf-8').replace('阿里嘎多、AS', '阿里嘎多、AS、三明治店'), encoding='utf-8')
+        (kb / 'notices' / 'KB-901_营业调整.md').write_text('---\ndoc_id: KB-901\ntitle: 营业调整通知\nstores: [S04]\neffective_from: 2026-08-22\n---\n周五、周六营业至 22:00。\n', encoding='utf-8')
+        retriever = Retriever(build_index(kb), date(2026, 9, 1))
+        result = retriever.search('三明治店周五开到几点', top_k=5)
+>       assert any(hit.doc_id == 'KB-901' and hit.score > 0 and not hit.padded for hit in result.hits), [(h.doc_id, h.score, h.padded) for h in result.hits]
+E       AssertionError: [('KB-040', 29.93078138841269, False), ('KB-029', 29.76322451166152, False), ('KB-033', 24.080978254833234, False), ('KB-003', 23.25852434340981, False), ('KB-042', 22.036809092180036, False)]
+E       assert False
+E        +  where False = any(<generator object test_store_alias_matches_metadata_only_scope.<locals>.<genexpr> at 0x000001438B653850>)
+
+starter\tests\test_round2_store.py:17: AssertionError
+=========================== short test summary info ===========================
+FAILED starter/tests/test_round2_store.py::test_store_alias_matches_metadata_only_scope
+1 failed in 0.62s

@@ -16,7 +16,7 @@ from .chunker import CHUNKER_VERSION, Chunk, chunk_documents
 from .loader import LOADER_VERSION, Document, filename_doc_id, knowledge_files, load_knowledge_base
 from .tokenizer import TOKENIZER_VERSION, tokenize
 
-INDEX_VERSION = "bm25-4"
+INDEX_VERSION = "bm25-5"
 K1 = 1.5
 B = 0.75
 
@@ -72,6 +72,14 @@ class BM25Index:
         两边都归一到数据库的写法，中文问句才有机会命中英文文档。
         """
         tokens = tokenize(chunk.text)
+        # 明确声明的适用门店也是文档内容的一部分，供门店别名召回。
+        meta = self.docs_meta.get(chunk.doc_id, {})
+        if meta.get("stores_explicit"):
+            for code in meta.get("stores") or []:
+                tokens.extend(tokenize(code))
+                canonical = self.aliases.by_store_code(code)
+                if canonical:
+                    tokens.extend(tokenize(canonical))
         lowered = chunk.text.lower()
         for canonical in self.aliases.strict_mentions(chunk.text):
             if canonical.lower() not in lowered:
